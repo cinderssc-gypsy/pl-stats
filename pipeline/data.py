@@ -1,6 +1,7 @@
 """Load match history (Football-Data via datasets/football-datasets mirror) and the
 current season (FPL fixtures). Names are normalised to the FPL spelling."""
 import ast
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -26,6 +27,13 @@ def load_history() -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True).sort_values("date", ignore_index=True)
 
 
+def parse_stats(text):
+    try:
+        return json.loads(text)
+    except Exception:
+        return ast.literal_eval(text)
+
+
 def load_current():
     fx = pd.read_csv(RAW / "fpl27-fixtures.csv")
     teams = pd.read_csv(RAW / "fpl27-teams.csv")
@@ -35,7 +43,7 @@ def load_current():
         h_cards = a_cards = None
         if r.finished:
             h_cards = a_cards = 0
-            for s in ast.literal_eval(r.stats):
+            for s in parse_stats(r.stats):
                 if s["identifier"] in ("yellow_cards", "red_cards"):
                     h_cards += sum(x["value"] for x in s["h"])
                     a_cards += sum(x["value"] for x in s["a"])
