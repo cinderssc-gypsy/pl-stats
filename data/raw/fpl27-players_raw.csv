@@ -330,18 +330,18 @@ id,first_name,second_name,web_name,team,status
 275,Harvey,Cartwright,Cartwright,11,u
 276,Thimothée,Lo-Tutala,Lo-Tutala,11,u
 277,John,Egan,Egan,11,a
-278,Charlie,Hughes,Hughes,11,d
+278,Charlie,Hughes,Hughes,11,a
 279,Semi,Ajayi,Ajayi,11,a
 280,Lewie,Coyle,Coyle,11,a
 281,Cody,Drameh,Drameh,11,u
-282,Ryan,Giles,Giles,11,d
+282,Ryan,Giles,Giles,11,a
 283,Matty,Jacob,Jacob,11,u
 284,Cathal,McCarthy,McCarthy,11,a
 285,Paddy,McNair,McNair,11,a
 286,Mohamed,Belloumi,Belloumi,11,a
 287,Liam,Millar,Millar,11,u
 288,Kieran,Dowell,Dowell,11,a
-289,Matt,Crooks,Crooks,11,d
+289,Matt,Crooks,Crooks,11,a
 290,Regan,Slater,Slater,11,a
 291,Eliot,Matazo,Matazo,11,i
 292,Abdülkadir,Ömür,Ömür,11,a
@@ -359,12 +359,12 @@ id,first_name,second_name,web_name,team,status
 574,Jens,Hjertø-Dahl,Hjertø-Dahl,11,a
 576,Elliot,Stroud,Stroud,11,d
 585,Lucas,Herrington,Herrington,11,a
-586,Nobel,Mendy,Mendy,11,d
+586,Nobel,Mendy,Mendy,11,a
 589,Lucas,Gourna-Douath,Gourna-Douath,11,a
 617,Mohamed-Ali,Cho,Cho,11,a
 632,Ilyas,Ansah,Ansah,11,a
 637,Robinio,Vaz,Vaz,11,a
-638,Brooke,Norton-Cuffy,Norton-Cuffy,11,d
+638,Brooke,Norton-Cuffy,Norton-Cuffy,11,a
 642,Sorba,Thomas,Thomas,11,a
 645,Christos,Mouzakitis,Mouzakitis,11,a
 259,Issa,Diop,Diop,12,a
@@ -408,7 +408,7 @@ id,first_name,second_name,web_name,team,status
 327,Jaka,Bijol,Bijol,13,a
 329,Joe,Rodon,Rodon,13,a
 330,Jayden,Bogle,Bogle,13,a
-331,Gabriel,Gudmundsson,Gudmundsson,13,d
+331,Gabriel,Gudmundsson,Gudmundsson,13,a
 332,James,Justin,Justin,13,a
 333,Sebastiaan,Bornauw,Bornauw,13,u
 334,Tarik,Muharemović,Muharemović,13,a
@@ -441,7 +441,7 @@ id,first_name,second_name,web_name,team,status
 354,Vitezslav,Jaros,Jaros,14,i
 355,Harvey,Davies,Davies,14,a
 356,Virgil,van Dijk,Virgil,14,a
-357,Jeremie,Frimpong,Frimpong,14,a
+357,Jeremie,Frimpong,Frimpong,14,d
 358,Milos,Kerkez,Kerkez,14,a
 359,Joe,Gomez,Gomez,14,a
 360,Conor,Bradley,Bradley,14,i
@@ -456,7 +456,7 @@ id,first_name,second_name,web_name,team,status
 369,Rio,Ngumoha,Ngumoha,14,a
 370,Federico,Chiesa,Chiesa,14,a
 371,Ryan,Gravenberch,Gravenberch,14,i
-372,Alexis,Mac Allister,Mac Allister,14,a
+372,Alexis,Mac Allister,Mac Allister,14,s
 373,Curtis,Jones,C.Jones,14,u
 374,Endo,Wataru,Endo,14,a
 375,Trey,Nyoni,Nyoni,14,a
@@ -469,7 +469,7 @@ id,first_name,second_name,web_name,team,status
 382,Jayden,Danns,Danns,14,a
 383,Harvey,Elliott,Elliott,14,u
 579,Ronald,Araujo,Araujo,14,a
-627,Bradley,Barcola,Barcola,14,a
+627,Bradley,Barcola,Barcola,14,s
 155,Enzo,Fernández,Enzo,15,a
 237,Iliman,Ndiaye,Ndiaye,15,a
 384,Gianluigi,Donnarumma,Donnarumma,15,a
@@ -517,7 +517,7 @@ id,first_name,second_name,web_name,team,status
 419,Lisandro,Martínez,Martinez,16,a
 420,Leny,Yoro,Yoro,16,a
 421,Ayden,Heaven,Heaven,16,a
-422,Noussair,Mazraoui,Mazraoui,16,d
+422,Noussair,Mazraoui,Mazraoui,16,a
 423,Luke,Shaw,Shaw,16,a
 424,Harry,Amass,Amass,16,a
 425,Tyler,Fredricson,Fredricson,16,u
