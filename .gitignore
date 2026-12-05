@@ -1,0 +1,5 @@
+__pycache__/
+android/node_modules/
+android/android/
+android/www/
+*.apk

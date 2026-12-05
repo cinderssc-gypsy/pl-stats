@@ -1,0 +1,2 @@
+{"name":"pl-stats-android","private":true,"version":"1.0.0",
+ "dependencies":{"@capacitor/android":"7.6.11","@capacitor/cli":"7.6.11","@capacitor/core":"7.6.11"}}

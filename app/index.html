@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<title>PL Stats</title>
+<style>
+:root{
+  --bg:#0b0f17; --panel:#131a26; --panel2:#1a2333; --line:#243047;
+  --text:#e8edf5; --muted:#8a97ad; --accent:#c6f432; --accent-ink:#0b0f17;
+  --home:#4fa3ff; --away:#ff7a59; --draw:#8a97ad; --good:#3ddc84; --mid:#f5c542; --low:#5b6a84;
+  --r:14px; --nav:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);
+  padding:calc(14px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+header h1{font-size:20px;margin:0;font-weight:750;letter-spacing:-.2px;flex:1}
+header .sub{font-size:12px;color:var(--muted)}
+.back{background:none;border:0;color:var(--text);font-size:24px;padding:0 6px 0 0;line-height:1}
+main{padding:12px 12px 24px;max-width:720px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.card.tap{cursor:pointer}.card.tap:active{background:var(--panel2)}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.muted{color:var(--muted)} .small{font-size:12px} .big{font-size:22px;font-weight:750}
+.teams{font-weight:650;font-size:16px}
+.vs{color:var(--muted);font-weight:400;margin:0 4px}
+.bar{display:flex;height:28px;border-radius:8px;overflow:hidden;margin:10px 0 4px;font-size:12px;font-weight:700}
+.bar div{display:flex;align-items:center;justify-content:center;min-width:34px;color:#0b0f17}
+.bar .h{background:var(--home)} .bar .d{background:var(--draw)} .bar .a{background:var(--away)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;white-space:nowrap}
+.chip b{font-weight:750}
+.p-hi b{color:var(--good)} .p-mid b{color:var(--mid)} .p-lo b{color:var(--muted)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 4px 8px;font-weight:650}
+.statrow{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:8px;margin:8px 0}
+.statrow .lbl{grid-column:1/4;font-size:12.5px;color:var(--muted);margin-bottom:-4px;text-align:center}
+.statrow .n{font-weight:700;font-size:16px}.statrow .n.r{text-align:right}
+.dual{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--panel2)}
+.dual .h{background:var(--home)}.dual .a{background:var(--away)}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:8px}
+.line{background:var(--panel2);border-radius:10px;padding:8px;text-align:center}
+.line .t{font-size:11.5px;color:var(--muted)} .line .v{font-size:17px;font-weight:750}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tr.tap:active{background:var(--panel2)}
+.pos{color:var(--muted);width:22px}
+.form{display:inline-flex;gap:3px}
+.f{width:18px;height:18px;border-radius:5px;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;color:#0b0f17}
+.f.W{background:var(--good)}.f.D{background:var(--draw)}.f.L{background:#ff5d6c}
+.ctrl{display:flex;gap:8px;margin-bottom:10px}
+input,select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font-size:15px;flex:1;min-width:0}
+.prow{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.prow .nm{flex:1;min-width:0}.prow .nm div:first-child{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .val{font-weight:750;font-size:17px;min-width:56px;text-align:right}
+.badge{font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 5px;background:var(--panel2);color:var(--muted);margin-left:4px}
+.badge.inj{background:#ff5d6c33;color:#ff8f99}
+.pill{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:6px;padding:2px 7px;font-size:12px}
+.note{font-size:12.5px;color:var(--muted);padding:10px 12px;border:1px dashed var(--line);border-radius:12px;margin:6px 0 12px}
+.cal{display:grid;grid-template-columns:70px 1fr 1fr;gap:4px 8px;font-size:12px;align-items:center;margin-top:8px}
+.cal .b{height:8px;border-radius:4px;background:var(--panel2);position:relative}
+.cal .b i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(19,26,38,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;z-index:6}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600}
+nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a.on{color:var(--accent)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:8px;font-weight:650;font-size:13px}
+.seg button.on{background:var(--panel2);color:var(--text)}
+</style>
+</head>
+<body>
+<header><button class="back" id="back" hidden aria-label="Back">‹</button><div style="flex:1"><h1 id="title">PL Stats</h1><div class="sub" id="sub"></div></div></header>
+<main id="view"><div class="muted">Loading…</div></main>
+<nav id="nav">
+  <a href="#/" data-k="gw"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Gameweek</a>
+  <a href="#/table" data-k="table"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Table</a>
+  <a href="#/teams" data-k="teams"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>Teams</a>
+  <a href="#/players" data-k="players"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Players</a>
+  <a href="#/accuracy" data-k="accuracy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Accuracy</a>
+</nav>
+<script>
+const PAGES = "https://cinderssc-gypsy.github.io/pl-stats/data.json";
+const DATA_URLS = location.hostname.endsWith("github.io") ? ["data.json"] : [PAGES, "data.json"];
+let D = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = p => Math.round(p * 100) + "%";
+const cls = p => p >= .6 ? "p-hi" : p >= .4 ? "p-mid" : "p-lo";
+const chip = (label, p) => `<span class="chip ${cls(p)}">${label} <b>${pct(p)}</b></span>`;
+const SHORT = {"Arsenal":"ARS","Aston Villa":"AVL","Bournemouth":"BOU","Brentford":"BRE","Brighton":"BHA","Chelsea":"CHE","Coventry City":"COV","Crystal Palace":"CRY","Everton":"EVE","Fulham":"FUL","Hull City":"HUL","Ipswich Town":"IPS","Leeds":"LEE","Liverpool":"LIV","Man City":"MCI","Man Utd":"MUN","Newcastle":"NEW","Nott'm Forest":"NFO","Spurs":"TOT","Sunderland":"SUN"};
+const sh = t => SHORT[t] || t.slice(0,3).toUpperCase();
+const kick = iso => new Date(iso).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const ord = n => n + (n%100>=11&&n%100<=13 ? "th" : ["th","st","nd","rd"][n%10] || "th");
+const tkey = t => encodeURIComponent(t);
+
+function setHead(title, sub, back){ $("#title").textContent = title; $("#sub").textContent = sub || ""; $("#back").hidden = !back; }
+$("#back").onclick = () => history.length > 1 ? history.back() : (location.hash = "#/");
+
+async function load(){
+  for (const u of DATA_URLS){
+    try { const r = await fetch(u, {cache:"no-cache"}); if (r.ok){ D = await r.json(); try{localStorage.setItem("plstats",JSON.stringify(D))}catch(e){} return; } } catch(e){}
+  }
+  try { D = JSON.parse(localStorage.getItem("plstats")); } catch(e){}
+}
+
+// ---------- Gameweek ----------
+function viewGW(){
+  setHead(`Gameweek ${D.next_gw}`, `${D.season} · predictions · data to GW${D.data_through_gw}`);
+  let h = "";
+  let day = "";
+  for (const [i,f] of D.fixtures.entries()){
+    const d = new Date(f.kickoff).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+    if (d !== day){ h += `<h2>${d}</h2>`; day = d; }
+    const g = f.goals, s = f.stats;
+    const cl = s.corners.total_lines[0], cd = s.cards.total_lines[1];
+    h += `<div class="card tap" onclick="location.hash='#/fixture/${i}'">
+      <div class="row between"><div class="teams">${esc(f.home)}<span class="vs">v</span>${esc(f.away)}</div>
+      <span class="small muted">${new Date(f.kickoff).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</span></div>
+      <div class="bar"><div class="h" style="flex:${g.home_win}">${pct(g.home_win)}</div><div class="d" style="flex:${g.draw}">${pct(g.draw)}</div><div class="a" style="flex:${g.away_win}">${pct(g.away_win)}</div></div>
+      <div class="row between small muted"><span>${sh(f.home)} win</span><span>Draw</span><span>${sh(f.away)} win</span></div>
+      <div class="chips">${chip("Over 2.5",g.over_2_5)}${chip("BTTS",g.btts)}${chip(`Corners o${cl.line}`,cl.over)}${chip(`Cards o${cd.line}`,cd.over)}</div>
+    </div>`;
+  }
+  h += `<div class="note">${esc(D.source_note)}</div>`;
+  return h;
+}
+
+function statBlock(st, home, away){
+  const tot = st.home_exp + st.away_exp;
+  return `<div class="card"><div class="row between"><b>${st.label}</b><span class="small muted">expected ${tot.toFixed(1)} total</span></div>
+    <div class="statrow"><div class="n">${st.home_exp.toFixed(1)}</div>
+      <div class="dual"><div class="h" style="flex:${st.home_exp}"></div><div class="a" style="flex:${st.away_exp}"></div></div>
+      <div class="n r">${st.away_exp.toFixed(1)}</div></div>
+    <div class="lines">${st.total_lines.map(l=>`<div class="line"><div class="t">Over ${l.line}</div><div class="v ${cls(l.over)}"><b>${pct(l.over)}</b></div></div>`).join("")}</div>
+    <div class="lines">${st.home_lines.map(l=>`<div class="line"><div class="t">${sh(home)} o${l.line}</div><div class="v ${cls(l.over)}"><b>${pct(l.over)}</b></div></div>`).join("")}
+    ${st.away_lines.map(l=>`<div class="line"><div class="t">${sh(away)} o${l.line}</div><div class="v ${cls(l.over)}"><b>${pct(l.over)}</b></div></div>`).join("")}</div></div>`;
+}
+
+function viewFixture(i){
+  const f = D.fixtures[+i]; if (!f) return viewGW();
+  setHead(`${sh(f.home)} v ${sh(f.away)}`, kick(f.kickoff), true);
+  const g = f.goals;
+  const ps = D.players.filter(p => p.p_score != null && (p.team===f.home||p.team===f.away));
+  const scorers = [...ps].sort((a,b)=>b.p_score-a.p_score).slice(0,8);
+  const cards = [...ps].sort((a,b)=>b.p_card-a.p_card).slice(0,6);
+  const prow = (p,v) => `<div class="prow"><div class="nm"><div>${esc(p.name)}</div><div class="small muted">${esc(p.team)} · ${p.position} · ~${p.exp_mins} mins</div></div><div class="val ${cls(v)}"><b>${pct(v)}</b></div></div>`;
+  return `<div class="card"><div class="teams" style="text-align:center">${esc(f.home)}<span class="vs">v</span>${esc(f.away)}</div>
+    <div class="bar"><div class="h" style="flex:${g.home_win}">${pct(g.home_win)}</div><div class="d" style="flex:${g.draw}">${pct(g.draw)}</div><div class="a" style="flex:${g.away_win}">${pct(g.away_win)}</div></div>
+    <div class="row between small muted"><span>${sh(f.home)} win</span><span>Draw</span><span>${sh(f.away)} win</span></div>
+    <div class="chips" style="justify-content:center">${chip("Over 1.5",g.over_1_5)}${chip("Over 2.5",g.over_2_5)}${chip("Over 3.5",g.over_3_5)}${chip("BTTS",g.btts)}
+    ${chip(sh(f.home)+" clean sheet",g.home_clean_sheet)}${chip(sh(f.away)+" clean sheet",g.away_clean_sheet)}</div>
+    <div class="small muted" style="text-align:center;margin-top:10px">Most likely scores: ${g.likely_scores.map(s=>`<b style="color:var(--text)">${s.score}</b> ${pct(s.p)}`).join(" · ")}</div></div>
+    <h2>Match stats · expected</h2>
+    ${["goals","shots","sot","corners","fouls","cards"].map(k=>statBlock(f.stats[k],f.home,f.away)).join("")}
+    <h2>Anytime goalscorer</h2><div class="card">${scorers.map(p=>prow(p,p.p_score)).join("")}</div>
+    <h2>To be carded</h2><div class="card">${cards.map(p=>prow(p,p.p_card)).join("")}</div>
+    ${D.live ? [["p_sot","1+ shot on target"],["p_shot2","2+ shots"],["p_foul","Commits 1+ foul"],["p_fouled","Is fouled 1+ time"]].map(([k,t])=>
+      `<h2>${t}</h2><div class="card">${[...ps].sort((a,b)=>b[k]-a[k]).slice(0,6).map(p=>prow(p,p[k])).join("")}</div>`).join("") : ""}
+    <div class="note">Player chances use each player's share of his team's expected goals and his recent minutes. Referee isn't known until it's announced, so card numbers use an average referee.</div>`;
+}
+
+// ---------- Table ----------
+function viewTable(){
+  setHead("League table", `${D.season} · after GW${D.data_through_gw}`);
+  return `<div class="card" style="padding:6px 10px"><table><tr><th class="pos">#</th><th>Team</th><th>P</th><th>GD</th><th>Pts</th><th style="text-align:center">Form</th></tr>
+  ${D.table.map((r,i)=>`<tr class="tap" onclick="location.hash='#/team/${tkey(r.team)}'"><td class="pos">${i+1}</td><td>${esc(r.team)}</td><td>${r.p}</td><td>${r.gf-r.ga>0?"+":""}${r.gf-r.ga}</td><td><b>${r.pts}</b></td>
+  <td style="text-align:center"><span class="form">${[...r.form].reverse().map(x=>`<span class="f ${x.res}">${x.res}</span>`).join("")}</span></td></tr>`).join("")}</table></div>`;
+}
+
+// ---------- Teams ----------
+function viewTeams(){
+  setHead("Teams", "Per-game ratings vs an average opponent");
+  const avg = k => Object.values(D.teams).reduce((s,t)=>s+t[k].for,0)/Object.keys(D.teams).length;
+  return D.table.map(r=>{const t=D.teams[r.team];return `<div class="card tap" onclick="location.hash='#/team/${tkey(r.team)}'">
+    <div class="row between"><b>${esc(r.team)}</b><span class="small muted">${r.w}W ${r.d}D ${r.l}L</span></div>
+    <div class="chips"><span class="chip">Goals <b>${t.goals.for.toFixed(2)}</b> / ${t.goals.against.toFixed(2)}</span><span class="chip">Corners <b>${t.corners.for.toFixed(1)}</b> / ${t.corners.against.toFixed(1)}</span><span class="chip">Cards <b>${t.cards.for.toFixed(1)}</b></span></div></div>`}).join("");
+}
+
+function viewTeam(name){
+  name = decodeURIComponent(name);
+  const t = D.teams[name], r = D.table.find(x=>x.team===name);
+  if (!t) return viewTeams();
+  const pos = D.table.indexOf(r)+1;
+  setHead(name, `${r.p} played · ${r.pts} pts · ${ord(pos)}`, true);
+  const n = Object.keys(D.teams).length;
+  const L = {goals:"Goals",shots:"Shots",sot:"Shots on target",corners:"Corners",fouls:"Fouls",cards:"Cards"};
+  const rows = Object.keys(L).map(k=>{
+    const lf = Object.values(D.teams).reduce((s,x)=>s+x[k].for,0)/n;
+    return `<div class="statrow"><div class="lbl">${L[k]} · league avg ${lf.toFixed(1)}</div><div class="n">${t[k].for.toFixed(1)}</div>
+      <div class="dual"><div class="h" style="flex:${t[k].for}"></div><div class="a" style="flex:${t[k].against}"></div></div><div class="n r">${t[k].against.toFixed(1)}</div></div>`;}).join("");
+  const fx = D.fixtures.findIndex(f=>f.home===name||f.away===name);
+  const players = D.players.filter(p=>p.team===name).sort((a,b)=>b.mins-a.mins);
+  return `<div class="card"><div class="row between"><span class="small muted">Season</span><span class="form">${[...r.form].reverse().map(x=>`<span class="f ${x.res}" title="${esc(x.opp)} ${x.score}">${x.res}</span>`).join("")}</span></div>
+    <div class="row between" style="margin-top:10px;text-align:center">
+      ${[["W",r.w],["D",r.d],["L",r.l],["Scored",r.gf],["Conceded",r.ga],["Clean sheets",r.cs],["Cards",r.cards]].map(([a,b])=>`<div><div class="big">${b}</div><div class="small muted">${a}</div></div>`).join("")}</div></div>
+    ${fx>=0?`<div class="card tap" onclick="location.hash='#/fixture/${fx}'"><div class="small muted">Next match · GW${D.next_gw}</div><div class="teams">${esc(D.fixtures[fx].home)}<span class="vs">v</span>${esc(D.fixtures[fx].away)}</div><div class="small muted">${kick(D.fixtures[fx].kickoff)} · tap for predictions</div></div>`:""}
+    <h2>Per game · <span style="color:var(--home)">for</span> / <span style="color:var(--away)">against</span></h2><div class="card">${rows}</div>
+    <h2>Squad</h2><div class="card" style="padding:6px 10px"><table><tr><th></th><th>Player</th><th>Mins</th><th>G</th><th>A</th>${D.live?"<th>Sh</th><th>SoT</th><th>F</th>":"<th>xG</th>"}<th>YC</th></tr>
+    ${players.map(p=>`<tr><td></td><td>${esc(p.name)}${p.status!=="a"?`<span class="badge inj">${p.status==="i"?"INJ":p.status==="s"?"SUS":p.status==="d"?"DBT":"OUT"}</span>`:""}</td><td>${p.mins}</td><td>${p.goals}</td><td>${p.assists}</td>${D.live?`<td>${p.shots}</td><td>${p.sot}</td><td>${p.fouls}</td>`:`<td>${p.xg.toFixed(1)}</td>`}<td>${p.yc}</td></tr>`).join("")}</table></div>`;
+}
+
+// ---------- Players ----------
+const PSORT = {p_score:"Scorer % next GW",p_card:"Card % next GW",goals:"Goals",assists:"Assists",xg:"xG",mins:"Minutes",yc:"Yellow cards",dc:"Def. contributions"};
+const PSORT_LIVE = {p_sot:"1+ shot on target %",p_shot2:"2+ shots %",p_foul:"Commits a foul %",p_fouled:"Is fouled %",shots:"Shots",sot:"Shots on target",fouls:"Fouls committed",fouled:"Fouls won"};
+let pState = {q:"", team:"", sort:"p_score"};
+function viewPlayers(){
+  setHead("Players", `${D.players.length} players · this season`);
+  const teams = Object.keys(D.teams).sort();
+  setTimeout(()=>{ $("#pq").oninput=e=>{pState.q=e.target.value;renderPList()}; $("#pt").onchange=e=>{pState.team=e.target.value;renderPList()}; $("#ps").onchange=e=>{pState.sort=e.target.value;renderPList()}; renderPList(); });
+  return `<div class="ctrl"><input id="pq" placeholder="Search player" value="${esc(pState.q)}"></div>
+    <div class="ctrl"><select id="pt"><option value="">All teams</option>${teams.map(t=>`<option ${pState.team===t?"selected":""}>${esc(t)}</option>`).join("")}</select>
+    <select id="ps">${Object.entries(D.live ? {...PSORT, ...PSORT_LIVE} : PSORT).filter(([k])=>D.players.some(p=>p[k]!=null)).map(([k,v])=>`<option value="${k}" ${pState.sort===k?"selected":""}>${v}</option>`).join("")}</select></div>
+    <div class="card" id="plist" style="padding:4px 12px"></div>
+    ${D.live ? "" : `<div class="note">Player shots, shots on target and fouls (committed and won) appear once API-Football is connected.</div>`}`;
+}
+function renderPList(){
+  const q = pState.q.toLowerCase(), k = pState.sort;
+  let ps = D.players.filter(p=>(!q||p.name.toLowerCase().includes(q))&&(!pState.team||p.team===pState.team)&&(p[k]!=null));
+  ps.sort((a,b)=>b[k]-a[k]); ps = ps.slice(0,60);
+  const fmt = v => k.startsWith("p_") ? pct(v) : k==="xg" ? v.toFixed(2) : v;
+  $("#plist").innerHTML = ps.map(p=>`<div class="prow"><div class="nm"><div>${esc(p.name)}${p.status!=="a"?`<span class="badge inj">${p.status==="i"?"INJ":p.status==="s"?"SUS":p.status==="d"?"DBT":"OUT"}</span>`:""}</div>
+    <div class="small muted">${esc(p.team)} · ${p.position} · ${p.apps} apps · ${p.mins} mins${p.next_opp?` · next v ${sh(p.next_opp)}`:""}</div></div>
+    <div class="val ${k.startsWith("p_")?cls(p[k]):""}">${k.startsWith("p_")?`<b>${fmt(p[k])}</b>`:fmt(p[k])}</div></div>`).join("") || `<div class="muted" style="padding:12px">No players match.</div>`;
+}
+
+// ---------- Accuracy ----------
+function viewAccuracy(){
+  const a = D.accuracy;
+  setHead("Accuracy", `Tested on ${a.season} · ${a.matches} matches`);
+  const r = a.result;
+  const better = (1 - r.model_log_loss / r.baseline_log_loss) * 100;
+  return `<div class="note">The model was rebuilt at the start of each month using only earlier matches, then asked to predict that month. These are the results against what actually happened.</div>
+    <div class="card"><b>Match result (home / draw / away)</b>
+      <div class="row between" style="margin-top:10px;text-align:center">
+        <div><div class="big">${pct(r.pick_accuracy)}</div><div class="small muted">favourite won</div></div>
+        <div><div class="big" style="color:${better>0?"var(--good)":"#ff5d6c"}">${better>0?"+":""}${better.toFixed(1)}%</div><div class="small muted">better than base rates</div></div></div></div>
+    <h2>Over / under markets</h2>
+    ${a.markets.map(m=>`<div class="card"><div class="row between"><b>${m.market}</b><span class="pill" style="${m.skill_pct>0?"":"background:var(--panel2);color:var(--muted)"}">${m.skill_pct>0?"+":""}${m.skill_pct}%</span></div>
+      <div class="small muted">Predicted ${pct(m.avg_predicted)} on average · happened ${pct(m.actual_rate)}</div>
+      <div class="cal"><span class="muted">Said</span><span class="muted">predicted</span><span class="muted">happened</span>
+      ${m.calibration.map(c=>`<span>${c.range} <span class="muted">(${c.n})</span></span><div class="b"><i style="width:${c.predicted*100}%;background:var(--home)"></i></div><div class="b"><i style="width:${c.actual*100}%;background:var(--accent)"></i></div>`).join("")}</div></div>`).join("")}
+    <div class="note">The % badge compares against simply using how often that market landed in earlier seasons. Above zero means the model added something; around zero means it did no better than the long-run average.</div>`;
+}
+
+// ---------- Router ----------
+function route(){
+  if (!D){ $("#view").innerHTML = `<div class="note">No data yet. Connect to the internet and reopen the app.</div>`; return; }
+  const parts = location.hash.replace(/^#\/?/,"").split("/");
+  const k = parts[0] || "gw";
+  const views = {gw:viewGW, table:viewTable, teams:viewTeams, players:viewPlayers, accuracy:viewAccuracy,
+                 fixture:()=>viewFixture(parts[1]), team:()=>viewTeam(parts[1])};
+  $("#view").innerHTML = (views[k]||viewGW)();
+  const tab = {fixture:"gw", team:"teams"}[k] || k;
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.k===tab));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+load().then(route);
+</script>
+</body>
+</html>
