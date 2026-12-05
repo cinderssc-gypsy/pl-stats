@@ -41,18 +41,23 @@ def load_current():
     rows = []
     for _, r in fx.iterrows():
         h_cards = a_cards = None
+        scorers, carded = [], []
         if r.finished:
             h_cards = a_cards = 0
             for s in parse_stats(r.stats):
                 if s["identifier"] in ("yellow_cards", "red_cards"):
                     h_cards += sum(x["value"] for x in s["h"])
                     a_cards += sum(x["value"] for x in s["a"])
+                    carded += [x["element"] for x in s["h"] + s["a"]]
+                if s["identifier"] == "goals_scored":
+                    scorers += [x["element"] for x in s["h"] + s["a"] for _ in range(x["value"])]
         rows.append({
             "season": "2627", "gw": int(r.event),
             "date": pd.to_datetime(r.kickoff_time).tz_localize(None),
             "home": name[r.team_h], "away": name[r.team_a], "finished": bool(r.finished),
             "hg": r.team_h_score if r.finished else None, "ag": r.team_a_score if r.finished else None,
             "hcards": h_cards, "acards": a_cards,
+            "scorers": scorers, "carded": carded, "players_known": bool(r.finished),
         })
     cur = pd.DataFrame(rows)
     for c in ["hs", "as_", "hst", "ast", "hf", "af", "hc", "ac", "ref"]:

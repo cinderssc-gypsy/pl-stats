@@ -70,6 +70,15 @@ nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-are
 nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600}
 nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav a.on{color:var(--accent)}
+.btn{display:block;width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;margin-bottom:10px}
+.btn2{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font-weight:700;font-size:14px}
+.btn2.danger{color:#ff8f99}
+.chips button.chip{color:var(--text);font:inherit;font-size:12.5px;min-height:34px}
+.sb{display:inline-block;border:1.5px solid;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800}
+.lb{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+.x{background:none;border:0;color:#ff8f99;font-size:13px;font-weight:700}
+textarea{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,monospace}
+input[type=date]{color-scheme:dark}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:8px;font-weight:650;font-size:13px}
 .seg button.on{background:var(--panel2);color:var(--text)}
@@ -83,6 +92,7 @@ nav a.on{color:var(--accent)}
   <a href="#/table" data-k="table"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Table</a>
   <a href="#/teams" data-k="teams"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>Teams</a>
   <a href="#/players" data-k="players"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Players</a>
+  <a href="#/bets" data-k="bets"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/></svg>Bets</a>
   <a href="#/accuracy" data-k="accuracy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Accuracy</a>
 </nav>
 <script>
@@ -249,19 +259,318 @@ function viewAccuracy(){
     <div class="note">The % badge compares against simply using how often that market landed in earlier seasons. Above zero means the model added something; around zero means it did no better than the long-run average.</div>`;
 }
 
+// ---------- Bet tracker ----------
+const BK = "plstats_bets_v1";
+let BETS = [];
+try { BETS = JSON.parse(localStorage.getItem(BK) || "[]"); } catch(e) { BETS = []; }
+function saveBets(){ try { localStorage.setItem(BK, JSON.stringify(BETS)); } catch(e) {} }
+const money = v => (v < 0 ? "-£" : "£") + Math.abs(v).toFixed(2);
+const FX = () => D.season_fixtures || [];
+const fxById = id => FX().find(f => f.id === id);
+const STAT = {goals:["hg","ag","goals"], corners:["hc","ac","corners"], cards:["hk","ak","cards"],
+              sot:["hst","ast","shots on target"], shots:["hs","as","shots"], fouls:["hf","af","fouls"]};
+const MARKETS = {"1x2":"Match result", dc:"Double chance", btts:"Both teams to score", total:"Match total (over/under)",
+                 team:"Team total (over/under)", score:"Player to score (anytime)", card:"Player to be carded"};
+const BOOKS = ["Bet365","Sky Bet","Paddy Power","William Hill","Betfair Sportsbook","Betfair Exchange","Smarkets","Matchbook","Ladbrokes","Coral","BetVictor","Betway","Unibet","Boylesports","Star Sports"];
+
+function parseOdds(s){
+  s = String(s||"").trim().toLowerCase();
+  if (s === "evens" || s === "evs" || s === "ev") return 2;
+  const m = s.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+  if (m) return +m[2] > 0 ? 1 + (+m[1]) / (+m[2]) : NaN;
+  const d = parseFloat(s); return d > 1 ? d : NaN;
+}
+function legLabel(l){
+  if (l.kind === "other") return l.desc || "Other selection";
+  const f = fxById(l.fx); const H = f ? f.home : "Home", A = f ? f.away : "Away";
+  const side = l.side === "A" ? A : H;
+  switch (l.mk) {
+    case "1x2": return l.sel === "D" ? "Draw" : `${l.sel === "A" ? A : H} to win`;
+    case "dc": return {"1X":`${H} or draw`,"X2":`${A} or draw`,"12":`${H} or ${A}`}[l.sel] || "Double chance";
+    case "btts": return `Both teams to score: ${l.sel === "no" ? "No" : "Yes"}`;
+    case "total": return `${l.ou === "under" ? "Under" : "Over"} ${l.line} ${STAT[l.stat||"goals"][2]}`;
+    case "team": return `${side} ${l.ou === "under" ? "under" : "over"} ${l.line} ${STAT[l.stat||"goals"][2]}`;
+    case "score": return `${l.player || "Player"} to score`;
+    case "card": return `${l.player || "Player"} to be carded`;
+  }
+  return "Selection";
+}
+const legMatch = l => { if (l.kind !== "pl") return ""; const f = fxById(l.fx); return f ? `${f.home} v ${f.away}` : ""; };
+function legStatus(l){
+  if (l.override) return l.override;
+  if (l.kind !== "pl") return "pending";
+  const f = fxById(l.fx); if (!f || !f.r) return "pending";
+  const r = f.r, hg = r.hg, ag = r.ag;
+  const ou = (v, line, dir) => v == null ? "pending" : v === line ? "void" : ((v > line) === (dir !== "under") ? "won" : "lost");
+  switch (l.mk) {
+    case "1x2": { const res = hg > ag ? "H" : hg === ag ? "D" : "A"; return res === l.sel ? "won" : "lost"; }
+    case "dc": { const res = hg > ag ? "1" : hg === ag ? "X" : "2"; return (l.sel||"").includes(res) ? "won" : "lost"; }
+    case "btts": { const y = hg > 0 && ag > 0; return (l.sel === "no" ? !y : y) ? "won" : "lost"; }
+    case "total": { const [a, b] = STAT[l.stat||"goals"]; const v = r[a] == null || r[b] == null ? null : r[a] + r[b]; return ou(v, +l.line, l.ou); }
+    case "team": { const [a, b] = STAT[l.stat||"goals"]; return ou(l.side === "A" ? r[b] : r[a], +l.line, l.ou); }
+    case "score": return r.scorers ? (r.scorers.includes(l.player) ? "won" : "lost") : "pending";
+    case "card": return r.carded ? (r.carded.includes(l.player) ? "won" : "lost") : "pending";
+  }
+  return "pending";
+}
+function betOutcome(b){
+  // returns {status, ret} ; status: won|lost|void|pending|check|cashout
+  if (b.manual) {
+    const st = b.manual.status;
+    const ret = st === "won" ? winReturn(b, b.odds) : st === "void" ? b.stake : st === "cashout" ? +b.manual.ret || 0 : 0;
+    return {status: st, ret};
+  }
+  const sts = b.legs.map(legStatus);
+  if (sts.includes("lost")) return {status:"lost", ret:0};
+  if (sts.includes("pending")) return {status:"pending", ret:null};
+  if (sts.every(s => s === "void")) return {status:"void", ret:b.stake};
+  const voided = b.legs.filter((l, i) => sts[i] === "void");
+  if (!voided.length) return {status:"won", ret:winReturn(b, b.odds)};
+  if (b.legs.length === 1) return {status:"void", ret:b.stake};
+  if (voided.every(l => parseOdds(l.odds) > 1)) {
+    const adj = voided.reduce((o, l) => o / parseOdds(l.odds), b.odds);
+    return {status:"won", ret:winReturn(b, adj)};
+  }
+  return {status:"check", ret:null};
+}
+const winReturn = (b, odds) => b.stake + (b.stake * odds - b.stake) * (1 - (+b.comm || 0) / 100);
+const betDate = b => { const ks = b.legs.map(l => l.kind === "pl" && fxById(l.fx) ? fxById(l.fx).kickoff : null).filter(Boolean).sort(); return ks.length ? ks[ks.length-1] : b.placed; };
+const betKind = b => b.legs.length > 1 ? "Multi / acca" : b.legs[0].kind === "pl" ? MARKETS[b.legs[0].mk] : "Other";
+const ST = {won:["Won","var(--good)"], lost:["Lost","#ff5d6c"], void:["Void","var(--draw)"], pending:["Pending","var(--mid)"], check:["Check","var(--mid)"], cashout:["Cashed out","var(--home)"]};
+const badge = s => `<span class="sb" style="color:${ST[s][1]};border-color:${ST[s][1]}">${ST[s][0]}</span>`;
+
+function betSummary(){
+  let staked=0, ret=0, won=0, lost=0, pend=0, pendStake=0;
+  const series = [];
+  const settled = [];
+  for (const b of BETS) {
+    const o = betOutcome(b);
+    if (o.ret == null) { pend++; pendStake += b.stake; continue; }
+    staked += b.stake; ret += o.ret;
+    if (o.status === "won" || (o.status === "cashout" && o.ret > b.stake)) won++;
+    else if (o.status === "lost" || o.status === "cashout") lost++;
+    settled.push({b, o, d: betDate(b)});
+  }
+  settled.sort((x, y) => x.d < y.d ? -1 : 1);
+  let run = 0; for (const s of settled) { run += s.o.ret - s.b.stake; series.push(run); }
+  return {staked, ret, profit: ret - staked, roi: staked ? (ret - staked) / staked : 0, won, lost, pend, pendStake, series, settled};
+}
+function plChart(series){
+  if (series.length < 2) return "";
+  const W = 340, H = 110, p = 6, min = Math.min(0, ...series), max = Math.max(0, ...series), span = (max - min) || 1;
+  const x = i => p + i * (W - 2*p) / (series.length - 1), y = v => H - p - (v - min) * (H - 2*p) / span;
+  const pts = series.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const last = series[series.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:10px">
+    <line x1="${p}" x2="${W-p}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <polyline points="${pts}" fill="none" stroke="${last >= 0 ? "var(--good)" : "#ff5d6c"}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+}
+function groupTable(settled, keyFn, title){
+  const g = {};
+  for (const s of settled) { const k = keyFn(s.b); g[k] = g[k] || {n:0, st:0, ret:0}; g[k].n++; g[k].st += s.b.stake; g[k].ret += s.o.ret; }
+  const rows = Object.entries(g).sort((a, b) => (b[1].ret - b[1].st) - (a[1].ret - a[1].st));
+  if (!rows.length) return "";
+  return `<h2>${title}</h2><div class="card" style="padding:6px 10px"><table><tr><th></th><th>${title.includes("market") ? "Market" : "Bookmaker"}</th><th>Bets</th><th>Staked</th><th>P/L</th></tr>
+    ${rows.map(([k, v]) => `<tr><td></td><td>${esc(k)}</td><td>${v.n}</td><td>${money(v.st)}</td><td style="color:${v.ret-v.st>=0?"var(--good)":"#ff5d6c"}"><b>${money(v.ret - v.st)}</b></td></tr>`).join("")}</table></div>`;
+}
+let betFilter = "all";
+function viewBets(){
+  const s = betSummary();
+  setHead("My bets", `${BETS.length} bet${BETS.length === 1 ? "" : "s"} · ${s.pend} pending`);
+  const list = BETS.map(b => ({b, o: betOutcome(b), d: betDate(b)}))
+    .filter(x => betFilter === "all" || (betFilter === "pending" ? x.o.ret == null : x.o.ret != null))
+    .sort((x, y) => (x.o.ret == null) !== (y.o.ret == null) ? (x.o.ret == null ? -1 : 1) : (x.d < y.d ? 1 : -1));
+  const head = BETS.length ? `<div class="card">
+      <div class="row between" style="text-align:center">
+        <div><div class="big" style="color:${s.profit>=0?"var(--good)":"#ff5d6c"}">${money(s.profit)}</div><div class="small muted">profit / loss</div></div>
+        <div><div class="big">${s.staked ? (s.roi*100).toFixed(1) + "%" : "–"}</div><div class="small muted">return on stake</div></div>
+        <div><div class="big">${s.won + s.lost ? Math.round(100 * s.won / (s.won + s.lost)) + "%" : "–"}</div><div class="small muted">win rate</div></div></div>
+      <div class="row between small muted" style="margin-top:10px"><span>Staked ${money(s.staked)} · returned ${money(s.ret)}</span><span>${s.pend} open (${money(s.pendStake)})</span></div>
+      ${plChart(s.series)}</div>` : `<div class="note">Add the bets you place and they'll settle themselves from the Premier League results each morning. Bets on other sports can be settled with a tap.</div>`;
+  return `<button class="btn" onclick="location.hash='#/bets/new'">+ Add a bet</button>
+    ${head}
+    ${BETS.length ? `<div class="seg">${[["all","All"],["pending","Open"],["settled","Settled"]].map(([k,t])=>`<button class="${betFilter===k?"on":""}" onclick="betFilter='${k}';route()">${t}</button>`).join("")}</div>` : ""}
+    ${list.map(({b, o}) => {
+      const pl = o.ret == null ? null : o.ret - b.stake;
+      const title = b.legs.length > 1 ? `${b.legs.length}-fold: ${b.legs.map(legLabel).join(", ")}` : legLabel(b.legs[0]);
+      const sub = b.legs.length > 1 ? "" : legMatch(b.legs[0]);
+      return `<div class="card tap" onclick="location.hash='#/bet/${b.id}'"><div class="row between" style="align-items:flex-start;gap:10px">
+        <div style="min-width:0"><div class="teams" style="font-size:15px">${esc(title)}</div>
+        <div class="small muted">${sub ? esc(sub) + " · " : ""}${esc(b.book || "")} · ${money(b.stake)} @ ${(+b.odds).toFixed(2)}</div></div>
+        <div style="text-align:right;flex:none">${badge(o.status)}<div style="font-weight:750;margin-top:6px;color:${pl==null?"var(--muted)":pl>=0?"var(--good)":"#ff5d6c"}">${pl == null ? "to win " + money(winReturn(b, b.odds) - b.stake) : (pl >= 0 ? "+" : "") + money(pl)}</div></div></div></div>`;
+    }).join("")}
+    ${groupTable(s.settled, betKind, "Profit by market")}
+    ${groupTable(s.settled, b => b.book || "Unknown", "Profit by bookmaker")}
+    <div class="card tap" onclick="location.hash='#/backup'"><b>Backup & restore</b><div class="small muted">Copy your bets somewhere safe, or restore them on a new phone.</div></div>`;
+}
+
+function viewBet(id){
+  const b = BETS.find(x => x.id === id); if (!b) return viewBets();
+  const o = betOutcome(b);
+  setHead(b.legs.length > 1 ? `${b.legs.length}-fold` : "Single", `${b.book || ""} · placed ${new Date(b.placed).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`, true);
+  const pl = o.ret == null ? null : o.ret - b.stake;
+  return `<div class="card"><div class="row between"><div>${badge(o.status)}</div><div class="big" style="color:${pl==null?"var(--text)":pl>=0?"var(--good)":"#ff5d6c"}">${pl == null ? money(winReturn(b,b.odds)) : (pl>=0?"+":"") + money(pl)}</div></div>
+      <div class="small muted" style="margin-top:6px">${money(b.stake)} @ ${(+b.odds).toFixed(2)}${+b.comm ? ` · ${b.comm}% commission` : ""} · ${pl == null ? "potential return" : "profit / loss"}</div>
+      ${o.status === "check" ? `<div class="note">A leg was void. Bookmakers recalculate the odds, so enter what you were paid using "Cashed out / other return" below, or add each leg's odds by editing the bet.</div>` : ""}
+      ${b.note ? `<div class="small" style="margin-top:8px">${esc(b.note)}</div>` : ""}</div>
+    <h2>Selections</h2>
+    ${b.legs.map((l, i) => { const st = legStatus(l); const f = l.kind === "pl" ? fxById(l.fx) : null;
+      return `<div class="card"><div class="row between" style="gap:8px;align-items:flex-start"><div style="min-width:0"><b>${esc(legLabel(l))}</b>
+        <div class="small muted">${f ? esc(`${f.home} v ${f.away}`) + (f.r ? ` · ${f.r.hg}-${f.r.ag}` : ` · ${kick(f.kickoff)}`) : "Settle by hand"}${l.odds ? ` · ${l.odds}` : ""}</div></div>${badge(st)}</div>
+        <div class="chips">${["won","lost","void"].map(s=>`<button class="chip ${l.override===s?"p-hi":""}" onclick="setLeg('${b.id}',${i},'${s}')">${ST[s][0]}</button>`).join("")}
+        ${l.kind === "pl" ? `<button class="chip ${!l.override?"p-hi":""}" onclick="setLeg('${b.id}',${i},'')">Auto</button>` : `<button class="chip" onclick="setLeg('${b.id}',${i},'')">Pending</button>`}</div></div>`; }).join("")}
+    <h2>Settle whole bet by hand</h2>
+    <div class="card"><div class="chips">${["won","lost","void"].map(s=>`<button class="chip ${b.manual&&b.manual.status===s?"p-hi":""}" onclick="setManual('${b.id}','${s}')">${ST[s][0]}</button>`).join("")}
+      <button class="chip ${!b.manual?"p-hi":""}" onclick="setManual('${b.id}','')">From selections</button></div>
+      <div class="ctrl" style="margin-top:10px"><input id="cashret" inputmode="decimal" placeholder="Cashed out / other return £" value="${b.manual&&b.manual.status==="cashout"?b.manual.ret:""}">
+      <button class="btn2" onclick="setManual('${b.id}','cashout')">Save</button></div></div>
+    <div class="row" style="gap:8px"><button class="btn2" style="flex:1" onclick="location.hash='#/bet/${b.id}/edit'">Edit bet</button>
+    <button class="btn2 danger" style="flex:1" id="delbtn" onclick="delBet('${b.id}')">Delete</button></div>`;
+}
+function setLeg(id, i, s){ const b = BETS.find(x => x.id === id); b.legs[i].override = s || null; saveBets(); route(); }
+function setManual(id, s){
+  const b = BETS.find(x => x.id === id);
+  if (s === "cashout") { const v = parseFloat($("#cashret").value); if (!(v >= 0)) return; b.manual = {status:"cashout", ret:v}; }
+  else b.manual = s ? {status:s} : null;
+  saveBets(); route();
+}
+let delArm = null;
+function delBet(id){
+  if (delArm !== id) { delArm = id; $("#delbtn").textContent = "Tap again to delete"; return; }
+  BETS = BETS.filter(x => x.id !== id); delArm = null; saveBets(); location.hash = "#/bets";
+}
+
+// ---- add / edit form ----
+let draft = null;
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const newLeg = kind => kind === "pl" ? {kind:"pl", fx:"", mk:"1x2", sel:"H", stat:"goals", side:"H", ou:"over", line:"2.5", player:"", odds:""} : {kind:"other", desc:"", odds:""};
+function startDraft(id){
+  const b = id ? BETS.find(x => x.id === id) : null;
+  draft = b ? JSON.parse(JSON.stringify(b)) : {id:null, placed:todayISO(), book:"", stake:"", odds:"", comm:"", note:"", legs:[newLeg("pl")]};
+  draft.stake = String(draft.stake); draft.odds = String(draft.odds); draft.comm = String(draft.comm || "");
+  draft.placed = String(draft.placed).slice(0, 10);
+}
+function fxOptions(sel){
+  const now = Date.now();
+  const list = FX().filter(f => !f.done && new Date(f.kickoff) > now - 3*3600e3).slice(0, 40)
+    .concat(FX().filter(f => f.done).slice(-30).reverse());
+  let h = `<option value="">Choose a match</option>`, grp = "";
+  for (const f of list) {
+    const g = f.done ? "Recent results" : `Gameweek ${f.gw}`;
+    if (g !== grp) { if (grp) h += "</optgroup>"; h += `<optgroup label="${g}">`; grp = g; }
+    h += `<option value="${esc(f.id)}" ${f.id === sel ? "selected" : ""}>${esc(f.home)} v ${esc(f.away)}${f.done && f.r ? ` (${f.r.hg}-${f.r.ag})` : ` · ${new Date(f.kickoff).toLocaleDateString("en-GB",{weekday:"short",day:"numeric"})}`}</option>`;
+  }
+  return h + (grp ? "</optgroup>" : "");
+}
+const opt = (v, t, cur) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(t)}</option>`;
+function legEditor(l, i){
+  const multi = draft.legs.length > 1;
+  const rm = draft.legs.length > 1 ? `<button class="x" onclick="draft.legs.splice(${i},1);route()">Remove</button>` : "";
+  if (l.kind === "other") return `<div class="card"><div class="row between"><b>Selection ${i+1} · other sport / market</b>${rm}</div>
+    <input data-k="legs.${i}.desc" placeholder="e.g. Cheltenham 14:30 Constitution Hill to win" value="${esc(l.desc)}" style="width:100%;margin-top:8px">
+    ${multi ? `<input data-k="legs.${i}.odds" inputmode="decimal" placeholder="This leg's odds (optional)" value="${esc(l.odds)}" style="width:100%;margin-top:8px">` : ""}
+    <div class="small muted" style="margin-top:6px">You'll mark this one won or lost yourself.</div></div>`;
+  const f = fxById(l.fx); const H = f ? f.home : "Home", A = f ? f.away : "Away";
+  let fields = "";
+  if (l.mk === "1x2") fields = `<select data-k="legs.${i}.sel" data-r>${opt("H", H + " win", l.sel)}${opt("D", "Draw", l.sel)}${opt("A", A + " win", l.sel)}</select>`;
+  if (l.mk === "dc") fields = `<select data-k="legs.${i}.sel" data-r>${opt("1X", H + " or draw", l.sel)}${opt("X2", A + " or draw", l.sel)}${opt("12", H + " or " + A, l.sel)}</select>`;
+  if (l.mk === "btts") fields = `<select data-k="legs.${i}.sel" data-r>${opt("yes","Yes",l.sel)}${opt("no","No",l.sel)}</select>`;
+  if (l.mk === "total" || l.mk === "team") fields =
+    (l.mk === "team" ? `<select data-k="legs.${i}.side" data-r>${opt("H", H, l.side)}${opt("A", A, l.side)}</select>` : "") +
+    `<select data-k="legs.${i}.stat" data-r>${Object.entries(STAT).map(([k, v]) => opt(k, v[2][0].toUpperCase() + v[2].slice(1), l.stat)).join("")}</select>
+     <select data-k="legs.${i}.ou" data-r>${opt("over","Over",l.ou)}${opt("under","Under",l.ou)}</select>
+     <input data-k="legs.${i}.line" inputmode="decimal" value="${esc(l.line)}" style="max-width:90px">`;
+  if (l.mk === "score" || l.mk === "card") {
+    const ps = D.players.filter(p => f && (p.team === f.home || p.team === f.away)).sort((a, b) => a.team === b.team ? b.mins - a.mins : a.team < b.team ? -1 : 1);
+    fields = `<select data-k="legs.${i}.player" data-r><option value="">${f ? "Choose a player" : "Choose the match first"}</option>${ps.map(p => opt(p.name, `${p.name} (${p.team})`, l.player)).join("")}</select>`;
+  }
+  return `<div class="card"><div class="row between"><b>Selection ${i+1} · Premier League</b>${rm}</div>
+    <select data-k="legs.${i}.fx" data-r style="width:100%;margin-top:8px">${fxOptions(l.fx)}</select>
+    <select data-k="legs.${i}.mk" data-r style="width:100%;margin-top:8px">${Object.entries(MARKETS).map(([k, v]) => opt(k, v, l.mk)).join("")}</select>
+    <div class="ctrl" style="margin:8px 0 0;flex-wrap:wrap">${fields}</div>
+    ${multi ? `<input data-k="legs.${i}.odds" inputmode="decimal" placeholder="This leg's odds (optional)" value="${esc(l.odds)}" style="width:100%;margin-top:8px">` : ""}
+    ${f && f.done ? `<div class="small muted" style="margin-top:6px">Already played: it settles straight away.</div>` : ""}</div>`;
+}
+function viewBetForm(id){
+  if (!draft || (draft.id || null) !== (id || null)) startDraft(id);
+  setHead(id ? "Edit bet" : "Add a bet", "Premier League selections settle themselves", true);
+  const exch = /exchange|smarkets|matchbook/i.test(draft.book);
+  return `<div class="card">
+      <label class="lb">Bookmaker or exchange</label><input data-k="book" list="books" value="${esc(draft.book)}" placeholder="e.g. Bet365" style="width:100%">
+      <datalist id="books">${BOOKS.map(b => `<option value="${b}">`).join("")}</datalist>
+      <div class="ctrl" style="margin-top:10px">
+        <div style="flex:1"><label class="lb">Stake £</label><input data-k="stake" inputmode="decimal" value="${esc(draft.stake)}" placeholder="10" style="width:100%"></div>
+        <div style="flex:1"><label class="lb">${draft.legs.length > 1 ? "Total odds" : "Odds"}</label><input data-k="odds" value="${esc(draft.odds)}" placeholder="2.5 or 6/4" style="width:100%"></div></div>
+      <div class="ctrl">
+        <div style="flex:1"><label class="lb">Date placed</label><input data-k="placed" type="date" value="${esc(draft.placed)}" style="width:100%"></div>
+        <div style="flex:1"><label class="lb">Commission %${exch ? "" : " (exchanges)"}</label><input data-k="comm" inputmode="decimal" value="${esc(draft.comm)}" placeholder="${exch ? "e.g. 2 or 5" : "0"}" style="width:100%"></div></div>
+      <input data-k="note" value="${esc(draft.note || "")}" placeholder="Note (optional)" style="width:100%">
+    </div>
+    ${draft.legs.map(legEditor).join("")}
+    <div class="row" style="gap:8px;margin-bottom:10px"><button class="btn2" style="flex:1" onclick="draft.legs.push(newLeg('pl'));route()">+ Premier League selection</button>
+    <button class="btn2" style="flex:1" onclick="draft.legs.push(newLeg('other'));route()">+ Other selection</button></div>
+    <div id="formerr" class="note" hidden></div>
+    <button class="btn" onclick="saveDraft()">${id ? "Save changes" : "Save bet"}</button>`;
+}
+function bindForm(){
+  document.querySelectorAll("[data-k]").forEach(el => {
+    const set = () => { const path = el.dataset.k.split("."); let o = draft; while (path.length > 1) o = o[path.shift()]; o[path[0]] = el.value;
+      if (el.dataset.k.endsWith(".mk")) { const l = o; if (l.mk === "btts") l.sel = "yes"; if (l.mk === "dc") l.sel = "1X"; if (l.mk === "1x2") l.sel = "H"; }
+      if (el.dataset.k.endsWith(".fx")) o.player = ""; };
+    el.addEventListener(el.dataset.r !== undefined ? "change" : "input", () => { set(); if (el.dataset.r !== undefined || el.dataset.k === "book") { const y = window.scrollY; route(true); window.scrollTo(0, y); } });
+  });
+}
+function saveDraft(){
+  const err = m => { const e = $("#formerr"); e.hidden = false; e.textContent = m; e.scrollIntoView({block:"center"}); };
+  const stake = parseFloat(draft.stake), odds = parseOdds(draft.odds);
+  if (!(stake > 0)) return err("Enter your stake.");
+  if (!(odds > 1)) return err("Enter the odds, e.g. 2.5 or 6/4.");
+  for (const [i, l] of draft.legs.entries()) {
+    if (l.kind === "pl" && !l.fx) return err(`Choose the match for selection ${i+1}.`);
+    if (l.kind === "pl" && (l.mk === "score" || l.mk === "card") && !l.player) return err(`Choose the player for selection ${i+1}.`);
+    if (l.kind === "pl" && (l.mk === "total" || l.mk === "team") && isNaN(parseFloat(l.line))) return err(`Enter the line for selection ${i+1}, e.g. 2.5.`);
+    if (l.kind === "other" && !l.desc.trim()) return err(`Describe selection ${i+1}.`);
+  }
+  const b = {...draft, stake, odds, comm: parseFloat(draft.comm) || 0, legs: draft.legs.map(l => ({...l, override: l.override || null}))};
+  if (!b.id) { b.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); b.manual = null; BETS.push(b); }
+  else BETS[BETS.findIndex(x => x.id === b.id)] = b;
+  saveBets(); draft = null; location.hash = "#/bets";
+}
+
+// ---- backup ----
+function viewBackup(){
+  setHead("Backup & restore", `${BETS.length} bets saved on this phone`, true);
+  setTimeout(() => {
+    $("#copyb").onclick = async () => { try { await navigator.clipboard.writeText($("#bdata").value); $("#copyb").textContent = "Copied"; } catch(e) { $("#bdata").select(); $("#copyb").textContent = "Select all and copy"; } };
+    $("#restb").onclick = () => { let arr; try { arr = JSON.parse($("#rdata").value); } catch(e) { arr = null; }
+      if (!Array.isArray(arr)) { $("#rmsg").textContent = "That doesn't look like a backup. Paste the whole text."; return; }
+      const ids = new Set(BETS.map(b => b.id)); let n = 0; for (const b of arr) if (b && b.id && b.legs && !ids.has(b.id)) { BETS.push(b); n++; }
+      saveBets(); $("#rmsg").textContent = `Restored ${n} bet${n === 1 ? "" : "s"}.`; };
+  });
+  return `<div class="note">Your bets are stored on this phone. Copy this text into a note or email to yourself every so often. To restore, paste it below. Restoring adds bets and never removes any.</div>
+    <div class="card"><b>Your backup</b><textarea id="bdata" readonly rows="6" style="width:100%;margin-top:8px">${esc(JSON.stringify(BETS))}</textarea>
+    <button class="btn" id="copyb" style="margin-top:8px">Copy backup</button></div>
+    <div class="card"><b>Restore</b><textarea id="rdata" rows="5" placeholder="Paste a backup here" style="width:100%;margin-top:8px"></textarea>
+    <button class="btn2" id="restb" style="margin-top:8px;width:100%">Restore bets</button><div id="rmsg" class="small muted" style="margin-top:6px"></div></div>`;
+}
+
 // ---------- Router ----------
-function route(){
+function route(keepScroll){
   if (!D){ $("#view").innerHTML = `<div class="note">No data yet. Connect to the internet and reopen the app.</div>`; return; }
   const parts = location.hash.replace(/^#\/?/,"").split("/");
   const k = parts[0] || "gw";
   const views = {gw:viewGW, table:viewTable, teams:viewTeams, players:viewPlayers, accuracy:viewAccuracy,
-                 fixture:()=>viewFixture(parts[1]), team:()=>viewTeam(parts[1])};
+                 fixture:()=>viewFixture(parts[1]), team:()=>viewTeam(parts[1]),
+                 bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup,
+                 bet:()=>parts[2]==="edit"?viewBetForm(parts[1]):viewBet(parts[1])};
   $("#view").innerHTML = (views[k]||viewGW)();
-  const tab = {fixture:"gw", team:"teams"}[k] || k;
+  if (!((k==="bets"&&parts[1]==="new")||(k==="bet"&&parts[2]==="edit"))) draft = null;
+  if (document.querySelector("[data-k]")) bindForm();
+  const tab = {fixture:"gw", team:"teams", bet:"bets", backup:"bets"}[k] || k;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.k===tab));
-  window.scrollTo(0,0);
+  if (!keepScroll) window.scrollTo(0,0);
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => route());
 load().then(route);
 </script>
 </body>

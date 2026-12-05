@@ -187,6 +187,30 @@ def players_api(models, fixtures, pl, next_gw):
     return out
 
 
+def results_and_fixtures(cur):
+    """Every fixture of the season, with full results for finished ones (used by the bet tracker)."""
+    names = {}
+    try:
+        raw = pd.read_csv(RAW / "fpl27-players_raw.csv")
+        names = {int(i): f"{f} {s}" for i, f, s in zip(raw.id, raw.first_name, raw.second_name)}
+    except Exception:
+        pass
+    num = lambda v: None if pd.isna(v) else int(v)
+    out = []
+    for _, m in cur.sort_values("date").iterrows():
+        f = {"id": f"{m.home}|{m.away}", "gw": num(m.gw), "kickoff": m.date.isoformat() + "Z",
+             "home": m.home, "away": m.away, "done": bool(m.finished)}
+        if m.finished and not pd.isna(m.hg):
+            f["r"] = {k: num(m[c]) for k, c in (("hg", "hg"), ("ag", "ag"), ("hc", "hc"), ("ac", "ac"),
+                                                 ("hk", "hcards"), ("ak", "acards"), ("hs", "hs"), ("as", "as_"),
+                                                 ("hst", "hst"), ("ast", "ast"), ("hf", "hf"), ("af", "af"))}
+            if m.get("players_known", False):
+                f["r"]["scorers"] = sorted({names.get(int(e), str(e)) for e in m.scorers})
+                f["r"]["carded"] = sorted({names.get(int(e), str(e)) for e in m.carded})
+        out.append(f)
+    return out
+
+
 def main():
     hist = load_history()
     live = has_api()
@@ -225,6 +249,7 @@ def main():
         "teams": {t: team_rates(models, t, teams) for t in teams},
         "players": players_api(models, fixtures, pl, next_gw) if live else players(models, fixtures, next_gw),
         "live": live,
+        "season_fixtures": results_and_fixtures(cur),
         "accuracy": bt,
     }
     OUT.parent.mkdir(exist_ok=True)

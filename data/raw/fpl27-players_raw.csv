@@ -157,7 +157,7 @@ id,first_name,second_name,web_name,team,status
 605,Malick,Yalcouyé,Yalcouyé,5,i
 614,Jaouen,Hadjam,Hadjam,5,a
 624,Amario,Cozier-Duberry,Cozier-Duberry,5,u
-639,José María,Andrés Baixauli,Andrés,5,a
+639,José María,Andrés Baixauli,Andrés,5,s
 652,Femi,Azeez,Azeez,5,a
 658,Younes,Ibrahim,Ibrahim,5,a
 28,Emiliano,Martínez Romero,Martinez,6,a
@@ -233,7 +233,7 @@ id,first_name,second_name,web_name,team,status
 623,Dan,Bentley,Bentley,7,a
 655,Yann,Gboho,Gboho,7,a
 656,Stephen,Mfuni,Mfuni,7,a
-42,Evann,Guessand,Guessand,8,n
+42,Evann,Guessand,Guessand,8,a
 153,Axel,Disasi,Disasi,8,a
 198,Dean,Henderson,Henderson,8,a
 199,Walter,Benítez,Benitez,8,a
@@ -347,7 +347,7 @@ id,first_name,second_name,web_name,team,status
 292,Abdülkadir,Ömür,Ömür,11,a
 293,Abu,Kamara,Kamara,11,u
 294,Óscar,Zambrano,Zambrano,11,a
-295,Oli,McBurnie,McBurnie,11,s
+295,Oli,McBurnie,McBurnie,11,a
 296,David,Akintola,Akintola,11,u
 297,Darko,Gyabi,Gyabi,11,d
 298,Enis,Destan,Destan,11,u
@@ -413,7 +413,7 @@ id,first_name,second_name,web_name,team,status
 333,Sebastiaan,Bornauw,Bornauw,13,u
 334,Tarik,Muharemović,Muharemović,13,a
 335,Anton,Stach,Stach,13,a
-336,Noah,Okafor,Okafor,13,a
+336,Noah,Okafor,Okafor,13,d
 337,Brenden,Aaronson,Aaronson,13,a
 338,Ethan,Ampadu,Ampadu,13,a
 339,Sean,Longstaff,Longstaff,13,a
@@ -490,7 +490,7 @@ id,first_name,second_name,web_name,team,status
 400,Jérémy,Doku,Doku,15,a
 402,Rodrigo 'Rodri',Hernandez Cascante,Rodrigo,15,u
 404,Tijjani,Reijnders,Reijnders,15,u
-406,Mateo,Kovačić,Kovačić,15,a
+406,Mateo,Kovačić,Kovačić,15,d
 407,Claudio,Echeverri,Echeverri,15,u
 408,Kalvin,Phillips,Phillips,15,u
 409,Divine,Mukasa,Mukasa,15,u
@@ -513,12 +513,12 @@ id,first_name,second_name,web_name,team,status
 415,Patrick,Dorgu,Dorgu,16,a
 416,Matthijs,de Ligt,De Ligt,16,a
 417,Diogo,Dalot Teixeira,Dalot,16,a
-418,Harry,Maguire,Maguire,16,a
+418,Harry,Maguire,Maguire,16,d
 419,Lisandro,Martínez,Martinez,16,a
-420,Leny,Yoro,Yoro,16,a
+420,Leny,Yoro,Yoro,16,d
 421,Ayden,Heaven,Heaven,16,a
 422,Noussair,Mazraoui,Mazraoui,16,a
-423,Luke,Shaw,Shaw,16,a
+423,Luke,Shaw,Shaw,16,d
 424,Harry,Amass,Amass,16,a
 425,Tyler,Fredricson,Fredricson,16,u
 426,Bruno,Borges Fernandes,B.Fernandes,16,a
@@ -571,7 +571,7 @@ id,first_name,second_name,web_name,team,status
 664,Vakhtang,Salia,Salia,17,a
 665,Michael,Mills,Mills,17,a
 666,Kyran,Thompson,Thompson,17,a
-167,Liam,Delap,Delap,18,s
+167,Liam,Delap,Delap,18,a
 201,Daniel,Muñoz Mejía,Muñoz,18,a
 467,Matz,Sels,Sels,18,a
 468,John Victor,Maciel Furtado,John,18,a
