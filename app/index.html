@@ -1007,12 +1007,13 @@ async function readShared(it, type){
 function shareError(msg){ SCAN = {state:"error", msg, bets:[], raw:[], book:""}; if (location.hash !== "#/scan") location.hash = "#/scan"; else route(); }
 let LAST_SHARE = "";
 let SHARE_DEBUG = false; try { SHARE_DEBUG = localStorage.getItem("plstats_sharedebug") === "1"; } catch(e) {}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("TIMEOUT: no answer from Android after " + ms / 1000 + "s")), ms))]);
 async function checkShared(why){
-  if (!window.Capacitor) { if (why === "start") shareLog("start", "no app bridge"); return; }
+  if (why === "start") shareLog("start", {bridge: !!window.Capacitor, native: !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform())});
+  if (!window.Capacitor) return;
   if (!(Capacitor.isNativePlatform && Capacitor.isNativePlatform())) return;
-  const SI = nativePlugin("SendIntent");
-  let res;
-  try { res = await SI.checkSendIntentReceived(); }
+  let SI, res;
+  try { SI = nativePlugin("SendIntent"); res = await withTimeout(SI.checkSendIntentReceived(), 8000); }
   catch(e) {
     const m = (e && (e.message || String(e))) || "unknown";
     if (/no processing/i.test(m)) { if (why === "start") shareLog("opened", "Android says nothing was shared to this window"); }
@@ -1048,6 +1049,13 @@ function closeShare(){ const SI = nativePlugin("SendIntent"); if (SI && SHARED) 
 
 // ---- App check (diagnostics) ----
 let DIAG = {espn: ""};
+async function diagPlugins(){
+  const C = window.Capacitor; const out = [];
+  try { out.push("plugins: " + ((C && C.PluginHeaders) || []).map(h => h.name).join(", ")); } catch(e) { out.push("plugins: ?"); }
+  try { const r = await withTimeout(nativePlugin("SendIntent").checkSendIntentReceived(), 8000); out.push("share check: " + JSON.stringify(r).slice(0, 150)); }
+  catch(e) { out.push("share check: " + (e.message || e)); }
+  DIAG.plug = out.join(" · "); route(true);
+}
 async function diagTest(){
   DIAG.espn = "testing…"; route(true);
   try { const j = await jget(`${ESPN}/basketball/nba/scoreboard`); DIAG.espn = `OK · ${(j.events || []).length} NBA games today`; }
@@ -1063,6 +1071,8 @@ function viewDiag(){
     ${row("Platform", C && C.getPlatform ? C.getPlatform() : "–")}${row("Football data", D ? D.generated : "not loaded")}${row("NBA data", NB ? NB.generated : "not loaded")}
     ${row("Saved bets", String(BETS.length))}${row("Live scores", DIAG.espn || "not tested")}</div>
     <button class="btn2" style="width:100%;margin-bottom:10px" onclick="diagTest()">Test live scores</button>
+    ${DIAG.plug ? `<div class="card small" style="word-break:break-word">${esc(DIAG.plug)}</div>` : ""}
+    <button class="btn2" style="width:100%;margin-bottom:10px" onclick="DIAG.plug='testing…';route(true);diagPlugins()">Test share add-on</button>
     <h2>Last shares</h2><div class="card">${log.length ? log.map(e => row(new Date(e.t).toLocaleTimeString("en-GB") + " " + e.stage, e.info)).join("") : `<div class="small muted">Nothing shared yet.</div>`}</div>
     <button class="btn2" style="width:100%;margin-bottom:10px" onclick="localStorage.removeItem('plstats_sharelog');route(true)">Clear log</button>
     <button class="btn2" style="width:100%" onclick="SHARE_DEBUG=!SHARE_DEBUG;localStorage.setItem('plstats_sharedebug',SHARE_DEBUG?'1':'0');route(true)">${SHARE_DEBUG ? "Hide share steps on screen" : "Show share steps on screen"}</button>`;
