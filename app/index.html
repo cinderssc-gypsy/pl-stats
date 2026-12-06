@@ -94,6 +94,12 @@ h2.row{display:flex}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:8px;font-weight:650;font-size:13px}
 .seg button.on{background:var(--panel2);color:var(--text)}
+#slipbar[hidden]{display:none}
+#slipbar{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);z-index:6;background:var(--panel2);border:1px solid var(--accent);border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+button.chip.pick{font:inherit;font-size:12.5px;color:var(--text);min-height:32px;cursor:pointer}
+button.chip.pick.picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.line.pickable{cursor:pointer}.line.picked{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+body.has-slip main{padding-bottom:64px}
 .chip.on{background:var(--accent);color:#0b0f17;border-color:var(--accent)}
 .subnav{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.subnav a.chip{text-decoration:none;color:var(--text);padding:6px 12px}.subnav a.chip.on{color:#0b0f17}
 .chips button.chip.on{color:#0b0f17}
@@ -108,6 +114,7 @@ h2.row{display:flex}
 <header><button class="back" id="back" hidden aria-label="Back">‹</button><div style="flex:1;min-width:0"><h1 id="title">PL Stats</h1><div class="sub" id="sub"></div></div><button class="rf" id="rfbtn" aria-label="Refresh" onclick="doRefresh()"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><div class="sw" id="sportsw"></div></header>
 <input type="file" id="slipfile" accept="image/*" multiple hidden onchange="if(this.files.length){runScan([...this.files]);this.value=''}">
 <main id="view"><div class="muted">Loading…</div></main>
+<div id="slipbar" hidden onclick="location.hash='#/slip'"></div>
 <nav id="nav"></nav>
 <script>
 const PAGES = "https://cinderssc-gypsy.github.io/pl-stats/data.json";
@@ -158,15 +165,18 @@ function viewGW(){
   return h;
 }
 
-function statBlock(st, home, away){
+function statBlock(st, home, away, key, f){
+  const ln = (label, o, leg) => { if (!f) return `<div class="line"><div class="t">${label}</div><div class="v ${cls(o)}"><b>${pct(o)}</b></div></div>`;
+    const lg = fbLeg(f, leg), on = inSlip(lg);
+    return `<div class="line pickable${on ? " picked" : ""}" onclick="slipToggle(${regLeg(lg)})"><div class="t">${label}${on ? " ✓" : ""}</div><div class="v ${cls(o)}"><b>${pct(o)}</b></div></div>`; };
   const tot = st.home_exp + st.away_exp;
   return `<div class="card"><div class="row between"><b>${st.label}</b><span class="small muted">expected ${tot.toFixed(1)} total</span></div>
     <div class="statrow"><div class="n">${st.home_exp.toFixed(1)}</div>
       <div class="dual"><div class="h" style="flex:${st.home_exp}"></div><div class="a" style="flex:${st.away_exp}"></div></div>
       <div class="n r">${st.away_exp.toFixed(1)}</div></div>
-    <div class="lines">${st.total_lines.map(l=>`<div class="line"><div class="t">Over ${l.line}</div><div class="v ${cls(l.over)}"><b>${pct(l.over)}</b></div></div>`).join("")}</div>
-    <div class="lines">${st.home_lines.map(l=>`<div class="line"><div class="t">${sh(home)} o${l.line}</div><div class="v ${cls(l.over)}"><b>${pct(l.over)}</b></div></div>`).join("")}
-    ${st.away_lines.map(l=>`<div class="line"><div class="t">${sh(away)} o${l.line}</div><div class="v ${cls(l.over)}"><b>${pct(l.over)}</b></div></div>`).join("")}</div></div>`;
+    <div class="lines">${st.total_lines.map(l=>ln(`Over ${l.line}`, l.over, {t:"tot", stat:key, ou:"over", line:String(l.line)})).join("")}</div>
+    <div class="lines">${st.home_lines.map(l=>ln(`${sh(home)} o${l.line}`, l.over, {t:"team", stat:key, side:"H", ou:"over", line:String(l.line)})).join("")}
+    ${st.away_lines.map(l=>ln(`${sh(away)} o${l.line}`, l.over, {t:"team", stat:key, side:"A", ou:"over", line:String(l.line)})).join("")}</div></div>`;
 }
 
 // ---------- Table ----------
@@ -575,6 +585,8 @@ function saveDraft(){
     if (l.kind === "nba" && l.mk !== "ml" && isNaN(parseFloat(l.line))) return err(`Enter the line for selection ${i+1}, e.g. 24.5.`);
   }
   const fromScan = draft.fromScan;
+  if (draft.fromSlip) { SLIP = {legs: [], odds: "", stake: "", book: SLIP.book}; saveSlip(); }
+  delete draft.fromSlip;
   const b = {...draft, stake, odds: odds > 1 ? odds : 0, comm: parseFloat(draft.comm) || 0, legs: draft.legs.map(l => ({...l, override: l.override || null}))};
   delete b.fromScan;
   if (!b.id) { b.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); b.manual = b.manual || null; BETS.push(b); }
@@ -1160,9 +1172,12 @@ function viewNbGames(){
   return (h || `<div class="note">No NBA games in the next three days.</div>`) + `<div class="note">Player numbers are the expected amount for the next game, from recent per-minute form, likely minutes, injuries and the opponent.</div>`;
 }
 let nbStat = "pts";
-function propRow(pid){
+function propRow(pid, g){
   const p = NB.players[pid]; if (!p || !p.proj) return "";
   const st = p.proj.stats[nbStat], L = mainLine(st);
+  if (g) return `<div class="prow tap" onclick="location.hash='#/n/player/${pid}'"><div class="nm"><div>${esc(p.name)}${injBadge(p)}</div>
+    <div class="small muted">${esc(p.pos || "")} · ~${Math.round(p.proj.min)} mins · proj ${st.mu}</div></div>
+    <div style="text-align:right">${pick(`o${L.l}`, L.p, nbLeg(g, {t:"nbprop", pid, stat:nbStat, ou:"over", line:String(L.l)}))}</div></div>`;
   return `<div class="prow tap" onclick="location.hash='#/n/player/${pid}'"><div class="nm"><div>${esc(p.name)}${injBadge(p)}</div>
     <div class="small muted">${esc(p.pos || "")} · ~${Math.round(p.proj.min)} mins · avg ${nbStat in p.avg ? p.avg[nbStat] : (NBA_COMBO[nbStat] || []).reduce((s, x) => s + p.avg[x], 0).toFixed(1)}</div></div>
     <div style="text-align:right"><div class="val">${st.mu}</div><div class="small ${cls(L.p)}">o${L.l} <b>${pct(L.p)}</b></div></div></div>`;
@@ -1177,11 +1192,12 @@ function viewNbGame(id){
   return `<div class="card"><div class="teams" style="text-align:center">${esc(A.name)}<span class="vs">@</span>${esc(H.name)}</div>
     <div class="bar"><div class="a" style="flex:${1-f.pHome}">${pct(1-f.pHome)}</div><div class="h" style="flex:${f.pHome}">${pct(f.pHome)}</div></div>
     <div class="row between small muted"><span>${esc(f.away.abbr)} win</span><span>Projected ${Math.round(f.expAway)}-${Math.round(f.expHome)}</span><span>${esc(f.home.abbr)} win</span></div>
-    <div class="chips" style="justify-content:center">${Object.entries(f.pOver).map(([L, p]) => chip(`Total o${L}`, p)).join("")}</div>
+    <div class="chips" style="justify-content:center">${pick(f.away.abbr + " win", 1 - f.pHome, nbLeg(f, {t:"nbml", side:"A"}))}${pick(f.home.abbr + " win", f.pHome, nbLeg(f, {t:"nbml", side:"H"}))}</div>
+    <div class="chips" style="justify-content:center">${Object.entries(f.pOver).map(([L, p]) => pick(`Total o${L}`, p, nbLeg(f, {t:"nbtot", ou:"over", line:String(L)}))).join("")}</div>
     <button class="btn2" style="width:100%;margin-top:12px" onclick="simGoNB('${f.id}')">Simulate a bet builder for this game</button></div>
     <h2>Player projections</h2>${statSeg()}
-    <h2>${esc(A.name)}</h2><div class="card" style="padding:4px 12px">${f.players.away.map(propRow).join("") || `<div class="muted small" style="padding:10px">No player data yet.</div>`}</div>
-    <h2>${esc(H.name)}</h2><div class="card" style="padding:4px 12px">${f.players.home.map(propRow).join("") || `<div class="muted small" style="padding:10px">No player data yet.</div>`}</div>
+    <h2>${esc(A.name)}</h2><div class="card" style="padding:4px 12px">${f.players.away.map(pid => propRow(pid, f)).join("") || `<div class="muted small" style="padding:10px">No player data yet.</div>`}</div>
+    <h2>${esc(H.name)}</h2><div class="card" style="padding:4px 12px">${f.players.home.map(pid => propRow(pid, f)).join("") || `<div class="muted small" style="padding:10px">No player data yet.</div>`}</div>
     <div class="note">The % is the chance of going <b>over</b> the line shown. Tap a player for every line and their last 10 games.</div>`;
 }
 function viewNbPlayer(pid){
@@ -1198,7 +1214,8 @@ function viewNbPlayer(pid){
     ${p.proj ? `<h2>Next game · v ${esc(p.proj.opp)} · ~${Math.round(p.proj.min)} mins</h2>
       <div class="card">${NBSTAT.map(s => { const x = p.proj.stats[s]; return `<div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)">
         <div style="min-width:86px"><b>${SHORTLBL[s]}</b> <span class="small muted">${x.mu}</span></div>
-        <div class="row" style="gap:6px">${x.lines.map(L => `<span class="chip ${cls(L.p)}">o${L.l} <b>${pct(L.p)}</b></span>`).join("")}</div></div>`; }).join("")}</div>` : `<div class="note">No game in the next three days.</div>`}
+        <div class="row" style="gap:6px">${(() => { const g = NB.fixtures.find(x => x.id === p.proj.game);
+          return x.lines.map(L => g ? pick(`o${L.l}`, L.p, nbLeg(g, {t:"nbprop", pid, stat:s, ou:"over", line:String(L.l)})) : `<span class="chip ${cls(L.p)}">o${L.l} <b>${pct(L.p)}</b></span>`).join(""); })()}</div></div>`; }).join("")}</div>` : `<div class="note">No game in the next three days.</div>`}
     <h2>Last ${L10.length} games${line != null ? ` · over ${line} ${SHORTLBL[nbStat]}: ${hits}/${L10.length}` : ""}</h2>${statSeg()}
     <div class="card" style="padding:6px 10px"><table><tr><th></th><th>Date</th><th>Opp</th><th>Min</th><th>${SHORTLBL[nbStat]}</th><th>PTS</th><th>REB</th><th>AST</th></tr>
     ${L10.map(r => { const v = val(r, nbStat); const hit = line != null && v > line; return `<tr><td></td><td>${new Date(r[0]).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</td><td>${esc(r[1])}</td><td>${r[2]}</td>
@@ -1767,8 +1784,8 @@ function simSaveBet(){
   draft.legs = legs; draft.odds = SIM.odds || ""; draft.note = "From the simulator";
   location.hash = "#/bets/new";
 }
-function simToTracker(l, f){
-  if (SIM.sport === "nba") {
+function simToTracker(l, f, sport){
+  if ((sport || l.sport || SIM.sport) === "nba") {
     const base = {kind: "nba", gid: f.id, home: f.home.abbr, away: f.away.abbr, odds: "", side: l.side || "H", ou: l.ou || "over", line: l.line || "", player: "", pname: "", stat: "pts"};
     if (l.t === "nbprop") return {...base, mk: "prop", player: l.pid, pname: (NB.players[l.pid] || {}).name || "", stat: l.stat};
     return {...base, mk: {nbml: "ml", nbtot: "total", nbteam: "tteam", nbspread: "spread"}[l.t]};
@@ -1793,6 +1810,122 @@ let SETTINGS = (() => { try { return {bank: 200, kelly: 0.25, minEdge: 0.03, ...
 function saveSettings(){ try { localStorage.setItem(SET_KEY, JSON.stringify(SETTINGS)); } catch(e) {} }
 function kellyStake(p, odds){ const b = odds - 1; if (b <= 0) return 0; const k = (p * odds - 1) / b; return Math.max(0, Math.round(SETTINGS.bank * SETTINGS.kelly * k * 100) / 100); }
 const stakeNote = () => `${Math.round(SETTINGS.kelly * 100)}% Kelly on a ${money(SETTINGS.bank)} bank`;
+
+// ---------- Bet slip (build a bet from the stats pages) ----------
+let SLIP = (() => { try { return {legs: [], odds: "", stake: "", book: "", ...JSON.parse(localStorage.getItem("plstats_slip") || "{}")}; } catch(e) { return {legs: [], odds: "", stake: "", book: ""}; } })();
+let SLIP_RES = null;
+function saveSlip(){ SLIP_RES = null; try { localStorage.setItem("plstats_slip", JSON.stringify(SLIP)); } catch(e) {} }
+// legs offered on screen are registered here, so buttons only need a number
+let LEG_REG = [];
+function regLeg(leg){ LEG_REG.push(leg); return LEG_REG.length - 1; }
+const legSig = l => JSON.stringify([l.sport, l.key, l.t, l.sel, l.stat, l.side, l.ou, l.line, l.half, l.pid, l.prop]);
+function slipToggle(i){
+  const leg = LEG_REG[i]; if (!leg) return;
+  const at = SLIP.legs.findIndex(x => legSig(x) === legSig(leg));
+  if (at >= 0) { SLIP.legs.splice(at, 1); toast(`Removed from your slip`, 1800); }
+  else { SLIP.legs.push(leg); toast(`<div class="row between"><span>Added to your slip · ${SLIP.legs.length} selection${SLIP.legs.length > 1 ? "s" : ""}</span><a href="#/slip" class="chip" style="color:var(--text)">View</a></div>`, 2500); }
+  saveSlip(); route(true);
+}
+const inSlip = leg => SLIP.legs.some(x => legSig(x) === legSig(leg));
+// a tappable chance: adds/removes that selection
+function pick(label, p, leg, extra){
+  const on = inSlip(leg);
+  return `<button class="chip pick ${cls(p)}${on ? " picked" : ""}" onclick="event.stopPropagation();slipToggle(${regLeg(leg)})" ${extra || ""}>${label} <b>${pct(p)}</b>${on ? " ✓" : ""}</button>`;
+}
+const fbLeg = (f, o) => ({sport: "fb", key: fxKey(f), match: `${f.home} v ${f.away}`, ko: f.kickoff, ...o});
+const nbLeg = (g, o) => ({sport: "nba", key: g.id, match: `${g.away.abbr} @ ${g.home.abbr}`, ko: g.date, ...o});
+const slipFx = l => l.sport === "nba" ? (NB && NB.fixtures || []).find(g => g.id === l.key) : (D && D.fixtures || []).find(f => fxKey(f) === l.key);
+
+function slipCompute(){
+  if (SLIP_RES) return SLIP_RES;
+  const groups = {};
+  SLIP.legs.forEach((l, i) => { (groups[l.sport + "|" + l.key] = groups[l.sport + "|" + l.key] || []).push({l, i}); });
+  const p = new Array(SLIP.legs.length).fill(null); let all = 1, stale = false;
+  for (const g of Object.values(groups)) {
+    const f = slipFx(g[0].l);
+    if (!f || (g[0].l.sport === "fb" && !f.sim)) { stale = true; all = null; continue; }
+    const legs = g.map(x => x.l);
+    const r = g[0].l.sport === "nba" ? simNBA(f, legs) : simFootball(f, legs);
+    g.forEach((x, k) => p[x.i] = r.p[k]);
+    if (all != null) all *= r.all;
+  }
+  SLIP_RES = {p, all, stale, matches: Object.keys(groups).length};
+  return SLIP_RES;
+}
+const BOOK_URL = {"Bet365": "https://www.bet365.com/", "Sky Bet": "https://m.skybet.com/", "Paddy Power": "https://www.paddypower.com/",
+  "William Hill": "https://sports.williamhill.com/betting/en-gb", "Betfair Sportsbook": "https://www.betfair.com/sport/", "Betfair Exchange": "https://www.betfair.com/exchange/plus/",
+  "Smarkets": "https://smarkets.com/", "Matchbook": "https://www.matchbook.com/", "Ladbrokes": "https://sports.ladbrokes.com/", "Coral": "https://sports.coral.co.uk/",
+  "BetVictor": "https://www.betvictor.com/", "Betway": "https://betway.com/en/sports", "Unibet": "https://www.unibet.co.uk/betting/sports/", "Boylesports": "https://www.boylesports.com/sports",
+  "Star Sports": "https://www.starsports.bet/", "Betfred": "https://www.betfred.com/sport"};
+function slipText(){
+  const r = slipCompute(), by = {};
+  SLIP.legs.forEach((l, i) => { (by[l.match] = by[l.match] || []).push(`  • ${slipLabel(l)}`); });
+  const odds = parseOdds(SLIP.odds);
+  return `PL Stats slip\n${Object.entries(by).map(([m, ls]) => `${m}\n${ls.join("\n")}`).join("\n")}` +
+    (r.all != null ? `\nOur chance ${pctD(r.all)} · fair odds ${fairOdds(r.all).toFixed(2)} (${fracOdds(fairOdds(r.all))})` : "") +
+    (odds > 1 ? `\nTarget price ${SLIP.odds}` : "");
+}
+function slipLabel(l){ const f = slipFx(l); return f ? simLegLabel(l, f) : (l.label || "Selection"); }
+async function slipCopy(){
+  const t = slipText(); let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch(e) {
+    try { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch(e2) {} }
+  toast(ok ? "Selections copied. Paste them anywhere, or keep them to hand while you add them in the bookmaker's app." : "Couldn't copy on this phone.", 3500);
+}
+function slipOpenBook(){
+  const url = BOOK_URL[SLIP.book] || "https://www.google.com/search?q=" + encodeURIComponent((SLIP.book || "bookmaker") + " " + (SLIP.legs[0] || {}).match);
+  slipCopy();
+  setTimeout(() => { const a = document.createElement("a"); a.href = url; a.rel = "noopener";
+    if (!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform())) a.target = "_blank";
+    document.body.appendChild(a); a.click(); a.remove(); }, 400);
+}
+function slipPlaced(){
+  const legs = SLIP.legs.map(l => { const f = slipFx(l); if (!f) return {kind: "other", desc: `${l.label || "Selection"} (${l.match})`, odds: ""};
+    return simToTracker(l, f, l.sport); });
+  startDraft(null);
+  draft.legs = legs; draft.odds = SLIP.odds || ""; draft.stake = SLIP.stake || ""; draft.book = SLIP.book || ""; draft.note = "From the slip"; draft.fromSlip = true;
+  location.hash = "#/bets/new";
+}
+function slipClear(){ SLIP = {legs: [], odds: "", stake: "", book: SLIP.book}; saveSlip(); route(true); }
+function viewSlip(){
+  setHead("Bet slip", SLIP.legs.length ? `${SLIP.legs.length} selection${SLIP.legs.length > 1 ? "s" : ""}` : "Empty", true);
+  if (!SLIP.legs.length) return `<div class="note">Tap any chance in the match, player or NBA game screens to add it here. Tap it again to take it off. Selections from the same match are worked out together (they're linked); different matches are multiplied.</div>`;
+  for (const l of SLIP.legs) if (!l.label) { const f = slipFx(l); if (f) l.label = simLegLabel(l, f); }
+  const r = slipCompute(), odds = parseOdds(SLIP.odds), stake = parseFloat(SLIP.stake);
+  const by = {}; SLIP.legs.forEach((l, i) => { (by[l.match] = by[l.match] || []).push({l, i}); });
+  const fair = r.all != null ? fairOdds(r.all) : null;
+  const ev = r.all != null && odds > 1 ? r.all * odds - 1 : null;
+  return `${Object.entries(by).map(([m, ls]) => `<h2>${esc(m)}</h2><div class="card">${ls.map(({l, i}) => `<div class="prow"><div class="nm"><div>${esc(slipLabel(l))}</div>
+      <div class="small muted">${r.p[i] != null ? `on its own ${pctD(r.p[i])}` : "not in this week's data any more"}</div></div>
+      <button class="x" onclick="SLIP.legs.splice(${i},1);saveSlip();route(true)">Remove</button></div>`).join("")}</div>`).join("")}
+    <div class="card" style="text-align:center">
+      ${r.all != null ? `<div class="small muted">All ${SLIP.legs.length} together${r.matches > 1 ? ` across ${r.matches} matches` : ""}</div><div class="big" style="font-size:34px">${pctD(r.all)}</div>
+        <div class="small muted">Fair odds <b style="color:var(--text)">${fair.toFixed(2)}</b> (${fracOdds(fair)})</div>` : `<div class="small muted">Some selections are from games no longer in the data, so the combined chance can't be worked out.</div>`}
+      <div class="ctrl" style="margin-top:12px">
+        <div style="flex:1"><label class="lb">Bookmaker</label><select style="width:100%" onchange="SLIP.book=this.value;saveSlip();route(true)"><option value="">Choose</option>${BOOKS.concat(["Betfred"]).map(b => `<option ${SLIP.book === b ? "selected" : ""}>${b}</option>`).join("")}</select></div>
+        <div style="flex:1"><label class="lb">Their price</label><input value="${esc(SLIP.odds)}" placeholder="e.g. 9/1" onchange="SLIP.odds=this.value;saveSlip();route(true)" style="width:100%"></div></div>
+      ${ev != null ? `<div style="font-weight:700;color:${ev > 0 ? "var(--good)" : "#ff5d6c"}">${ev > 0 ? `Value: about ${Math.round(ev * 100)}% edge` : `No value: the price is ${Math.round(-ev * 100)}% short`}</div>
+        ${ev > 0 ? `<div class="small muted">Suggested stake ${money(kellyStake(r.all, odds))} (${esc(stakeNote())})</div>` : ""}` : ""}
+      <div class="ctrl" style="margin-top:8px"><div style="flex:1"><label class="lb">Your stake £</label><input inputmode="decimal" value="${esc(SLIP.stake)}" placeholder="${ev > 0 ? kellyStake(r.all, odds) : "5"}" onchange="SLIP.stake=this.value;saveSlip();route(true)" style="width:100%"></div>
+        <div style="flex:1;text-align:left"><label class="lb">Returns</label><div style="padding:9px 0;font-weight:700">${odds > 1 && stake > 0 ? money(stake * odds) : "–"}</div></div></div>
+    </div>
+    <button class="btn" onclick="slipOpenBook()">${SLIP.book ? `Copy and open ${esc(SLIP.book)}` : "Copy and open bookmaker"}</button>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn2" style="flex:1" onclick="slipCopy()">Copy selections</button><button class="btn2" style="flex:1" onclick="slipPlaced()">I've placed it</button></div>
+    <div class="row" style="gap:8px;margin-top:8px">${r.matches === 1 ? `<button class="btn2" style="flex:1" onclick="slipToSim()">Open in simulator</button>` : ""}<button class="btn2" style="flex:1" onclick="slipClear()">Clear slip</button></div>
+    <div class="note">Bookmakers don't let other apps fill in their bet slip, so this copies your selections and opens the bookmaker for you to add them. When it's placed, tap <b>I've placed it</b> (or share the slip from the bookmaker's app) and it's tracked.</div>`;
+}
+function slipToSim(){
+  const l0 = SLIP.legs[0]; if (!l0) return; const f = slipFx(l0); if (!f) return;
+  SPORT = l0.sport; simReset(l0.sport, l0.sport === "nba" ? f.id : String(D.fixtures.indexOf(f)));
+  SIM.legs = SLIP.legs.map(l => ({...l})); SIM.odds = SLIP.odds; location.hash = "#/sim";
+}
+function slipBar(){
+  const el = $("#slipbar"); if (!el) return;
+  const k = location.hash.replace(/^#\/?/, "").split("/")[0];
+  if (!SLIP.legs.length || ["slip", "bets", "bet", "scan", "backup", "diag"].includes(k)) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<span><b>Slip</b> · ${SLIP.legs.length} selection${SLIP.legs.length > 1 ? "s" : ""}</span><span class="chip" style="color:#0b0f17;background:var(--accent);border-color:var(--accent)">View</span>`;
+}
 
 // ---------- Match centre (Preview · Lineups · Props · Stats) ----------
 let LINEUPS = (() => { try { return JSON.parse(localStorage.getItem("plstats_lineups") || "{}"); } catch(e) { return {}; } })();
@@ -1881,18 +2014,22 @@ function fxPreview(f, i, lu){
       ${chip("Over 2.5", adj.over_2_5)}${delta(adj.over_2_5, g.over_2_5)} ${chip("BTTS", adj.btts)}${delta(adj.btts, g.btts)}</div></div>` : ""}
     <div class="card"><div class="teams" style="text-align:center">${esc(f.home)}<span class="vs">v</span>${esc(f.away)}</div>
     <div class="bar"><div class="h" style="flex:${g.home_win}">${pct(g.home_win)}</div><div class="d" style="flex:${g.draw}">${pct(g.draw)}</div><div class="a" style="flex:${g.away_win}">${pct(g.away_win)}</div></div>
-    <div class="row between small muted"><span>${sh(f.home)} win</span><span>Draw</span><span>${sh(f.away)} win</span></div>
-    <div class="chips" style="justify-content:center">${chip("Over 1.5",g.over_1_5)}${chip("Over 2.5",g.over_2_5)}${chip("Over 3.5",g.over_3_5)}${chip("BTTS",g.btts)}
-    ${chip(sh(f.home)+" clean sheet",g.home_clean_sheet)}${chip(sh(f.away)+" clean sheet",g.away_clean_sheet)}</div>
+    ${f.sim ? `<div class="chips" style="justify-content:center">${pick(sh(f.home) + " win", g.home_win, fbLeg(f, {t:"res", sel:"H"}))}${pick("Draw", g.draw, fbLeg(f, {t:"res", sel:"D"}))}${pick(sh(f.away) + " win", g.away_win, fbLeg(f, {t:"res", sel:"A"}))}
+      ${pick(sh(f.home) + " or draw", g.home_win + g.draw, fbLeg(f, {t:"dc", sel:"1X"}))}${pick(sh(f.away) + " or draw", g.away_win + g.draw, fbLeg(f, {t:"dc", sel:"X2"}))}</div>
+    <div class="chips" style="justify-content:center">${pick("Over 1.5",g.over_1_5, fbLeg(f, {t:"tot", stat:"goals", ou:"over", line:"1.5"}))}${pick("Over 2.5",g.over_2_5, fbLeg(f, {t:"tot", stat:"goals", ou:"over", line:"2.5"}))}${pick("Over 3.5",g.over_3_5, fbLeg(f, {t:"tot", stat:"goals", ou:"over", line:"3.5"}))}
+    ${pick("Under 2.5", 1 - g.over_2_5, fbLeg(f, {t:"tot", stat:"goals", ou:"under", line:"2.5"}))}${pick("BTTS",g.btts, fbLeg(f, {t:"btts", sel:"yes"}))}${pick("BTTS no", 1 - g.btts, fbLeg(f, {t:"btts", sel:"no"}))}
+    ${pick(sh(f.home)+" clean sheet",g.home_clean_sheet, fbLeg(f, {t:"team", stat:"goals", side:"A", ou:"under", line:"0.5"}))}${pick(sh(f.away)+" clean sheet",g.away_clean_sheet, fbLeg(f, {t:"team", stat:"goals", side:"H", ou:"under", line:"0.5"}))}</div>
+    <div class="small muted" style="text-align:center;margin-top:6px">Tap any chance to add it to your slip</div>` : `<div class="row between small muted"><span>${sh(f.home)} win</span><span>Draw</span><span>${sh(f.away)} win</span></div>
+    <div class="chips" style="justify-content:center">${chip("Over 1.5",g.over_1_5)}${chip("Over 2.5",g.over_2_5)}${chip("Over 3.5",g.over_3_5)}${chip("BTTS",g.btts)}</div>`}
     <div class="small muted" style="text-align:center;margin-top:10px">Most likely scores: ${g.likely_scores.map(s=>`<b style="color:var(--text)">${s.score}</b> ${pct(s.p)}`).join(" · ")}</div>
     <button class="btn2" style="width:100%;margin-top:12px" onclick="simGo(${i})">Simulate a bet builder for this match</button></div>
     ${val.length ? `<h2>Value bets</h2><div class="card">${val.map(v => valueRow(v, f, i, false)).join("")}</div>` : ""}
     ${h ? `<h2>Halves</h2><div class="card">
-      <div class="small muted">Half-time result</div><div class="chips">${chip(sh(f.home) + " ahead", h.ht.home)}${chip("Level", h.ht.draw)}${chip(sh(f.away) + " ahead", h.ht.away)}</div>
-      <div class="small muted" style="margin-top:6px">Goals</div><div class="chips">${chip("1st half o0.5", h.h1_over["0.5"])}${chip("1st half o1.5", h.h1_over["1.5"])}${chip("2nd half o0.5", h.h2_over["0.5"])}${chip("2nd half o1.5", h.h2_over["1.5"])}</div>
+      <div class="small muted">Half-time result</div><div class="chips">${pick(sh(f.home) + " ahead", h.ht.home, fbLeg(f, {t:"htres", sel:"H"}))}${pick("Level", h.ht.draw, fbLeg(f, {t:"htres", sel:"D"}))}${pick(sh(f.away) + " ahead", h.ht.away, fbLeg(f, {t:"htres", sel:"A"}))}</div>
+      <div class="small muted" style="margin-top:6px">Goals</div><div class="chips">${pick("1st half o0.5", h.h1_over["0.5"], fbLeg(f, {t:"half", half:1, ou:"over", line:"0.5"}))}${pick("1st half o1.5", h.h1_over["1.5"], fbLeg(f, {t:"half", half:1, ou:"over", line:"1.5"}))}${pick("2nd half o0.5", h.h2_over["0.5"], fbLeg(f, {t:"half", half:2, ou:"over", line:"0.5"}))}${pick("2nd half o1.5", h.h2_over["1.5"], fbLeg(f, {t:"half", half:2, ou:"over", line:"1.5"}))}</div>
       <div class="small muted" style="margin-top:6px">Highest-scoring half</div><div class="chips">${chip("1st", h.highest.first)}${chip("2nd", h.highest.second)}${chip("Equal", h.highest.tie)}</div></div>` : ""}
     <h2>Match stats · expected</h2>
-    ${["goals","shots","sot","corners","fouls","cards"].map(k=>statBlock(f.stats[k],f.home,f.away)).join("")}
+    ${["goals","shots","sot","corners","fouls","cards"].map(k=>statBlock(f.stats[k],f.home,f.away,k,f.sim ? f : null)).join("")}
     <div class="note">${f.ref ? `Referee ${esc(f.ref)} is included in the cards and fouls numbers.` : "The referee isn't known yet, so cards and fouls use an average referee."}</div>`;
 }
 function fxLineups(f, i, lu){
@@ -1923,10 +2060,11 @@ function fxProps(f, i){
   const rows = ["home", "away"].flatMap(s => ((f.props || {})[s] || []).map(p => ({...p, side: s})));
   rows.sort((a, b) => (b.p[propSort] || 0) - (a.p[propSort] || 0));
   return `<div class="chips" style="margin-bottom:10px">${cols.map(([k, v]) => `<button class="chip${propSort === k ? " on" : ""}" onclick="propSort='${k}';route(true)">${v[0]}</button>`).join("")}</div>
-    <div class="card">${rows.filter(p => p.p[propSort] != null).slice(0, 30).map(p => `<div class="prow tap" onclick="simGo(${i}, ${p.id}, '${propSort}')">
-      <div class="nm"><div>${esc(p.name)}${p.xi ? "" : ` <span class="small muted">bench</span>`}</div><div class="small muted">${esc(p.side === "home" ? f.home : f.away)} · ${p.pos} · ~${p.mins} mins</div></div>
-      <div class="val ${cls(p.p[propSort])}"><b>${pct(p.p[propSort])}</b></div></div>`).join("") || `<div class="small muted">No player data for this match.</div>`}</div>
-    <div class="note">Tap a player to add him to the bet builder simulator. ${D.player_stats_source === "espn" ? "Shots and fouls come from each player's match stats this season." : "Shot numbers are estimated from each player's xG and position until match-by-match player stats are collected (fouls appear then too)."} Minutes are from recent games, so a surprise benching changes everything: check the Lineups tab before kick-off.</div>`;
+    <div class="card">${rows.filter(p => p.p[propSort] != null).slice(0, 30).map(p => { const lg = fbLeg(f, {t:"prop", pid:p.id, prop:propSort}), on = inSlip(lg);
+      return `<div class="prow tap" onclick="slipToggle(${regLeg(lg)})" style="${on ? "background:rgba(120,160,255,.08)" : ""}">
+      <div class="nm"><div>${esc(p.name)}${p.xi ? "" : ` <span class="small muted">bench</span>`}${on ? ` <span style="color:var(--accent)">✓ in slip</span>` : ""}</div><div class="small muted">${esc(p.side === "home" ? f.home : f.away)} · ${p.pos} · ~${p.mins} mins</div></div>
+      <div class="val ${cls(p.p[propSort])}"><b>${pct(p.p[propSort])}</b></div></div>`; }).join("") || `<div class="small muted">No player data for this match.</div>`}</div>
+    <div class="note">Tap a player to add him to your slip (tap again to remove). ${D.player_stats_source === "espn" ? "Shots and fouls come from each player's match stats this season." : "Shot numbers are estimated from each player's xG and position until match-by-match player stats are collected (fouls appear then too)."} Minutes are from recent games, so a surprise benching changes everything: check the Lineups tab before kick-off.</div>`;
 }
 function fxStats(f){
   const ref = f.ref && (D.refs || {})[f.ref], lg = D.ref_league || {};
@@ -1986,7 +2124,10 @@ function valueRow(v, f, i, showMatch){
   return `<div class="prow tap" onclick="location.hash='#/fixture/${i}'"><div class="nm"><div>${esc(v.label)}</div>
     <div class="small muted">${showMatch ? esc(f.home + " v " + f.away) + " · " : ""}best ${v.odds.toFixed(2)}${v.b365 ? ` · Bet365 ${(+v.b365).toFixed(2)}` : ""}${v.model != null ? ` · model ${pct(v.model)} / market ${pct(v.market)}` : ""}</div>
     <div class="small muted">Suggested stake ${money(stake)}</div></div>
-    <div class="val" style="color:${v.edge > 0 ? "var(--good)" : "#ff5d6c"}"><b>${v.edge > 0 ? "+" : ""}${Math.round(v.edge * 100)}%</b></div></div>`;
+    <div style="text-align:right"><div class="val" style="color:${v.edge > 0 ? "var(--good)" : "#ff5d6c"}"><b>${v.edge > 0 ? "+" : ""}${Math.round(v.edge * 100)}%</b></div>
+    ${(() => { const m = {H:{t:"res", sel:"H"}, D:{t:"res", sel:"D"}, A:{t:"res", sel:"A"}, O25:{t:"tot", stat:"goals", ou:"over", line:"2.5"}, U25:{t:"tot", stat:"goals", ou:"under", line:"2.5"}}[v.key];
+      if (!m || !f.sim) return ""; const lg = fbLeg(f, m), on = inSlip(lg);
+      return `<button class="chip pick${on ? " picked" : ""}" style="margin-top:4px" onclick="event.stopPropagation();slipToggle(${regLeg(lg)})">${on ? "✓ Slip" : "+ Slip"}</button>`; })()}</div></div>`;
 }
 function allValue(){
   const out = [];
@@ -2137,6 +2278,7 @@ function saveGhToken(){
 
 // ---------- Router ----------
 function route(keepScroll){
+  LEG_REG = [];
   let parts = location.hash.replace(/^#\/?/,"").split("/");
   if (!D && !NB && !["scan","diag"].includes(parts[0])){ $("#view").innerHTML = DATA_READY_DONE ? `<div class="note">No data yet. Connect to the internet and reopen the app.</div>` : `<div class="card" style="text-align:center;padding:28px"><div class="spin"></div></div>`; renderNav(); return; }
   const k = parts[0] || "home";
@@ -2144,7 +2286,7 @@ function route(keepScroll){
   if (["gw","table","teams","players","accuracy","fixture","team","squad","refs"].includes(k) && SPORT !== "fb") { SPORT = "fb"; try { localStorage.setItem("plstats_sport", "fb"); } catch(e) {} }
   renderNav();
   const fbOk = f => () => D ? f() : nbNoData();
-  const views = {home:viewHome, sim:viewSim, analysis:viewAnalysis,
+  const views = {home:viewHome, sim:viewSim, analysis:viewAnalysis, slip:viewSlip,
                  gw:fbOk(viewGW), table:fbOk(viewTable), teams:fbOk(viewTeams), players:fbOk(viewPlayers), accuracy:fbOk(viewAccuracy), refs:fbOk(viewRefs),
                  fixture:fbOk(()=>viewFixtureCentre(parts[1], parts[2])), team:fbOk(()=>viewTeam(parts[1])), squad:fbOk(()=>viewSquad(parts[1])),
                  bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup, scan:viewScan, diag:viewDiag,
@@ -2157,10 +2299,11 @@ function route(keepScroll){
   if (!((k==="bets"&&parts[1]==="new")||(k==="bet"&&parts[2]==="edit"))) draft = null;
   if (document.querySelector("[data-k]")) bindForm();
   const tab0 = k === "diag" ? "bets" : null;
-  const tab = tab0 || (k === "n" ? "games"
+  const tab = tab0 || (k === "slip" ? "sim" : k === "n" ? "games"
     : ({gw:"games", fixture:"games", team:"games", table:"games", teams:"games", players:"games", accuracy:"games", refs:"games", squad:"games", bet:"bets", backup:"bets", scan:"bets"}[k] || k));
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.tab===tab));
   if (BETS_DIRTY) { BETS_DIRTY = false; saveBets(); }
+  slipBar(); document.body.classList.toggle("has-slip", !$("#slipbar").hidden);
   if (!keepScroll) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", () => route());
