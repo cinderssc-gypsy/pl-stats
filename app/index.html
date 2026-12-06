@@ -981,7 +981,17 @@ function pickSlips(){ $("#slipfile").click(); }
 
 // ---------- Share from other apps (Android share menu) ----------
 let SHARED = false;
-const nativePlugin = name => window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? Capacitor.registerPlugin(name) : null;
+// Call an Android add-on directly through the app's built-in bridge (this page doesn't load
+// Capacitor's JS library, so Capacitor.registerPlugin isn't available here).
+const nativePlugin = name => {
+  const C = window.Capacitor;
+  if (!(C && C.isNativePlatform && C.isNativePlatform())) return null;
+  return new Proxy({}, {get: (_, method) => opts => {
+    if (typeof C.nativePromise === "function") return C.nativePromise(name, method, opts || {});
+    if (typeof C.registerPlugin === "function") return C.registerPlugin(name)[method](opts || {});
+    return Promise.reject(new Error("app bridge can't call add-ons"));
+  }});
+};
 function b64ToBlob(b64, type){ const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type}); }
 const BOOT_AT = Date.now();
 function shareBanner(text){
