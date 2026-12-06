@@ -79,6 +79,9 @@ nav a.on{color:var(--accent)}
 .x{background:none;border:0;color:#ff8f99;font-size:13px;font-weight:700}
 textarea{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,monospace}
 input[type=date]{color-scheme:dark}
+.spin{width:34px;height:34px;border:4px solid var(--panel2);border-top-color:var(--accent);border-radius:50%;margin:0 auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+details summary{cursor:pointer}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:8px;font-weight:650;font-size:13px}
 .seg button.on{background:var(--panel2);color:var(--text)}
@@ -86,6 +89,7 @@ input[type=date]{color-scheme:dark}
 </head>
 <body>
 <header><button class="back" id="back" hidden aria-label="Back">‹</button><div style="flex:1"><h1 id="title">PL Stats</h1><div class="sub" id="sub"></div></div></header>
+<input type="file" id="slipfile" accept="image/*" multiple hidden onchange="if(this.files.length){runScan([...this.files]);this.value=''}">
 <main id="view"><div class="muted">Loading…</div></main>
 <nav id="nav">
   <a href="#/" data-k="gw"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Gameweek</a>
@@ -268,7 +272,8 @@ const money = v => (v < 0 ? "-£" : "£") + Math.abs(v).toFixed(2);
 const FX = () => D.season_fixtures || [];
 const fxById = id => FX().find(f => f.id === id);
 const STAT = {goals:["hg","ag","goals"], corners:["hc","ac","corners"], cards:["hk","ak","cards"],
-              sot:["hst","ast","shots on target"], shots:["hs","as","shots"], fouls:["hf","af","fouls"]};
+              sot:["hst","ast","shots on target"], shots:["hs","as","shots"], fouls:["hf","af","fouls"],
+              fk:["af","hf","free kicks"]};  // free kicks won = the other team's fouls
 const MARKETS = {"1x2":"Match result", dc:"Double chance", btts:"Both teams to score", total:"Match total (over/under)",
                  team:"Team total (over/under)", score:"Player to score (anytime)", card:"Player to be carded"};
 const BOOKS = ["Bet365","Sky Bet","Paddy Power","William Hill","Betfair Sportsbook","Betfair Exchange","Smarkets","Matchbook","Ladbrokes","Coral","BetVictor","Betway","Unibet","Boylesports","Star Sports"];
@@ -288,8 +293,8 @@ function legLabel(l){
     case "1x2": return l.sel === "D" ? "Draw" : `${l.sel === "A" ? A : H} to win`;
     case "dc": return {"1X":`${H} or draw`,"X2":`${A} or draw`,"12":`${H} or ${A}`}[l.sel] || "Double chance";
     case "btts": return `Both teams to score: ${l.sel === "no" ? "No" : "Yes"}`;
-    case "total": return `${l.ou === "under" ? "Under" : "Over"} ${l.line} ${STAT[l.stat||"goals"][2]}`;
-    case "team": return `${side} ${l.ou === "under" ? "under" : "over"} ${l.line} ${STAT[l.stat||"goals"][2]}`;
+    case "total": return `${l.ou === "under" ? "Under" : "Over"} ${l.line} ${STAT[l.stat||"goals"][2]}${l.tw ? " (3-way)" : ""}`;
+    case "team": return `${side} ${l.ou === "under" ? "under" : "over"} ${l.line} ${STAT[l.stat||"goals"][2]}${l.tw ? " (3-way)" : ""}`;
     case "score": return `${l.player || "Player"} to score`;
     case "card": return `${l.player || "Player"} to be carded`;
   }
@@ -301,7 +306,7 @@ function legStatus(l){
   if (l.kind !== "pl") return "pending";
   const f = fxById(l.fx); if (!f || !f.r) return "pending";
   const r = f.r, hg = r.hg, ag = r.ag;
-  const ou = (v, line, dir) => v == null ? "pending" : v === line ? "void" : ((v > line) === (dir !== "under") ? "won" : "lost");
+  const ou = (v, line, dir) => v == null ? "pending" : v === line ? (l.tw ? "lost" : "void") : ((v > line) === (dir !== "under") ? "won" : "lost");
   switch (l.mk) {
     case "1x2": { const res = hg > ag ? "H" : hg === ag ? "D" : "A"; return res === l.sel ? "won" : "lost"; }
     case "dc": { const res = hg > ag ? "1" : hg === ag ? "X" : "2"; return (l.sel||"").includes(res) ? "won" : "lost"; }
@@ -317,7 +322,7 @@ function betOutcome(b){
   // returns {status, ret} ; status: won|lost|void|pending|check|cashout
   if (b.manual) {
     const st = b.manual.status;
-    const ret = st === "won" ? winReturn(b, b.odds) : st === "void" ? b.stake : st === "cashout" ? +b.manual.ret || 0 : 0;
+    const ret = b.manual.ret != null && b.manual.ret !== "" ? +b.manual.ret : st === "won" ? winReturn(b, b.odds) : st === "void" ? b.stake : 0;
     return {status: st, ret};
   }
   const sts = b.legs.map(legStatus);
@@ -387,7 +392,8 @@ function viewBets(){
         <div><div class="big">${s.won + s.lost ? Math.round(100 * s.won / (s.won + s.lost)) + "%" : "–"}</div><div class="small muted">win rate</div></div></div>
       <div class="row between small muted" style="margin-top:10px"><span>Staked ${money(s.staked)} · returned ${money(s.ret)}</span><span>${s.pend} open (${money(s.pendStake)})</span></div>
       ${plChart(s.series)}</div>` : `<div class="note">Add the bets you place and they'll settle themselves from the Premier League results each morning. Bets on other sports can be settled with a tap.</div>`;
-  return `<button class="btn" onclick="location.hash='#/bets/new'">+ Add a bet</button>
+  return `<div class="row" style="gap:8px"><button class="btn" style="flex:1" onclick="location.hash='#/bets/new'">+ Add a bet</button>
+    <button class="btn" style="flex:1;background:var(--home);color:#0b0f17" onclick="pickSlips()">Scan bet slip</button></div>
     ${head}
     ${BETS.length ? `<div class="seg">${[["all","All"],["pending","Open"],["settled","Settled"]].map(([k,t])=>`<button class="${betFilter===k?"on":""}" onclick="betFilter='${k}';route()">${t}</button>`).join("")}</div>` : ""}
     ${list.map(({b, o}) => {
@@ -396,8 +402,8 @@ function viewBets(){
       const sub = b.legs.length > 1 ? "" : legMatch(b.legs[0]);
       return `<div class="card tap" onclick="location.hash='#/bet/${b.id}'"><div class="row between" style="align-items:flex-start;gap:10px">
         <div style="min-width:0"><div class="teams" style="font-size:15px">${esc(title)}</div>
-        <div class="small muted">${sub ? esc(sub) + " · " : ""}${esc(b.book || "")} · ${money(b.stake)} @ ${(+b.odds).toFixed(2)}</div></div>
-        <div style="text-align:right;flex:none">${badge(o.status)}<div style="font-weight:750;margin-top:6px;color:${pl==null?"var(--muted)":pl>=0?"var(--good)":"#ff5d6c"}">${pl == null ? "to win " + money(winReturn(b, b.odds) - b.stake) : (pl >= 0 ? "+" : "") + money(pl)}</div></div></div></div>`;
+        <div class="small muted">${sub ? esc(sub) + " · " : ""}${esc(b.book || "")} · ${money(b.stake)}${+b.odds > 1 ? " @ " + (+b.odds).toFixed(2) : ""}</div></div>
+        <div style="text-align:right;flex:none">${badge(o.status)}<div style="font-weight:750;margin-top:6px;color:${pl==null?"var(--muted)":pl>=0?"var(--good)":"#ff5d6c"}">${pl == null ? (+b.odds > 1 ? "to win " + money(winReturn(b, b.odds) - b.stake) : "open") : (pl >= 0 ? "+" : "") + money(pl)}</div></div></div></div>`;
     }).join("")}
     ${groupTable(s.settled, betKind, "Profit by market")}
     ${groupTable(s.settled, b => b.book || "Unknown", "Profit by bookmaker")}
@@ -409,8 +415,8 @@ function viewBet(id){
   const o = betOutcome(b);
   setHead(b.legs.length > 1 ? `${b.legs.length}-fold` : "Single", `${b.book || ""} · placed ${new Date(b.placed).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}`, true);
   const pl = o.ret == null ? null : o.ret - b.stake;
-  return `<div class="card"><div class="row between"><div>${badge(o.status)}</div><div class="big" style="color:${pl==null?"var(--text)":pl>=0?"var(--good)":"#ff5d6c"}">${pl == null ? money(winReturn(b,b.odds)) : (pl>=0?"+":"") + money(pl)}</div></div>
-      <div class="small muted" style="margin-top:6px">${money(b.stake)} @ ${(+b.odds).toFixed(2)}${+b.comm ? ` · ${b.comm}% commission` : ""} · ${pl == null ? "potential return" : "profit / loss"}</div>
+  return `<div class="card"><div class="row between"><div>${badge(o.status)}</div><div class="big" style="color:${pl==null?"var(--text)":pl>=0?"var(--good)":"#ff5d6c"}">${pl == null ? (+b.odds > 1 ? money(winReturn(b,b.odds)) : "Open") : (pl>=0?"+":"") + money(pl)}</div></div>
+      <div class="small muted" style="margin-top:6px">${money(b.stake)}${+b.odds > 1 ? " @ " + (+b.odds).toFixed(2) : ""}${+b.comm ? ` · ${b.comm}% commission` : ""} · ${pl == null ? "potential return" : "profit / loss"}</div>
       ${o.status === "check" ? `<div class="note">A leg was void. Bookmakers recalculate the odds, so enter what you were paid using "Cashed out / other return" below, or add each leg's odds by editing the bet.</div>` : ""}
       ${b.note ? `<div class="small" style="margin-top:8px">${esc(b.note)}</div>` : ""}</div>
     <h2>Selections</h2>
@@ -431,7 +437,7 @@ function setLeg(id, i, s){ const b = BETS.find(x => x.id === id); b.legs[i].over
 function setManual(id, s){
   const b = BETS.find(x => x.id === id);
   if (s === "cashout") { const v = parseFloat($("#cashret").value); if (!(v >= 0)) return; b.manual = {status:"cashout", ret:v}; }
-  else b.manual = s ? {status:s} : null;
+  else b.manual = s ? {status:s, ret:null} : null;
   saveBets(); route();
 }
 let delArm = null;
@@ -479,7 +485,8 @@ function legEditor(l, i){
     (l.mk === "team" ? `<select data-k="legs.${i}.side" data-r>${opt("H", H, l.side)}${opt("A", A, l.side)}</select>` : "") +
     `<select data-k="legs.${i}.stat" data-r>${Object.entries(STAT).map(([k, v]) => opt(k, v[2][0].toUpperCase() + v[2].slice(1), l.stat)).join("")}</select>
      <select data-k="legs.${i}.ou" data-r>${opt("over","Over",l.ou)}${opt("under","Under",l.ou)}</select>
-     <input data-k="legs.${i}.line" inputmode="decimal" value="${esc(l.line)}" style="max-width:90px">`;
+     <input data-k="legs.${i}.line" inputmode="decimal" value="${esc(l.line)}" style="max-width:90px">
+     ${Number.isInteger(+l.line) ? `<label class="small row" style="gap:6px;width:100%"><input type="checkbox" ${l.tw ? "checked" : ""} onchange="draft.legs[${i}].tw=this.checked" style="width:20px;height:20px"> 3-way line (exactly ${l.line} loses, no refund)</label>` : ""}`;
   if (l.mk === "score" || l.mk === "card") {
     const ps = D.players.filter(p => f && (p.team === f.home || p.team === f.away)).sort((a, b) => a.team === b.team ? b.mins - a.mins : a.team < b.team ? -1 : 1);
     fields = `<select data-k="legs.${i}.player" data-r><option value="">${f ? "Choose a player" : "Choose the match first"}</option>${ps.map(p => opt(p.name, `${p.name} (${p.team})`, l.player)).join("")}</select>`;
@@ -493,6 +500,7 @@ function legEditor(l, i){
 }
 function viewBetForm(id){
   if (!draft || (draft.id || null) !== (id || null)) startDraft(id);
+  if (draft.fromScan == null) delete draft.fromScan;
   setHead(id ? "Edit bet" : "Add a bet", "Premier League selections settle themselves", true);
   const exch = /exchange|smarkets|matchbook/i.test(draft.book);
   return `<div class="card">
@@ -506,6 +514,7 @@ function viewBetForm(id){
         <div style="flex:1"><label class="lb">Commission %${exch ? "" : " (exchanges)"}</label><input data-k="comm" inputmode="decimal" value="${esc(draft.comm)}" placeholder="${exch ? "e.g. 2 or 5" : "0"}" style="width:100%"></div></div>
       <input data-k="note" value="${esc(draft.note || "")}" placeholder="Note (optional)" style="width:100%">
     </div>
+    ${draft.manual ? `<div class="note">The slip shows this bet as <b>${draft.manual.status}</b>${draft.manual.ret != null ? `, returning ${money(+draft.manual.ret)}` : ""}. That result will be used. <a href="#" onclick="draft.manual=null;route(true);return false" style="color:var(--accent)">Settle from results instead</a></div>` : ""}
     ${draft.legs.map(legEditor).join("")}
     <div class="row" style="gap:8px;margin-bottom:10px"><button class="btn2" style="flex:1" onclick="draft.legs.push(newLeg('pl'));route()">+ Premier League selection</button>
     <button class="btn2" style="flex:1" onclick="draft.legs.push(newLeg('other'));route()">+ Other selection</button></div>
@@ -524,17 +533,20 @@ function saveDraft(){
   const err = m => { const e = $("#formerr"); e.hidden = false; e.textContent = m; e.scrollIntoView({block:"center"}); };
   const stake = parseFloat(draft.stake), odds = parseOdds(draft.odds);
   if (!(stake > 0)) return err("Enter your stake.");
-  if (!(odds > 1)) return err("Enter the odds, e.g. 2.5 or 6/4.");
+  if (!(odds > 1) && !draft.manual) return err("Enter the odds, e.g. 2.5 or 6/4.");
   for (const [i, l] of draft.legs.entries()) {
     if (l.kind === "pl" && !l.fx) return err(`Choose the match for selection ${i+1}.`);
     if (l.kind === "pl" && (l.mk === "score" || l.mk === "card") && !l.player) return err(`Choose the player for selection ${i+1}.`);
     if (l.kind === "pl" && (l.mk === "total" || l.mk === "team") && isNaN(parseFloat(l.line))) return err(`Enter the line for selection ${i+1}, e.g. 2.5.`);
     if (l.kind === "other" && !l.desc.trim()) return err(`Describe selection ${i+1}.`);
   }
-  const b = {...draft, stake, odds, comm: parseFloat(draft.comm) || 0, legs: draft.legs.map(l => ({...l, override: l.override || null}))};
-  if (!b.id) { b.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); b.manual = null; BETS.push(b); }
+  const fromScan = draft.fromScan;
+  const b = {...draft, stake, odds: odds > 1 ? odds : 0, comm: parseFloat(draft.comm) || 0, legs: draft.legs.map(l => ({...l, override: l.override || null}))};
+  delete b.fromScan;
+  if (!b.id) { b.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); b.manual = b.manual || null; BETS.push(b); }
   else BETS[BETS.findIndex(x => x.id === b.id)] = b;
-  saveBets(); draft = null; location.hash = "#/bets";
+  saveBets(); draft = null;
+  if (fromScan != null && SCAN.bets[fromScan]) { SCAN.bets[fromScan].added = true; location.hash = "#/scan"; } else location.hash = "#/bets";
 }
 
 // ---- backup ----
@@ -554,6 +566,369 @@ function viewBackup(){
     <button class="btn2" id="restb" style="margin-top:8px;width:100%">Restore bets</button><div id="rmsg" class="small muted" style="margin-top:6px"></div></div>`;
 }
 
+// ---------- Bet slip reader (text from a screenshot -> bets) ----------
+const MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+const TEAM_ALIASES = {
+  "Arsenal":["arsenal"], "Aston Villa":["aston villa","villa"], "Bournemouth":["bournemouth","afc bournemouth"],
+  "Brentford":["brentford"], "Brighton":["brighton","brighton & hove albion","brighton and hove albion"],
+  "Burnley":["burnley"], "Chelsea":["chelsea"], "Coventry City":["coventry city","coventry"],
+  "Crystal Palace":["crystal palace","palace"], "Everton":["everton"], "Fulham":["fulham"],
+  "Hull City":["hull city","hull"], "Ipswich Town":["ipswich town","ipswich"], "Leeds":["leeds united","leeds"],
+  "Leicester":["leicester city","leicester"], "Liverpool":["liverpool"], "Man City":["manchester city","man city"],
+  "Man Utd":["manchester united","manchester utd","man united","man utd"], "Newcastle":["newcastle united","newcastle"],
+  "Nott'm Forest":["nottingham forest","nott'm forest","notts forest","forest"], "Sheffield Utd":["sheffield united","sheffield utd"],
+  "Southampton":["southampton"], "Spurs":["tottenham hotspur","tottenham","spurs"], "Sunderland":["sunderland"],
+  "West Ham":["west ham united","west ham"], "Wolves":["wolverhampton wanderers","wolverhampton","wolves"],
+};
+const SLIP_STAT = [  // phrase -> stat key (order matters: longest first)
+  ["shots on target","sot"], ["shots on goal","sot"], ["shots","shots"], ["corners","corners"], ["corner","corners"],
+  ["cards","cards"], ["card","cards"], ["bookings","cards"], ["free kicks","fk"], ["fouls","fouls"], ["goals","goals"], ["goal","goals"],
+];
+function teamIn(text){
+  // OCR often glues "v" onto the first team: "chelseav Liverp.." -> "chelsea v Liverp.."
+  const all = Object.values(TEAM_ALIASES).flat();
+  text = text.replace(/\b([A-Za-z']{4,})v\b/g, (m, w) => all.includes(w.toLowerCase()) ? `${w} v` : m);
+  // every team mentioned, in order, longest alias first; handles "Man Ci..." truncation
+  const t = " " + text.toLowerCase().replace(/[^a-z'&. ]+/g, " ") + " ";
+  const hits = [];
+  for (const [team, al] of Object.entries(TEAM_ALIASES))
+    for (const a of al) { const i = t.indexOf(" " + a + " "); if (i >= 0) { hits.push([i, team, a.length]); break; } }
+  for (const m of text.matchAll(/([A-Za-z' ]+?)(?:\.{2,}|…)/g)) {   // truncated names like "Man Ci..."
+    const words = m[1].trim().toLowerCase().split(/\s+/);
+    for (let k = Math.min(3, words.length); k >= 1; k--) { const pre = words.slice(-k).join(" "); if (pre.length < 4) continue;
+      const hit = Object.entries(TEAM_ALIASES).find(([team, al]) => al.some(a => a.startsWith(pre)) && !hits.some(h => h[1] === team));
+      if (hit) { hits.push([m.index + m[0].length - pre.length, hit[0], pre.length]); break; } }
+  }
+  hits.sort((a, b) => a[0] - b[0]);
+  // drop aliases contained in longer hits (e.g. "villa" inside "aston villa")
+  return hits.filter((h, i) => !hits.some((g, j) => j !== i && g[0] <= h[0] && g[0] + g[2] >= h[0] + h[2] && g[2] > h[2])).map(h => h[1]);
+}
+function cleanLine(l){
+  return l.replace(/[“”"]/g, "").replace(/^(?:[^A-Za-z0-9£#(]+|\(\S\)\s*|[a-zA-Z0-9]\)\s*|[a-zA-Z](?=\s+[A-Z0-9£])\s*|\d(?=\s+[A-Z][a-z])\s*)+/, "").trim();
+}
+const money2 = s => { const m = String(s).match(/£\s?(\d+(?:,\d{3})*(?:\.\d{1,2})?)/); return m ? parseFloat(m[1].replace(/,/g, "")) : null; };
+const allMoney = s => [...String(s).matchAll(/£\s?(\d+(?:,\d{3})*(?:\.\d{1,2})?)/g)].map(m => parseFloat(m[1].replace(/,/g, "")));
+function findOdds(line){
+  if (/#|bet id|\d{3,}\/\d{3,}/i.test(line)) return null;
+  const f = line.match(/(?:^|\s)(\d{1,4}(?:\.\d+)?)\/(\d{1,3})(?=\s|$|\))/);
+  if (f && +f[2] > 0) return {text: `${f[1]}/${f[2]}`, dec: 1 + (+f[1]) / (+f[2])};
+  if (/\bevens\b|\bevs\b/i.test(line)) return {text: "Evens", dec: 2};
+  const d = line.match(/@\s*(\d+\.\d{1,2})\b/);
+  if (d) return {text: d[1], dec: +d[1]};
+  return null;
+}
+function findPlayer(name, teams){
+  const toks = name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z' -]/g, " ").split(/[\s-]+/).filter(t => t.length > 1);
+  if (!toks.length) return null;
+  let best = null, bestScore = 0;
+  for (const p of D.players) {
+    const pt = p.name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[\s-]+/);
+    let score = toks.filter(t => pt.includes(t)).length / toks.length;
+    if (toks.length && pt.includes(toks[toks.length - 1])) score += 0.3;  // surname match
+    if (teams.length && teams.includes(p.team)) score += 0.25;
+    if (score > bestScore) { bestScore = score; best = p; }
+  }
+  return bestScore >= 0.8 ? best : null;
+}
+function pickFixture(teams, dateStr){
+  const fx = FX();
+  let cands = [];
+  if (teams.length >= 2) cands = fx.filter(f => (f.home === teams[0] && f.away === teams[1]) || (f.home === teams[1] && f.away === teams[0]));
+  else if (teams.length === 1) cands = fx.filter(f => f.home === teams[0] || f.away === teams[0]);
+  if (!cands.length) return null;
+  if (dateStr) { const day = cands.filter(f => f.kickoff.slice(0, 10) === dateStr); if (day.length) return day[0]; }
+  if (teams.length >= 2) { const exact = cands.filter(f => f.home === teams[0] && f.away === teams[1]); if (exact.length === 1) return exact[0]; }
+  if (teams.length === 1 && !dateStr) return null;
+  const now = Date.now();  // otherwise the meeting nearest to today
+  return cands.slice().sort((a, b) => Math.abs(new Date(a.kickoff) - now) - Math.abs(new Date(b.kickoff) - now))[0];
+}
+function findDate(text){
+  const m = text.toLowerCase().match(/(\d{1,2})(?:st|nd|rd|th)?\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})/);
+  if (!m) return null;
+  return `${m[3]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}`;
+}
+const BOILER = /^(stake|returns?|returned|potential returns?|share|reuse selections|cash ?out|bet id|open|settled|need help|my bets|money back|rewards|all sports|in-play|casino|gaming|blackjack|roulette|find|home team|away team|bet builder|single|you won)\b|^\d{1,2}[:.]\d{2}\s*$|^[\W\d£.\s]+$/i;
+const NAV = /reuse selections|^share$|money back|need help|all sports|in-play|my bets|blackjack|roulette|casino|gaming|rewards|https?:|www\./i;
+const realWords = l => {
+  if (NAV.test(l)) return false;
+  const words = (l.match(/[A-Za-z]{3,}/g) || []).length, ratio = l.replace(/[^A-Za-z]/g, "").length / Math.max(1, l.replace(/\s/g, "").length);
+  if (/^\d{1,2}[:.]\d{2}\b/.test(l)) return words >= 3 && ratio > 0.6;             // race times, not the phone's clock
+  if (/^[A-Z][a-z]{3,}$/.test(l)) return true;                                   // single names, e.g. horses
+  return words >= 2 && ratio > 0.6;
+};
+const PLAYER_MK = [
+  [/^(shown a card|player to be booked|to be booked|player card|player booked|to be carded)$/i, "card"],
+  [/^(anytime goalscorer|anytime scorer|to score anytime|player to score|anytime goal ?scorer|to score)$/i, "score"],
+];
+function slipSegments(lines){
+  const segs = []; let cur = [];
+  const isStart = l => /^£\s?\d+(?:\.\d\d)?(?:\s*\([^)]*\))?\s+(single|double|treble|bet builder|acca|accumulator|\d+\s*-?\s*fold|trixie|yankee|patent|lucky \d+|each way|e\/w)/i.test(l)
+    || /^bet builder\s*\(\d+\s*legs?\)/i.test(l) || /^(single|double|treble|acca|accumulator|\d+\s*fold)\b.*\d+\/\d+/i.test(l);
+  for (const l of lines) {
+    if (isStart(l) && cur.some(x => !/^bet id/i.test(x))) { segs.push(cur); cur = []; }
+    cur.push(l);
+    if (/^bet id/i.test(l)) { segs.push(cur); cur = []; }
+  }
+  if (cur.length) segs.push(cur);
+  return segs;
+}
+function parseSegment(seg0, ctx){
+  let seg = seg0;
+  const text = seg.join("\n");
+  const bet = {book: ctx.book, legs: [], warnings: [], ref: null, stake: null, odds: null, oddsText: "", result: null, ret: null};
+  const id = text.match(/bet id:?\s*([A-Z0-9/]{6,})/i); if (id) bet.ref = id[1];
+  // stake
+  const head = seg.find(l => /^£\s?\d/.test(l) && /(single|double|treble|builder|acca|accumulator|fold|trixie|yankee|patent|lucky)/i.test(l));
+  for (let i = 0; i < seg.length && bet.stake == null; i++) {
+    if (/^stake\b/i.test(seg[i])) {
+      const same = allMoney(seg[i]); const next = allMoney(seg[i + 1] || "");
+      if (same.length) bet.stake = same[0]; else if (next.length) { bet.stake = next[0]; if (/returns?/i.test(seg[i]) && next.length > 1) bet.ret = next[1]; }
+    }
+  }
+  if (bet.stake == null && head) bet.stake = money2(head);
+  // returns / result
+  const won = text.match(/you won\s*£\s?([\d,.]+)/i) || text.match(/£\s?([\d,.]+)\s*returned/i) || text.match(/returned\s*£\s?([\d,.]+)/i) || text.match(/\bwon\s*£\s?([\d,.]+)/i);
+  if (won) bet.ret = parseFloat(won[1].replace(/,/g, ""));
+  const retIdx = seg.findIndex(l => /^returns?$/i.test(l)); if (bet.ret == null && retIdx >= 0) bet.ret = money2(seg[retIdx + 1] || "");
+  const lostWord = seg.some(l => /\blost\b/i.test(l)), wonWord = /\bwon\b|you won/i.test(text);
+  if (/potential/i.test(text)) bet.ret = null;
+  else if (lostWord && !wonWord) { bet.result = "lost"; bet.ret = 0; }
+  else if (bet.ret != null && bet.ret > 0 && (wonWord || /returned|you won/i.test(text))) bet.result = "won";
+  else if (bet.ret === 0 && /returned|\breturns?\b/i.test(text)) bet.result = "lost";
+  else if (bet.ret > 0 && /\breturns?\b/i.test(text)) bet.result = "won";
+  // odds: prefer header lines, then any line
+  const oddsLine = seg.find(l => /bet builder|^single|^double|^treble|acca|fold/i.test(l) && findOdds(l)) || seg.find(l => findOdds(l));
+  if (oddsLine) { const o = findOdds(oddsLine); bet.odds = o.dec; bet.oddsText = o.text; }
+  if (/@\s*dividend|\bsp\b/i.test(text) && !bet.odds && !bet.result) bet.warnings.push("Paid at a dividend or SP, so there are no fixed odds. Enter what it paid.");
+  // fixture
+  const teams = teamIn(seg.filter(l => !/#/.test(l) || / v /.test(l)).join("  ")).concat(ctx.teams || []).filter((t, i, a) => a.indexOf(t) === i);
+  let fx = pickFixture(teams, findDate(text) || ctx.date);
+  if (!fx && teams.length === 1) {   // one team and no date: the bet's match is their latest (settled) or next (open) game
+    const tf = FX().filter(f => f.home === teams[0] || f.away === teams[0]), now = Date.now();
+    fx = bet.result ? tf.filter(f => f.done).slice(-1)[0] : tf.find(f => !f.done && new Date(f.kickoff) > now - 3*3600e3);
+    if (fx) bet.warnings.push(`Match not shown on the slip, so ${fx.home} v ${fx.away} was assumed. Check it in Review.`);
+  }
+  if (head) {   // the selection is sometimes on the same line as the stake, e.g. "£2.00 Single Arsenal to win 6/4"
+    const rest = head.replace(/^£\s?[\d.,]+(?:\s*\([^)]*\))?\s*(single|double|treble|bet builder|acca|accumulator|\d+\s*-?\s*fold)?\s*/i, "")
+      .replace(/\s+\d{1,4}(?:\.\d+)?\/\d{1,3}.*$/, "").replace(/\b(lost|won)\b.*$/i, "").trim();
+    if (/[a-z]{3}/i.test(rest)) seg = [...seg, rest];
+  }
+  const extra = seg.length > seg0.length ? seg.length - 1 : -1;
+  const sideOf = name => { const t = teamIn(name)[0]; return fx && t ? (t === fx.home ? "H" : t === fx.away ? "A" : null) : null; };
+  const used = new Set();
+  for (let i = 0; i < seg.length; i++) {
+    const l = seg[i], nxt = (seg[i + 1] || "").trim();
+    if (/^£/.test(l)) continue;
+    // team stat: "Man Utd: Over 4.5 Shots on Target" (+ "3-Way" on the next line)
+    let m = l.match(/^(.+?):\s*(over|under)\s+(\d+(?:\.\d+)?)\s+(.+)$/i);
+    if (m) { const stat = SLIP_STAT.find(s => m[4].toLowerCase().startsWith(s[0]));
+      const side = sideOf(m[1]);
+      if (stat && side && fx) { bet.legs.push({kind:"pl", fx: fx.id, mk:"team", side, stat: stat[1], ou: m[2].toLowerCase(), line: m[3], tw: /3-?way/i.test(nxt), sel:"", player:"", odds:""}); used.add(i); used.add(i + 1); continue; } }
+    // match total: "Over 2.5 Goals" / "Total Goals Over 2.5"
+    m = l.match(/^(?:total\s+)?(?:match\s+)?(over|under)\s+(\d+(?:\.\d+)?)\s+(goals|corners|cards|bookings|shots on target|shots|fouls|free kicks)$/i)
+      || l.match(/^(?:total|match)\s+(goals|corners|cards|bookings)\s+(over|under)\s+(\d+(?:\.\d+)?)$/i);
+    if (m && fx) { const [ou, line, st] = /^(over|under)$/i.test(m[1]) ? [m[1], m[2], m[3]] : [m[2], m[3], m[1]];
+      const stat = SLIP_STAT.find(s => st.toLowerCase().startsWith(s[0]));
+      bet.legs.push({kind:"pl", fx: fx.id, mk:"total", stat: stat[1], ou: ou.toLowerCase(), line, tw: /3-?way/i.test(nxt), sel:"", side:"H", player:"", odds:""}); used.add(i); continue; }
+    // both teams to score
+    if (/both teams to score/i.test(l) && fx) { const no = /\bno\b/i.test(l + " " + nxt);
+      bet.legs.push({kind:"pl", fx: fx.id, mk:"btts", sel: no ? "no" : "yes", stat:"goals", side:"H", ou:"over", line:"2.5", player:"", odds:""}); used.add(i); continue; }
+    // player markets: name line followed by market line
+    const pm = PLAYER_MK.find(([re]) => re.test(nxt));
+    if (pm) { const name = l.replace(/\s*\(?\d{1,4}(?:\.\d+)?\/\d{1,3}\)?.*$/, "").replace(/\s*\b(evens|evs)\b.*$/i, "").trim();
+      const p = findPlayer(name, fx ? [fx.home, fx.away] : teams);
+      if (p) { let f2 = fx || pickFixture([p.team], findDate(text) || ctx.date);
+        if (!f2) { const tf = FX().filter(f => f.home === p.team || f.away === p.team), now = Date.now();
+          f2 = /\blost\b|\bwon\b|returned/i.test(text) ? tf.filter(f => f.done).slice(-1)[0] : tf.find(f => !f.done && new Date(f.kickoff) > now - 3*3600e3);
+          if (f2) bet.warnings.push(`Match not shown on the slip, so ${f2.home} v ${f2.away} was assumed. Check it in Review.`); }
+        if (f2) { const legOdds = findOdds(l);
+          bet.legs.push({kind:"pl", fx: f2.id, mk: pm[1], player: p.name, sel:"", stat:"goals", side:"H", ou:"over", line:"2.5", odds: legOdds ? legOdds.text : ""}); used.add(i); used.add(i + 1); continue; } }
+      bet.legs.push({kind:"other", desc: `${name} – ${nxt}`, odds:""}); bet.warnings.push(`Couldn't match the player "${name}". Pick them in Review.`); used.add(i); used.add(i + 1); continue;
+    }
+    // team to win / draw (not half markets)
+    m = l.match(/^(.+?)\s+to win(?:\s*\(?\d.*)?$/i);
+    if (m && fx && !/half|each|nil|by|both/i.test(l)) { const side = sideOf(m[1]); if (side) { bet.legs.push({kind:"pl", fx: fx.id, mk:"1x2", sel: side, stat:"goals", side:"H", ou:"over", line:"2.5", player:"", odds:""}); used.add(i); continue; } }
+  }
+  // anything descriptive left over becomes a "settle by hand" selection
+  if (!bet.legs.length && (bet.stake != null || bet.odds)) {
+    const isTeamOnly = l => { const t = teamIn(l); return t.length && l.replace(/\d/g, "").trim().length <= Math.max(...t.map(x => x.length)) + 4; };
+    const desc = seg.filter((l, i) => i !== extra && !used.has(i) && !BOILER.test(l) && !/^#|bet id|^£|^(lost|won)$/i.test(l) && realWords(l) && !isTeamOnly(l))
+      .map(l => l.replace(/\s+\d{1,4}(?:\.\d+)?\/\d{1,3}\s*$/, "")).slice(0, 8).join(" ");
+    const type = head ? (head.match(/(single|double|treble|bet builder|acca|accumulator|\d+\s*-?\s*fold)/i) || [""])[0] : "";
+    if (desc) bet.legs.push({kind:"other", desc: desc.slice(0, 160), odds:""});
+    else if (fx && /builder/i.test(type + text)) bet.legs.push({kind:"other", desc: `Bet builder – ${fx.home} v ${fx.away} (selections not shown)`, odds:""});
+  }
+  const nLegs = (text.match(/\((\d+)\s*legs?\)/i) || [])[1];
+  if (nLegs && +nLegs > bet.legs.length) bet.warnings.push(`Only ${bet.legs.length} of ${nLegs} selections are in the screenshot. Scroll so the whole bet shows, or add the rest in Review.`);
+  if (bet.legs.some(l => l.kind === "other") && bet.result == null) bet.warnings.push("Some selections aren't Premier League markets the app tracks. Settle those by hand.");
+  if (!bet.odds && !bet.warnings.length && !bet.result) bet.warnings.push("No odds found. Add them in Review.");
+  bet.fixtureLabel = fx ? `${fx.home} v ${fx.away}` : "";
+  bet.usable = bet.stake != null && bet.legs.length > 0 && (bet.odds != null || bet.result != null);
+  if (!bet.legs.length && bet.stake != null && head) {
+    const rest = head.replace(/^£\s?[\d.,]+(?:\s*\([^)]*\))?\s*/, "").replace(/\b(lost|won)\b.*$/i, "").trim();
+    bet.legs.push({kind:"other", desc: `${rest || "Bet"} (details not shown)`, odds:""});
+    bet.note = "Collapsed in the bookmaker app, so only the stake" + (bet.result ? " and result were" : " was") + " readable. Tap it open there and screenshot again for the details.";
+  }
+  return bet;
+}
+function parseSlipText(raw){
+  const lines = raw.split(/\r?\n/).map(cleanLine).filter(l => l && l.length > 1);
+  const text = lines.join("\n");
+  const book = /bet ?365/i.test(text) ? "Bet365" : /paddy|^pp\.?|\bPP\.|#whatoddspaddy/im.test(text) ? "Paddy Power" : /sky ?bet|\(including stake\)/i.test(text) ? "Sky Bet"
+    : /william ?hill/i.test(text) ? "William Hill" : /betfair/i.test(text) ? "Betfair Sportsbook" : /ladbrokes/i.test(text) ? "Ladbrokes" : /coral/i.test(text) ? "Coral" : "";
+  const segs = slipSegments(lines);
+  return segs.map(s => parseSegment(s, {book})).filter(b => b.stake != null || b.legs.length);
+}
+
+// ---------- Scan bet slip screen ----------
+let SCAN = {state:"idle", msg:"", bets:[], raw:[], book:""};
+const TESS = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+let tessWorker = null;
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("Couldn't load the text reader. Check your internet connection.")); document.head.appendChild(s); }); }
+async function getWorker(){
+  if (tessWorker) return tessWorker;
+  if (!window.Tesseract) await loadScript(TESS);
+  tessWorker = await Tesseract.createWorker("eng", 1, {logger: m => { if (m.status === "recognizing text") setScanMsg(`Reading… ${Math.round(m.progress * 100)}%`); else if (/load|initial/.test(m.status)) setScanMsg("Getting the text reader ready (first time only)…"); }});
+  await tessWorker.setParameters({tessedit_pageseg_mode: "4"});
+  return tessWorker;
+}
+function setScanMsg(t){ SCAN.msg = t; const el = $("#scanmsg"); if (el) el.textContent = t; }
+function prepImage(file){
+  return new Promise((ok, no) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const scale = Math.min(1, 1400 / img.width), c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      const g = c.getContext("2d"); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = g.getImageData(0, 0, c.width, c.height), px = d.data; let sum = 0, lo = 255, hi = 0;
+      for (let i = 0; i < px.length; i += 4) { const v = 0.299*px[i] + 0.587*px[i+1] + 0.114*px[i+2]; px[i] = v; sum += v; }
+      const dark = sum / (px.length / 4) < 110;
+      for (let i = 0; i < px.length; i += 4) { let v = px[i]; if (dark) v = 255 - v; px[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+      const span = Math.max(1, hi - lo);
+      for (let i = 0; i < px.length; i += 4) { const v = (px[i] - lo) * 255 / span; px[i] = px[i+1] = px[i+2] = v; }
+      g.putImageData(d, 0, 0); URL.revokeObjectURL(url); ok(c);
+    };
+    img.onerror = () => no(new Error("That file couldn't be opened as a picture."));
+    img.src = url;
+  });
+}
+const betSig = b => [b.book, (+b.stake).toFixed(2), String(b.oddsText || b.odds || ""), b.legs.map(l => l.kind === "pl" ? `${l.mk}:${l.player || l.sel || ""}:${l.stat || ""}:${l.line || ""}:${l.side || ""}` : "o").join("+")].join("|");
+async function runScan(files){
+  SCAN = {state:"reading", msg:"Starting…", bets:[], raw:[], book: SCAN.book};
+  if (location.hash !== "#/scan") location.hash = "#/scan"; else route();
+  try {
+    const w = files.some(f => f instanceof Blob) ? await getWorker() : null;
+    let n = 0;
+    for (const f of files) {
+      n++; setScanMsg(`Reading screenshot ${n} of ${files.length}…`);
+      let text;
+      if (f.text != null && !(f instanceof Blob)) text = f.text;                // text shared from a bookmaker app
+      else { const canvas = await prepImage(f); text = (await w.recognize(canvas)).data.text; }
+      SCAN.raw.push(text);
+      for (const b of parseSlipText(text)) SCAN.bets.push(b);
+    }
+  } catch(e) { SCAN.state = "error"; SCAN.msg = e.message || String(e); route(); return; }
+  // merge duplicates inside this scan (the same bet in two screenshots): keep the most complete
+  const score = b => (b.result ? 4 : 0) + (b.odds ? 2 : 0) + (b.fixtureLabel ? 1 : 0) + (b.note ? -3 : 0) + (b.warnings.some(w => /assumed/.test(w)) ? -2 : 0);
+  const kept = [];
+  for (const b of SCAN.bets) {
+    const twin = kept.findIndex(k => (b.ref && k.ref === b.ref) || (k.book === b.book && k.stake === b.stake && (k.oddsText || "") === (b.oddsText || "") &&
+      (betSig(k) === betSig(b) || (k.fixtureLabel && k.fixtureLabel === b.fixtureLabel) || k.note || b.note) && legsOverlap(k, b)));
+    if (twin < 0) kept.push(b); else if (score(b) > score(kept[twin])) kept[twin] = b;
+  }
+  const existing = new Set(BETS.map(b => b.ref).filter(Boolean)), existingSig = new Set(BETS.map(betSig));
+  SCAN.bets = kept.map(b => ({...b, dup: (b.ref && existing.has(b.ref)) || existingSig.has(betSig(b)), added:false}));
+  SCAN.bets.forEach(b => b.include = b.usable && !b.dup);
+  SCAN.state = "done"; route();
+}
+function legsOverlap(a, b){
+  const names = x => x.legs.map(l => l.player || l.desc || `${l.mk}${l.stat || ""}${l.line || ""}`);
+  const A = names(a), B = names(b);
+  return A.some(n => B.includes(n)) || a.note || b.note;
+}
+function scanToBet(s){
+  const fxs = s.legs.filter(l => l.kind === "pl").map(l => fxById(l.fx)).filter(Boolean);
+  const placed = fxs.length ? fxs[0].kickoff.slice(0, 10) : todayISO();
+  const book = s.book || SCAN.book || "";
+  const odds = s.odds || (s.result === "won" && s.ret && s.stake ? s.ret / s.stake : 0);
+  return {id: null, placed, book, stake: s.stake, odds, comm: 0, note: s.oddsText ? "" : "Added from a screenshot", ref: s.ref || null,
+          legs: s.legs.map(l => ({...l, override: null})), manual: s.result ? {status: s.result, ret: s.ret} : null};
+}
+function addScanned(i){
+  const b = scanToBet(SCAN.bets[i]);
+  b.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  BETS.push(b); SCAN.bets[i].added = true;
+}
+function viewScan(){
+  setHead("Scan bet slips", SCAN.state === "done" ? `${SCAN.bets.length} bet${SCAN.bets.length === 1 ? "" : "s"} found` : "", true);
+  if (SCAN.state === "reading") return `<div class="card" style="text-align:center;padding:28px"><div class="spin"></div><div id="scanmsg" style="margin-top:12px">${esc(SCAN.msg)}</div>
+    <div class="small muted" style="margin-top:8px">Everything is read on your phone. Nothing is uploaded.</div></div>`;
+  if (SCAN.state === "saved") return `<div class="card" style="text-align:center;padding:28px"><div class="big" style="color:var(--good)">Saved</div><div class="small muted" style="margin-top:6px">Taking you back…</div></div>`;
+  if (SCAN.state === "error") return `<div class="note">${esc(SCAN.msg)}</div>${SHARED ? `<button class="btn" onclick="closeShare()">Back</button>` : `<button class="btn" onclick="pickSlips()">Try again</button>`}`;
+  if (SCAN.state !== "done") return `<button class="btn" onclick="pickSlips()">Choose screenshots</button>`;
+  const open = SCAN.bets.filter(b => b.include && !b.added).length;
+  const books = [...new Set(SCAN.bets.map(b => b.book))];
+  return `<div class="note">Tick the bets to add, then tap <b>Add</b>. Use <b>Review</b> to check or fix one first. Premier League selections settle themselves; anything else you settle with a tap.</div>
+    ${books.includes("") ? `<div class="card"><label class="lb">Bookmaker for bets where it wasn't on the screenshot</label>
+      <input id="scanbook" list="books" value="${esc(SCAN.book)}" placeholder="e.g. Sky Bet" style="width:100%"><datalist id="books">${BOOKS.map(b => `<option value="${b}">`).join("")}</datalist></div>` : ""}
+    ${SCAN.bets.length ? SCAN.bets.map((b, i) => {
+      const legs = b.legs.map(legLabel);
+      return `<div class="card" style="${b.added ? "opacity:.55" : ""}">
+        <div class="row between" style="align-items:flex-start;gap:10px">
+          <label class="row" style="gap:10px;align-items:flex-start;min-width:0">
+            <input type="checkbox" ${b.include ? "checked" : ""} ${b.added ? "disabled" : ""} onchange="SCAN.bets[${i}].include=this.checked;route(true)" style="width:22px;height:22px;flex:none;margin-top:2px">
+            <div style="min-width:0"><b>${esc(legs.length > 1 ? `${legs.length} selections` : legs[0] || "Bet")}</b>
+            <div class="small muted">${esc([b.book || SCAN.book || "Bookmaker?", b.stake != null ? money(b.stake) : "stake?", b.oddsText ? "@ " + b.oddsText : ""].filter(Boolean).join(" · "))}${b.fixtureLabel ? " · " + esc(b.fixtureLabel) : ""}</div></div></label>
+          <div style="flex:none;text-align:right">${b.added ? badge("won").replace("Won", "Added") : b.dup ? `<span class="sb" style="color:var(--muted);border-color:var(--line)">Already added</span>` : b.result ? badge(b.result) : ""}
+            ${b.result && b.ret != null ? `<div class="small muted" style="margin-top:4px">returned ${money(b.ret)}</div>` : ""}</div></div>
+        ${legs.length > 1 ? `<div class="small" style="margin-top:8px">${legs.map(l => `• ${esc(l)}`).join("<br>")}</div>` : ""}
+        ${[b.note, ...b.warnings].filter(Boolean).map(w => `<div class="small" style="color:var(--mid);margin-top:6px">${esc(w)}</div>`).join("")}
+        ${b.added ? "" : `<button class="btn2" style="margin-top:10px;width:100%" onclick="reviewScanned(${i})">Review</button>`}</div>`; }).join("")
+      : `<div class="note">No bets could be read from that screenshot. Make sure each bet is opened up (not collapsed) and fully on screen, then try again.</div>`}
+    ${open ? `<button class="btn" onclick="addSelectedScans()">Add ${open} bet${open === 1 ? "" : "s"}</button>` : ""}
+    ${SHARED ? `<button class="btn2" style="width:100%;margin-bottom:10px" onclick="closeShare()">${open ? "Cancel and go back" : "Done"}</button>` : `<button class="btn2" style="width:100%;margin-bottom:10px" onclick="pickSlips()">Scan more screenshots</button>`}
+    <details class="card"><summary class="small muted">Show the text read from the screenshots</summary><pre class="small" style="white-space:pre-wrap;margin:8px 0 0">${esc(SCAN.raw.join("\n\n———\n\n"))}</pre></details>`;
+}
+function addSelectedScans(){
+  const sb = $("#scanbook"); if (sb) SCAN.book = sb.value.trim();
+  SCAN.bets.forEach((b, i) => { if (b.include && !b.added) addScanned(i); });
+  saveBets();
+  if (SHARED) { SCAN.state = "saved"; route(); setTimeout(closeShare, 1200); } else location.hash = "#/bets";
+}
+function reviewScanned(i){
+  const sb = $("#scanbook"); if (sb) SCAN.book = sb.value.trim();
+  const b = scanToBet(SCAN.bets[i]);
+  draft = {...b, stake: String(b.stake ?? ""), odds: SCAN.bets[i].oddsText || (b.odds ? b.odds.toFixed(2) : ""), comm: "", fromScan: i};
+  location.hash = "#/bets/new";
+}
+function pickSlips(){ $("#slipfile").click(); }
+
+// ---------- Share from other apps (Android share menu) ----------
+let SHARED = false;
+const nativePlugin = name => window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? Capacitor.registerPlugin(name) : null;
+function b64ToBlob(b64, type){ const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type}); }
+async function checkShared(){
+  const SI = nativePlugin("SendIntent"), FS = nativePlugin("Filesystem");
+  if (!SI) return;
+  let res; try { res = await SI.checkSendIntentReceived(); } catch(e) { return; }   // opened normally, nothing shared
+  if (!res || (!res.url && !res.title)) return;
+  SHARED = true;
+  const items = [res, ...(res.additionalItems || [])], files = [];
+  for (const it of items) {
+    const type = it.type || "";
+    if (type.startsWith("image/") && it.url) {
+      try { const f = await FS.readFile({path: decodeURIComponent(it.url)}); files.push(b64ToBlob(typeof f.data === "string" ? f.data : "", type)); } catch(e) {}
+    } else if (type.startsWith("text/")) {
+      const t = [it.title, it.url].filter(Boolean).join("\n");
+      if (/^\s*https?:\/\/\S+\s*$/.test(it.url || "") && !/£/.test(t)) { SCAN = {state:"error", msg:"That bookmaker shared a link, not the bet itself. Take a screenshot of the opened bet and share the screenshot instead.", bets:[], raw:[t], book:""}; location.hash = "#/scan"; route(); return; }
+      files.push({text: t});
+    }
+  }
+  if (files.length) runScan(files);
+  else { SCAN = {state:"error", msg:"Nothing readable was shared. Share a screenshot of the bet.", bets:[], raw:[], book:""}; location.hash = "#/scan"; route(); }
+}
+function closeShare(){ const SI = nativePlugin("SendIntent"); if (SI && SHARED) SI.finish(); else location.hash = "#/bets"; }
+
 // ---------- Router ----------
 function route(keepScroll){
   if (!D){ $("#view").innerHTML = `<div class="note">No data yet. Connect to the internet and reopen the app.</div>`; return; }
@@ -561,17 +936,17 @@ function route(keepScroll){
   const k = parts[0] || "gw";
   const views = {gw:viewGW, table:viewTable, teams:viewTeams, players:viewPlayers, accuracy:viewAccuracy,
                  fixture:()=>viewFixture(parts[1]), team:()=>viewTeam(parts[1]),
-                 bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup,
+                 bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup, scan:viewScan,
                  bet:()=>parts[2]==="edit"?viewBetForm(parts[1]):viewBet(parts[1])};
   $("#view").innerHTML = (views[k]||viewGW)();
   if (!((k==="bets"&&parts[1]==="new")||(k==="bet"&&parts[2]==="edit"))) draft = null;
   if (document.querySelector("[data-k]")) bindForm();
-  const tab = {fixture:"gw", team:"teams", bet:"bets", backup:"bets"}[k] || k;
+  const tab = {fixture:"gw", team:"teams", bet:"bets", backup:"bets", scan:"bets"}[k] || k;
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.k===tab));
   if (!keepScroll) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", () => route());
-load().then(route);
+load().then(() => { route(); checkShared(); });
 </script>
 </body>
 </html>
