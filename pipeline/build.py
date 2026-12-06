@@ -262,6 +262,22 @@ def main():
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(",", ":"), default=float))
     print(f"wrote {OUT} ({OUT.stat().st_size/1024:.0f} KB), GW{next_gw}, {len(fixtures)} fixtures, {len(data['players'])} players")
+    try:  # Championship, League One/Two, La Liga, Serie A, Bundesliga, European cups, MLS, internationals
+        import comps
+        for f in data["fixtures"]:
+            f.setdefault("comp", "PL")
+        comps.build_all(data)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"other competitions failed: {e}")
+    try:
+        import f1
+        f1.build()
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"F1 failed: {e}")
 
 
 if __name__ == "__main__":

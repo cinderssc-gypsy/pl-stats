@@ -216,6 +216,16 @@ def main():
         espn_soccer.main()
     except Exception as e:  # player shots/fouls are a bonus; never stop the update
         print(f"ESPN soccer fetch failed: {e}")
+    try:
+        import comps
+        comps.fetch_all()
+    except Exception as e:
+        print(f"Other competitions fetch failed: {e}")
+    try:
+        import f1
+        f1.fetch()
+    except Exception as e:
+        print(f"F1 fetch failed: {e}")
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip().strip('"').strip("'")
     if not key:
         print("API_FOOTBALL_KEY not set - skipping API fetch (sample data will be used)")

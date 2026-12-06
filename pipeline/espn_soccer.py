@@ -1,9 +1,9 @@
-"""Premier League player match stats (shots, shots on target, fouls, cards, assists)
-from ESPN's public feed. Finished games are cached, so each run only fetches new ones.
+"""Football match and player stats from ESPN's public feed, for any league ESPN covers.
+Finished games are cached, so each run only fetches new ones.
 
-Writes data/espn_soccer/games/<event id>.json in a compact shape:
-  {"id", "date", "home", "away", "players": [{"name", "team", "starter", "pos", "sub_in", "sub_out",
-                                              "g", "a", "sh", "sot", "fc", "fs", "yc", "rc", "off"}]}
+data/espn_soccer/games/<id>.json (Premier League) or data/espn_soccer/<slug>/games/<id>.json:
+  {"id", "date", "home", "away", "hs", "as", "teams": {name: {"c", "k", "f", "s", "st"}}, "formation",
+   "players": [{"name", "team", "starter", "pos", "sub_in", "sub_out", "g", "a", "sh", "sot", "fc", "fs", "yc", "rc"}]}
 """
 import json
 import time
@@ -12,14 +12,24 @@ from pathlib import Path
 
 import requests
 
-BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1"
-ROOT = Path(__file__).resolve().parent.parent / "data" / "espn_soccer"
-SEASON_START = datetime(2026, 8, 14, tzinfo=timezone.utc)
+BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+DATA = Path(__file__).resolve().parent.parent / "data" / "espn_soccer"
+SEASON_START = datetime(2026, 8, 1, tzinfo=timezone.utc)
 UA = {"User-Agent": "Mozilla/5.0 (pl-stats personal app)"}
+DEADLINE = [None]   # shared time budget for one pipeline run
 
 STAT_NAMES = {"totalGoals": "g", "goalAssists": "a", "totalShots": "sh", "shotsOnTarget": "sot",
               "foulsCommitted": "fc", "foulsSuffered": "fs", "yellowCards": "yc", "redCards": "rc",
               "offsides": "off", "saves": "sv"}
+TEAM_STATS = {"wonCorners": "c", "foulsCommitted": "f", "totalShots": "s", "shotsOnTarget": "st"}
+
+
+def root(slug):
+    return DATA if slug == "eng.1" else DATA / slug
+
+
+def out_of_time():
+    return DEADLINE[0] is not None and time.time() > DEADLINE[0]
 
 
 def get(url):
@@ -44,9 +54,17 @@ def num(v):
 def compact(ev_id, s):
     comp = ((s.get("header") or {}).get("competitions") or [{}])[0]
     cs = comp.get("competitors") or []
-    side = {c.get("homeAway"): (c.get("team") or {}).get("displayName", "") for c in cs}
-    out = {"id": ev_id, "date": comp.get("date"), "home": side.get("home", ""), "away": side.get("away", ""),
-           "formation": {}, "players": []}
+    side = {c.get("homeAway"): c for c in cs}
+    H, A = side.get("home") or {}, side.get("away") or {}
+    out = {"id": ev_id, "date": comp.get("date"), "home": (H.get("team") or {}).get("displayName", ""),
+           "away": (A.get("team") or {}).get("displayName", ""), "hs": num(H.get("score")), "as": num(A.get("score")),
+           "formation": {}, "teams": {}, "players": []}
+    for t in (s.get("boxscore") or {}).get("teams") or []:
+        name = (t.get("team") or {}).get("displayName", "")
+        v = {x.get("name"): num(x.get("displayValue")) for x in t.get("statistics") or []}
+        rec = {k: int(v[n]) for n, k in TEAM_STATS.items() if n in v}
+        rec["k"] = int(v.get("yellowCards", 0) + v.get("redCards", 0))
+        out["teams"][name] = rec
     for team in s.get("rosters") or []:
         tname = (team.get("team") or {}).get("displayName", "")
         if team.get("formation"):
@@ -66,20 +84,26 @@ def compact(ev_id, s):
     return out
 
 
-def main(days_back=None):
-    (ROOT / "games").mkdir(parents=True, exist_ok=True)
-    (ROOT / "days").mkdir(parents=True, exist_ok=True)
+def main(slug="eng.1", days_back=None, days_ahead=1, start=None):
+    """Cache finished games for a league. Returns the upcoming events seen (for fixture lists)."""
+    r = root(slug)
+    (r / "games").mkdir(parents=True, exist_ok=True)
+    (r / "days").mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
-    day = SEASON_START if days_back is None else now - timedelta(days=days_back)
+    day = (start or SEASON_START) if days_back is None else now - timedelta(days=days_back)
     fetched = new_games = 0
-    while day <= now + timedelta(days=1):
+    upcoming = []
+    while day <= now + timedelta(days=days_ahead):
+        if out_of_time():
+            print(f"ESPN {slug}: stopped for time, will carry on next run")
+            break
         key = day.strftime("%Y%m%d")
-        path = ROOT / "days" / f"{key}.json"
+        path = r / "days" / f"{key}.json"
         recent = day >= now - timedelta(days=3)
         if path.exists() and not recent:
             events = json.loads(path.read_text())
         else:
-            sb = get(f"{BASE}/scoreboard?dates={key}")
+            sb = get(f"{BASE}/{slug}/scoreboard?dates={key}")
             fetched += 1
             if sb is None:
                 day += timedelta(days=1)
@@ -87,24 +111,51 @@ def main(days_back=None):
             events = []
             for ev in sb.get("events") or []:
                 st = ((ev.get("status") or {}).get("type") or {})
-                events.append({"id": ev.get("id"), "done": bool(st.get("completed")), "date": ev.get("date")})
+                comp = (ev.get("competitions") or [{}])[0]
+                cs = {c.get("homeAway"): c for c in comp.get("competitors") or []}
+                events.append({"id": ev.get("id"), "done": bool(st.get("completed")), "date": ev.get("date"),
+                               "state": st.get("state"), "name": ev.get("name", ""),
+                               "home": ((cs.get("home") or {}).get("team") or {}).get("displayName", ""),
+                               "away": ((cs.get("away") or {}).get("team") or {}).get("displayName", ""),
+                               "hs": (cs.get("home") or {}).get("score"), "as": (cs.get("away") or {}).get("score"),
+                               "neutral": bool(comp.get("neutralSite"))})
             path.write_text(json.dumps(events))
         for ev in events:
-            gpath = ROOT / "games" / f"{ev['id']}.json"
-            if ev["done"] and not gpath.exists():
-                s = get(f"{BASE}/summary?event={ev['id']}")
+            if not ev.get("done"):
+                upcoming.append(ev)
+            gpath = r / "games" / f"{ev['id']}.json"
+            if ev.get("done") and not gpath.exists() and not out_of_time():
+                s = get(f"{BASE}/{slug}/summary?event={ev['id']}")
                 if s:
                     gpath.write_text(json.dumps(compact(ev["id"], s), separators=(",", ":")))
                     new_games += 1
         day += timedelta(days=1)
-    total = len(list((ROOT / "games").glob("*.json")))
-    print(f"ESPN soccer: {fetched} days checked, {new_games} new games, {total} games cached")
+    total = len(list((r / "games").glob("*.json")))
+    print(f"ESPN {slug}: {fetched} days checked, {new_games} new games, {total} games cached")
+    return upcoming
 
 
-def load_games():
-    if not (ROOT / "games").exists():
+def load_games(slug="eng.1"):
+    g = root(slug) / "games"
+    if not g.exists():
         return []
-    return [json.loads(p.read_text()) for p in sorted((ROOT / "games").glob("*.json"))]
+    return [json.loads(p.read_text()) for p in sorted(g.glob("*.json"))]
+
+
+def load_days(slug, since=None):
+    """Every event seen on the scoreboards (finished and upcoming)."""
+    d = root(slug) / "days"
+    out = []
+    if d.exists():
+        for p in sorted(d.glob("*.json")):
+            if since and p.stem < since:
+                continue
+            out += json.loads(p.read_text())
+    seen, uniq = set(), []
+    for e in out:
+        if e.get("id") not in seen:
+            seen.add(e.get("id")); uniq.append(e)
+    return uniq
 
 
 if __name__ == "__main__":
