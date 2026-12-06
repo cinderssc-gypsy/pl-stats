@@ -274,7 +274,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 226,Jordan,Pickford,Pickford,9,a,GKP,,,,55
 227,Mark,Travers,Travers,9,a,GKP,,,,50
 228,Tom,King,King,9,a,GKP,,,,44
-229,James,Tarkowski,Tarkowski,9,s,DEF,Suspended until 13 Dec,0,0,61
+229,James,Tarkowski,Tarkowski,9,a,DEF,,100,0,61
 230,Jarrad,Branthwaite,Branthwaite,9,a,DEF,,100,100,55
 231,Michael,Keane,Keane,9,a,DEF,,,,47
 232,Jake,O'Brien,O'Brien,9,a,DEF,,,,48
@@ -310,7 +310,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 264,Oscar,Bobb,Bobb,10,i,MID,Groin injury - Expected back 16 Jan,0,0,55
 265,Sander,Berge,Berge,10,a,MID,,,,48
 266,Tom,Cairney,Cairney,10,a,MID,,100,100,49
-268,Josh,King,King,10,a,MID,,100,100,52
+268,Josh,King,King,10,d,MID,Ankle injury - 75% chance of playing,75,100,52
 269,Ryan,Sessegnon,Sessegnon,10,d,DEF,Thigh injury - 75% chance of playing,75,100,43
 270,Harrison,Reed,Reed,10,a,MID,,,,43
 271,Rodrigo,Muniz Carvalho,Muniz,10,a,FWD,,,,53
@@ -547,7 +547,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 447,Sven,Botman,Botman,17,a,DEF,,,,50
 448,Dan,Burn,Burn,17,a,DEF,,100,100,48
 449,Lewis,Hall,Hall,17,a,DEF,,100,100,52
-450,Tino,Livramento,Livramento,17,d,DEF,Thigh injury - 75% chance of playing,75,100,48
+450,Tino,Livramento,Livramento,17,d,DEF,Hamstring injury - 75% chance of playing,75,100,48
 451,Alex,Murphy,A.Murphy,17,u,DEF,Has joined FC Kaiserslautern on loan for the rest of the season,0,0,40
 453,Harvey,Barnes,Barnes,17,a,MID,,,,64
 454,Anthony,Elanga,Elanga,17,a,MID,,100,100,60
