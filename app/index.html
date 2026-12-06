@@ -589,7 +589,8 @@ function viewBackup(){
     <div class="card"><b>Your backup</b><textarea id="bdata" readonly rows="6" style="width:100%;margin-top:8px">${esc(JSON.stringify(BETS))}</textarea>
     <button class="btn" id="copyb" style="margin-top:8px">Copy backup</button></div>
     <div class="card"><b>Restore</b><textarea id="rdata" rows="5" placeholder="Paste a backup here" style="width:100%;margin-top:8px"></textarea>
-    <button class="btn2" id="restb" style="margin-top:8px;width:100%">Restore bets</button><div id="rmsg" class="small muted" style="margin-top:6px"></div></div>`;
+    <button class="btn2" id="restb" style="margin-top:8px;width:100%">Restore bets</button><div id="rmsg" class="small muted" style="margin-top:6px"></div></div>
+    <div class="card tap" onclick="location.hash='#/diag'"><b>App check</b><div class="small muted">Shows whether sharing and live scores are working on this phone.</div></div>`;
 }
 
 // ---------- Bet slip reader (text from a screenshot -> bets) ----------
@@ -898,6 +899,7 @@ async function runScan(files){
       if (f.text != null && !(f instanceof Blob)) text = f.text;                // text shared from a bookmaker app
       else { const canvas = await prepImage(f); text = (await w.recognize(canvas)).data.text; }
       SCAN.raw.push(text);
+      if (!DATA_READY_DONE) { setScanMsg("Matching to fixtures…"); await DATA_READY; }
       for (const b of parseSlipText(text)) SCAN.bets.push(b);
     }
   } catch(e) { SCAN.state = "error"; SCAN.msg = e.message || String(e); route(); return; }
@@ -981,27 +983,74 @@ function pickSlips(){ $("#slipfile").click(); }
 let SHARED = false;
 const nativePlugin = name => window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? Capacitor.registerPlugin(name) : null;
 function b64ToBlob(b64, type){ const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type}); }
+function shareLog(stage, info){
+  const e = {t: new Date().toISOString(), stage, info: typeof info === "string" ? info : JSON.stringify(info || "").slice(0, 400)};
+  try { const L = JSON.parse(localStorage.getItem("plstats_sharelog") || "[]"); L.unshift(e); localStorage.setItem("plstats_sharelog", JSON.stringify(L.slice(0, 15))); } catch(err) {}
+}
+async function readShared(it, type){
+  const url = decodeURIComponent(it.url);
+  try { const f = await nativePlugin("Filesystem").readFile({path: url}); if (f && typeof f.data === "string" && f.data.length) return b64ToBlob(f.data, type); }
+  catch(e) { shareLog("readFile failed", e.message || String(e)); }
+  try { const r = await fetch(Capacitor.convertFileSrc(url)); if (r.ok) return await r.blob(); shareLog("convertFileSrc failed", "HTTP " + r.status); }
+  catch(e) { shareLog("convertFileSrc failed", e.message || String(e)); }
+  return null;
+}
+function shareError(msg){ SCAN = {state:"error", msg, bets:[], raw:[], book:""}; if (location.hash !== "#/scan") location.hash = "#/scan"; else route(); }
+let LAST_SHARE = "";
 async function checkShared(){
-  const SI = nativePlugin("SendIntent"), FS = nativePlugin("Filesystem");
-  if (!SI) return;
-  let res; try { res = await SI.checkSendIntentReceived(); } catch(e) { return; }   // opened normally, nothing shared
+  if (!window.Capacitor) return;
+  if (!(Capacitor.isNativePlatform && Capacitor.isNativePlatform())) return;
+  const SI = nativePlugin("SendIntent");
+  let res;
+  try { res = await SI.checkSendIntentReceived(); }
+  catch(e) { const m = e && (e.message || String(e)); if (!/no processing/i.test(m || "")) shareLog("check failed", m); return; }
   if (!res || (!res.url && !res.title)) return;
+  const sig = (res.url || "") + "|" + (res.title || "");
+  if (sig === LAST_SHARE) return;
+  LAST_SHARE = sig;
+  shareLog("received", res);
   SHARED = true;
+  SCAN = {state:"reading", msg:"Opening the shared bet…", bets:[], raw:[], book: SCAN.book};
+  location.hash = "#/scan"; route();
   const items = [res, ...(res.additionalItems || [])], files = [];
+  let linkOnly = null;
   for (const it of items) {
-    const type = it.type || "";
-    if (type.startsWith("image/") && it.url) {
-      try { const f = await FS.readFile({path: decodeURIComponent(it.url)}); files.push(b64ToBlob(typeof f.data === "string" ? f.data : "", type)); } catch(e) {}
+    const type = (it.type || "").toLowerCase();
+    if (it.url && (type.startsWith("image/") || /^file:|^content:/i.test(it.url))) {
+      const blob = await readShared(it, type.startsWith("image/") ? type : "image/png");
+      if (blob) files.push(blob);
     } else if (type.startsWith("text/")) {
       const t = [it.title, it.url].filter(Boolean).join("\n");
-      if (/^\s*https?:\/\/\S+\s*$/.test(it.url || "") && !/£/.test(t)) { SCAN = {state:"error", msg:"That bookmaker shared a link, not the bet itself. Take a screenshot of the opened bet and share the screenshot instead.", bets:[], raw:[t], book:""}; location.hash = "#/scan"; route(); return; }
-      files.push({text: t});
+      if (/https?:\/\//.test(t) && !/£/.test(t)) linkOnly = t; else files.push({text: t});
     }
   }
-  if (files.length) runScan(files);
-  else { SCAN = {state:"error", msg:"Nothing readable was shared. Share a screenshot of the bet.", bets:[], raw:[], book:""}; location.hash = "#/scan"; route(); }
+  shareLog("prepared", {files: files.length, link: !!linkOnly});
+  if (files.length) return runScan(files);
+  shareError(linkOnly ? "That bookmaker shared a link, not the bet itself. Take a screenshot of the opened bet and share the screenshot instead."
+                      : "The shared picture couldn't be opened. Bets → Backup & restore → App check shows the details.");
 }
 function closeShare(){ const SI = nativePlugin("SendIntent"); if (SI && SHARED) SI.finish(); else location.hash = "#/bets"; }
+
+// ---- App check (diagnostics) ----
+let DIAG = {espn: ""};
+async function diagTest(){
+  DIAG.espn = "testing…"; route(true);
+  try { const j = await jget(`${ESPN}/basketball/nba/scoreboard`); DIAG.espn = `OK · ${(j.events || []).length} NBA games today`; }
+  catch(e) { DIAG.espn = "Failed: " + (e.message || e); }
+  route(true);
+}
+function viewDiag(){
+  setHead("App check", "For troubleshooting", true);
+  const C = window.Capacitor, nat = !!(C && C.isNativePlatform && C.isNativePlatform());
+  let log = []; try { log = JSON.parse(localStorage.getItem("plstats_sharelog") || "[]"); } catch(e) {}
+  const row = (k, v) => `<div class="row between small" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="muted">${k}</span><span style="text-align:right;max-width:65%;word-break:break-word">${esc(v)}</span></div>`;
+  return `<div class="card">${row("Running as", nat ? "Android app" : "Web page")}${row("App bridge", C ? "present" : "missing")}
+    ${row("Platform", C && C.getPlatform ? C.getPlatform() : "–")}${row("Football data", D ? D.generated : "not loaded")}${row("NBA data", NB ? NB.generated : "not loaded")}
+    ${row("Saved bets", String(BETS.length))}${row("Live scores", DIAG.espn || "not tested")}</div>
+    <button class="btn2" style="width:100%;margin-bottom:10px" onclick="diagTest()">Test live scores</button>
+    <h2>Last shares</h2><div class="card">${log.length ? log.map(e => row(new Date(e.t).toLocaleTimeString("en-GB") + " " + e.stage, e.info)).join("") : `<div class="small muted">Nothing shared yet.</div>`}</div>
+    <button class="btn2" style="width:100%" onclick="localStorage.removeItem('plstats_sharelog');route(true)">Clear log</button>`;
+}
 
 // ---------- NBA ----------
 let NB = null;
@@ -1394,8 +1443,8 @@ function liveSection(){
 
 // ---------- Router ----------
 function route(keepScroll){
-  if (!D && !NB){ $("#view").innerHTML = `<div class="note">No data yet. Connect to the internet and reopen the app.</div>`; return; }
   let parts = location.hash.replace(/^#\/?/,"").split("/");
+  if (!D && !NB && !["scan","diag"].includes(parts[0])){ $("#view").innerHTML = DATA_READY_DONE ? `<div class="note">No data yet. Connect to the internet and reopen the app.</div>` : `<div class="card" style="text-align:center;padding:28px"><div class="spin"></div></div>`; renderNav(); return; }
   if (!parts[0] && SPORT === "nba") parts = ["n", "games"];
   const k = parts[0] || "gw";
   if (k === "n" && SPORT !== "nba") { SPORT = "nba"; try { localStorage.setItem("plstats_sport", "nba"); } catch(e) {} }
@@ -1403,21 +1452,28 @@ function route(keepScroll){
   renderNav();
   const views = {gw:viewGW, table:viewTable, teams:viewTeams, players:viewPlayers, accuracy:viewAccuracy,
                  fixture:()=>viewFixture(parts[1]), team:()=>viewTeam(parts[1]),
-                 bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup, scan:viewScan,
+                 bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup, scan:viewScan, diag:viewDiag,
                  bet:()=>parts[2]==="edit"?viewBetForm(parts[1]):viewBet(parts[1]),
                  n:()=>({games:viewNbGames, game:()=>viewNbGame(parts[2]), player:()=>viewNbPlayer(parts[2]), table:viewNbTable,
                          teams:viewNbTeams, team:()=>viewNbTeam(parts[2]), players:viewNbPlayers, accuracy:viewNbAccuracy}[parts[1]] || viewNbGames)()};
   $("#view").innerHTML = (views[k]||viewGW)();
   if (!((k==="bets"&&parts[1]==="new")||(k==="bet"&&parts[2]==="edit"))) draft = null;
   if (document.querySelector("[data-k]")) bindForm();
-  const tab = k === "n" ? ({game:"games", player:"players", team:"teams"}[parts[1]] || parts[1] || "games")
-    : ({gw:"games", fixture:"games", team:"teams", bet:"bets", backup:"bets", scan:"bets"}[k] || k);
+  const tab0 = k === "diag" ? "bets" : null;
+  const tab = tab0 || (k === "n" ? ({game:"games", player:"players", team:"teams"}[parts[1]] || parts[1] || "games")
+    : ({gw:"games", fixture:"games", team:"teams", bet:"bets", backup:"bets", scan:"bets"}[k] || k));
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.tab===tab));
   if (BETS_DIRTY) { BETS_DIRTY = false; saveBets(); }
   if (!keepScroll) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", () => route());
-load().then(() => { route(); checkShared(); scheduleLive(); });
+renderNav();
+let DATA_READY_DONE = false;
+const DATA_READY = load().then(() => { DATA_READY_DONE = true; });
+checkShared();
+window.addEventListener("sendIntentReceived", () => checkShared());
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkShared(); });
+DATA_READY.then(() => { if (SCAN.state !== "reading" || !SHARED) route(); else route(true); scheduleLive(); });
 </script>
 </body>
 </html>
