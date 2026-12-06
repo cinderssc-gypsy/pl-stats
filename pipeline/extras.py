@@ -563,6 +563,120 @@ def build(data, models, allm, next_gw):
     data["ref_league"] = ref_lg
     data["xg"] = xg_table(fd)
     data["player_stats_source"] = "espn" if has_espn else "fpl_estimate"
+    n_prices = attach_prices(data, fd)
+    try:
+        data["value_check"] = value_check(allm, fd)
+    except Exception as e:
+        print(f"value check failed: {e}")
     print(f"extras: {len(data['squads'])} squads, odds for {n_val} fixtures, {len(refs)} referees, "
           f"player shots/fouls from {'ESPN' if has_espn else 'FPL xG estimate (no ESPN data yet)'}")
     return data
+
+
+# ---------------------------------------------------------------- prices and "beat the close"
+def _fair(prices):
+    """Bookmaker prices -> fair chances (margin taken out), or None."""
+    try:
+        inv = [1 / float(p) for p in prices]
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    if any(math.isnan(x) for x in inv):
+        return None
+    s = sum(inv)
+    return [x / s for x in inv]
+
+
+def match_prices(r):
+    """Early (pre-match) and closing prices for one Football-Data row."""
+    g = lambda c: safe(r.get(c), None)
+    out = {}
+    for tag, pre in (("early", ""), ("close", "C")):
+        avg = [g(f"Avg{pre}H"), g(f"Avg{pre}D"), g(f"Avg{pre}A")]
+        ou = [g(f"Avg{pre}>2.5"), g(f"Avg{pre}<2.5")]
+        exch = [g(f"BFE{pre}H"), g(f"BFE{pre}D"), g(f"BFE{pre}A")]
+        exou = [g(f"BFE{pre}>2.5"), g(f"BFE{pre}<2.5")]
+        fr = _fair(exch) if all(exch) else _fair(avg) if all(avg) else None
+        fo = _fair(exou) if all(exou) else _fair(ou) if all(ou) else None
+        out[tag] = {"H": g(f"B365{pre}H"), "D": g(f"B365{pre}D"), "A": g(f"B365{pre}A"),
+                    "O25": g(f"B365{pre}>2.5"), "U25": g(f"B365{pre}<2.5"),
+                    "best": {"H": g(f"Max{pre}H"), "D": g(f"Max{pre}D"), "A": g(f"Max{pre}A"),
+                             "O25": g(f"Max{pre}>2.5"), "U25": g(f"Max{pre}<2.5")},
+                    "fair": None if not (fr and fo) else {"H": r3(fr[0]), "D": r3(fr[1]), "A": r3(fr[2]),
+                                                          "O25": r3(fo[0]), "U25": r3(fo[1])}}
+    return out
+
+
+def attach_prices(data, fd):
+    """Early and closing prices on every finished match of the season (used for 'beat the close')."""
+    if fd.empty:
+        return 0
+    cur = fd[fd.season == "2627"]
+    by = {(fd_team(r["HomeTeam"]), fd_team(r["AwayTeam"])): r for r in cur.to_dict("records")}
+    n = 0
+    for f in data.get("season_fixtures", []):
+        r = by.get((f["home"], f["away"]))
+        if r is not None:
+            f["prices"] = match_prices(r)
+            n += 1
+    return n
+
+
+def value_check(allm, fd, edges=(0.02, 0.05, 0.10)):
+    """How the value finder would have done this season: walk forward month by month, find the
+    same edges the app shows (model blended half-and-half with the market), 'bet' at the best early
+    price and compare with the result and with the closing price."""
+    from model import StatModel
+    if fd.empty:
+        return None
+    cur = fd[fd.season == "2627"].copy()
+    cur["date"] = pd.to_datetime(cur.Date, dayfirst=True, format="mixed")
+    cur = cur.dropna(subset=["FTHG"]).sort_values("date")
+    if len(cur) < 30:
+        return None
+    rows = []
+    for start in pd.date_range(cur.date.min().replace(day=1), cur.date.max(), freq="MS"):
+        block = cur[(cur.date >= start) & (cur.date < start + pd.offsets.MonthBegin(1))]
+        if block.empty:
+            continue
+        m = StatModel("goals").fit(allm, start)
+        for r in block.to_dict("records"):
+            h, a = fd_team(r["HomeTeam"]), fd_team(r["AwayTeam"])
+            _, _, ph, pa = match_distribution(m, h, a)
+            grid = np.outer(ph[:11], pa[:11]); grid /= grid.sum()
+            model = {"H": np.tril(grid, -1).sum(), "D": np.trace(grid), "A": np.triu(grid, 1).sum()}
+            model["O25"] = sum(grid[i, j] for i in range(11) for j in range(11) if i + j > 2)
+            model["U25"] = 1 - model["O25"]
+            pr = match_prices(r)
+            mk_early = _fair([safe(r.get(c), None) for c in ("AvgH", "AvgD", "AvgA")])
+            mk_ou = _fair([safe(r.get("Avg>2.5"), None), safe(r.get("Avg<2.5"), None)])
+            close = pr["close"]["fair"]
+            if not (mk_early and mk_ou and close):
+                continue
+            market = {"H": mk_early[0], "D": mk_early[1], "A": mk_early[2], "O25": mk_ou[0], "U25": mk_ou[1]}
+            res = "H" if r["FTHG"] > r["FTAG"] else "D" if r["FTHG"] == r["FTAG"] else "A"
+            won = {"H": res == "H", "D": res == "D", "A": res == "A",
+                   "O25": r["FTHG"] + r["FTAG"] > 2.5, "U25": r["FTHG"] + r["FTAG"] < 2.5}
+            for k in model:
+                price = pr["early"]["best"][k] or pr["early"][k]
+                if not price:
+                    continue
+                p = 0.5 * model[k] + 0.5 * market[k]
+                rows.append({"k": k, "edge": p * price - 1, "price": price, "won": bool(won[k]),
+                             "clv": price * close[k] - 1, "model": model[k], "close": close[k], "y": bool(won[k])})
+    if not rows:
+        return None
+    df = pd.DataFrame(rows)
+    out = {"season": "2026/27", "matches": int(len(df) // 5), "edges": []}
+    for e in edges:
+        b = df[df.edge >= e]
+        if not len(b):
+            out["edges"].append({"min": e, "bets": 0})
+            continue
+        profit = (b.won * b.price - 1).sum()
+        out["edges"].append({"min": e, "bets": int(len(b)), "won": int(b.won.sum()), "profit": r3(profit),
+                             "roi": r3(profit / len(b)), "clv": r3(b.clv.mean()), "beat_close": r3((b.clv > 0).mean())})
+    # is the model closer to the truth than the closing price? (log loss, lower is better)
+    res = df[df.k.isin(["H", "D", "A"])]
+    hit = res[res.y]
+    out["log_loss"] = {"model": r3(-np.log(hit.model).mean()), "closing_market": r3(-np.log(hit.close).mean())}
+    return out

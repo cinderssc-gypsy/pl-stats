@@ -447,7 +447,8 @@ function viewBet(id){
   return `<div class="card"><div class="row between"><div>${badge(o.status)}</div><div class="big" style="color:${pl==null?"var(--text)":pl>=0?"var(--good)":"#ff5d6c"}">${pl == null ? (+b.odds > 1 ? money(winReturn(b,b.odds)) : "Open") : (pl>=0?"+":"") + money(pl)}</div></div>
       <div class="small muted" style="margin-top:6px">${money(b.stake)}${+b.odds > 1 ? " @ " + (+b.odds).toFixed(2) : ""}${+b.comm ? ` · ${b.comm}% commission` : ""} · ${pl == null ? "potential return" : "profit / loss"}</div>
       ${o.status === "check" ? `<div class="note">A leg was void. Bookmakers recalculate the odds, so enter what you were paid using "Cashed out / other return" below, or add each leg's odds by editing the bet.</div>` : ""}
-      ${b.note ? `<div class="small" style="margin-top:8px">${esc(b.note)}</div>` : ""}</div>
+      ${b.note ? `<div class="small" style="margin-top:8px">${esc(b.note)}</div>` : ""}
+      ${(() => { const c = betClv(b); return c ? `<div class="small" style="margin-top:8px;color:${c.clv > 0 ? "var(--good)" : "#ff8f99"}"><b>${c.clv > 0 ? "Beat the closing price" : "Didn't beat the closing price"}</b> by ${Math.abs(c.clv * 100).toFixed(1)}%: you took ${(+b.odds).toFixed(2)}, the fair price at kick-off was ${c.fairOdds.toFixed(2)}.</div>` : ""; })()}</div>
     <h2>Selections</h2>
     ${b.legs.map((l, i) => { const st = legStatus(l); const f = l.kind === "pl" ? fxById(l.fx) : null;
       const nr = l.kind === "nba" && NB && NB.results && NB.results[l.gid];
@@ -1927,6 +1928,89 @@ function slipBar(){
   el.innerHTML = `<span><b>Slip</b> · ${SLIP.legs.length} selection${SLIP.legs.length > 1 ? "s" : ""}</span><span class="chip" style="color:#0b0f17;background:var(--accent);border-color:var(--accent)">View</span>`;
 }
 
+// ---------- Suggested singles ----------
+const STAT_SINGLE = ["corners", "cards", "shots", "sot", "fouls"];
+const PROP_SINGLE = ["score", "assist", "sot1", "shot2", "card", "foul1", "fouled1"];
+function singlesFootball(){
+  const out = [], now = Date.now();
+  (D && D.fixtures || []).forEach((f, i) => {
+    if (!f.sim || new Date(f.kickoff).getTime() < now) return;
+    const c = [];
+    for (const st of STAT_SINGLE) { const s = f.stats[st]; if (!s) continue;
+      for (const l of s.total_lines) { c.push({p: l.over, cat: st, leg: {t: "tot", stat: st, ou: "over", line: String(l.line)}}); c.push({p: 1 - l.over, cat: st, leg: {t: "tot", stat: st, ou: "under", line: String(l.line)}}); }
+      for (const [side, ls] of [["H", s.home_lines], ["A", s.away_lines]]) for (const l of ls) { c.push({p: l.over, cat: st + side, leg: {t: "team", stat: st, side, ou: "over", line: String(l.line)}}); c.push({p: 1 - l.over, cat: st + side, leg: {t: "team", stat: st, side, ou: "under", line: String(l.line)}}); } }
+    for (const side of ["home", "away"]) for (const p of (f.props || {})[side] || []) { if (!p.xi) continue;
+      for (const k of PROP_SINGLE) if (p.p[k] != null) c.push({p: p.p[k], cat: "p" + p.id, leg: {t: "prop", pid: p.id, prop: k}}); }
+    const seen = new Set();
+    c.filter(x => x.p >= 0.55 && x.p <= 0.75 && !(x.leg.line && +x.leg.line < 1.5)).sort((a, b) => b.p - a.p).forEach(x => { if (seen.has(x.cat) || seen.size >= 4) return; seen.add(x.cat); out.push({...x, f, i, leg: fbLeg(f, x.leg)}); });
+  });
+  return out.sort((a, b) => b.p - a.p);
+}
+function singlesNBA(){
+  const out = [], now = Date.now();
+  for (const g of (NB && NB.fixtures || [])) {
+    if (new Date(g.date).getTime() < now) continue;
+    const c = [];
+    for (const pid of [...(g.players.home || []), ...(g.players.away || [])]) { const p = NB.players[pid]; if (!p || !p.proj || p.proj.min < 22 || p.inj) continue;
+      for (const st of ["pts", "reb", "ast", "tpm", "pra"]) { const ls = (p.proj.stats[st] || {}).lines || [];
+        const best = ls.filter(L => L.p >= 0.55 && L.p <= 0.75 && L.l >= 1.5).sort((a, b) => b.l - a.l)[0];   // the highest line that's still likely
+        if (best) c.push({p: best.p, cat: pid, leg: nbLeg(g, {t: "nbprop", pid, stat: st, ou: "over", line: String(best.l)}), g}); } }
+    const seen = new Set();
+    c.sort((a, b) => b.p - a.p).forEach(x => { if (seen.has(x.cat) || seen.size >= 4) return; seen.add(x.cat); out.push(x); });
+  }
+  return out.sort((a, b) => b.p - a.p);
+}
+function singleRow(x, f){
+  const fair = 1 / x.p, need = fair * (1 + SETTINGS.minEdge), on = inSlip(x.leg);
+  return `<div class="prow"><div class="nm"><div>${esc(simLegLabel(x.leg, f))}</div>
+    <div class="small muted">${esc(x.leg.match)} · ${ukDate(x.leg.ko).split(" ")[0]} ${ukTime(x.leg.ko)}</div>
+    <div class="small">Model ${pct(x.p)} · fair ${fair.toFixed(2)} · <b style="color:var(--good)">bet at ${need.toFixed(2)} (${fracOdds(need)}) or better</b></div></div>
+    <button class="chip pick${on ? " picked" : ""}" onclick="slipToggle(${regLeg(x.leg)})">${on ? "✓ Slip" : "+ Slip"}</button></div>`;
+}
+let singlesTab = "value";
+function viewSingles(){
+  setHead("Suggested singles", "Where the model sees the best chances", true);
+  const vals = D ? allValue() : [];
+  const fb = D ? singlesFootball() : [], nb = NB ? singlesNBA() : [];
+  const tabs = `<div class="seg">${[["value", `Value now (${vals.length})`], ["fb", "Football props"], ["nba", "NBA props"]].map(([k, t]) => `<button class="${singlesTab === k ? "on" : ""}" onclick="singlesTab='${k}';route(true)">${t}</button>`).join("")}</div>`;
+  let body;
+  if (singlesTab === "value") body = vals.length ? `<div class="card">${vals.map(x => valueRow(x.v, x.f, x.i, true)).join("")}</div>
+      <div class="note">These have real bookmaker prices: the model's chance (blended with the market's) times the best price gives the edge shown.</div>`
+    : `<div class="note">No match result or goals bets with an edge of ${Math.round(SETTINGS.minEdge * 100)}%+ right now. Prices usually appear a few days before each round.</div>`;
+  else { const list = singlesTab === "fb" ? fb : nb;
+    body = list.length ? `<div class="card">${list.slice(0, 25).map(x => singleRow(x, x.f || x.g)).join("")}</div>`
+      : `<div class="note">Nothing upcoming yet.</div>`;
+    body += `<div class="note">There are no bookmaker prices for these markets in the app yet, so these are the model's most likely picks (55–75%, so odds of roughly 1.35 to 1.8) with the price you'd need for a ${Math.round(SETTINGS.minEdge * 100)}% edge. Only bet if the bookmaker offers that price or better. These quieter markets are where a model has the best chance of beating the bookmaker, but it's not proven yet: the "Beat the close" numbers on the Analysis screen will show over time whether it's working.</div>`; }
+  return tabs + body;
+}
+
+// ---------- Beat the close ----------
+// a single on the match result or over/under 2.5 goals: compare the price you took with the fair closing price
+function betClv(b){
+  if (b.legs.length !== 1 || !(+b.odds > 1)) return null;
+  const l = b.legs[0]; if (l.kind !== "pl") return null;
+  const f = fxById(l.fx); const fair = f && f.prices && f.prices.close && f.prices.close.fair; if (!fair) return null;
+  let k = null;
+  if (l.mk === "1x2") k = l.sel;
+  if (l.mk === "total" && (l.stat || "goals") === "goals" && +l.line === 2.5) k = l.ou === "under" ? "U25" : "O25";
+  if (!k || !fair[k]) return null;
+  return {k, fairOdds: 1 / fair[k], clv: +b.odds * fair[k] - 1};
+}
+function clvSummary(){
+  const xs = BETS.map(b => ({b, c: betClv(b)})).filter(x => x.c);
+  if (!xs.length) return null;
+  return {n: xs.length, avg: xs.reduce((a, x) => a + x.c.clv, 0) / xs.length, beat: xs.filter(x => x.c.clv > 0).length / xs.length};
+}
+function valueCheckCard(){
+  const v = D && D.value_check; if (!v || !v.edges) return "";
+  const row = e => e.bets ? `<tr><td>${Math.round(e.min * 100)}%+</td><td>${e.bets}</td><td style="color:${e.roi >= 0 ? "var(--good)" : "#ff5d6c"}">${e.roi >= 0 ? "+" : ""}${(e.roi * 100).toFixed(1)}%</td><td>${e.clv >= 0 ? "+" : ""}${(e.clv * 100).toFixed(1)}%</td><td>${pct(e.beat_close)}</td></tr>` : "";
+  const ll = v.log_loss || {};
+  return `<h2>Has the value finder worked? · ${esc(v.season)}</h2><div class="card" style="padding:6px 10px">
+    <table><tr><th>Edge</th><th>Bets</th><th>Profit</th><th>vs close</th><th>Beat close</th></tr>${v.edges.map(row).join("")}</table>
+    <div class="small muted" style="margin:8px 0 4px">Every match result and over/under 2.5 bet the value finder would have suggested this season, using only data from before each match, at £1 a bet and the best early price. "vs close" is how the price compared with the fair closing price: consistently positive means real value; profit over a few hundred bets is mostly luck.
+    ${ll.model != null ? ` Accuracy: model ${ll.model} vs closing prices ${ll.closing_market} (lower is better), so ${ll.model <= ll.closing_market ? "the model was as sharp as the market at kick-off" : "the market at kick-off was sharper than the model"}.` : ""}</div></div>`;
+}
+
 // ---------- Match centre (Preview · Lineups · Props · Stats) ----------
 let LINEUPS = (() => { try { return JSON.parse(localStorage.getItem("plstats_lineups") || "{}"); } catch(e) { return {}; } })();
 function saveLineups(){ try { localStorage.setItem("plstats_lineups", JSON.stringify(LINEUPS)); } catch(e) {} }
@@ -2148,7 +2232,9 @@ function viewAnalysis(){
     return `<h2>${title}</h2><div class="card" style="padding:6px 10px"><table><tr><th></th><th>Bets</th><th>Won</th><th>P/L</th><th>ROI</th></tr>
       ${rows.sort((a, b) => (b[1].ret - b[1].st) - (a[1].ret - a[1].st)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${Math.round(100 * v.w / v.n)}%</td>
         <td style="color:${v.ret - v.st >= 0 ? "var(--good)" : "#ff5d6c"}"><b>${money(v.ret - v.st)}</b></td><td>${v.st ? Math.round(100 * (v.ret - v.st) / v.st) + "%" : "–"}</td></tr>`).join("")}</table></div>`; };
-  return `<h2>Value finder · Premier League</h2>
+  const cs = clvSummary();
+  return `<div class="card tap" onclick="location.hash='#/singles'"><div class="row between"><b>Suggested singles</b><span class="chip">Open</span></div><div class="small muted">Today's value bets, plus the model's best football and NBA player picks with the price you need</div></div>
+    <h2>Value finder · Premier League</h2>
     ${vals.length ? `<div class="card">${vals.slice(0, 15).map(x => valueRow(x.v, x.f, x.i, true)).join("")}</div>`
       : `<div class="note">${D && D.fixtures.some(f => f.odds) ? `Nothing with an edge of ${Math.round(SETTINGS.minEdge * 100)}%+ this round.` : "Bookmaker odds for this round aren't in yet. They usually appear a few days before the games."}</div>`}
     <div class="note">The edge is worked out from the model's chance blended half-and-half with the market's (odds with the bookmaker margin taken out), because the market knows team news the model can't see. Treat small edges with caution. For bet builders and player bets, use the simulator and type in the bookmaker's price.</div>
@@ -2157,6 +2243,14 @@ function viewAnalysis(){
       <div style="flex:1"><label class="lb">Stake size</label><select style="width:100%" onchange="SETTINGS.kelly=+this.value;saveSettings();route(true)">${[[0.1,"Cautious (10% Kelly)"],[0.25,"Standard (25% Kelly)"],[0.5,"Bold (50% Kelly)"]].map(([v, t]) => `<option value="${v}" ${SETTINGS.kelly === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
       <div class="ctrl"><div style="flex:1"><label class="lb">Show edges from</label><select style="width:100%" onchange="SETTINGS.minEdge=+this.value;saveSettings();route(true)">${[[0.01,"1%"],[0.03,"3%"],[0.05,"5%"],[0.1,"10%"]].map(([v, t]) => `<option value="${v}" ${SETTINGS.minEdge === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
       <div class="small muted">Kelly staking bets more when the edge is bigger and the odds shorter. A fraction of it keeps the swings bearable when the edges are estimates.</div></div>
+    ${valueCheckCard()}
+    <h2>Beat the close · your bets</h2>
+    ${cs ? `<div class="card"><div class="row between" style="text-align:center">
+        <div><div class="big" style="color:${cs.avg >= 0 ? "var(--good)" : "#ff5d6c"}">${cs.avg >= 0 ? "+" : ""}${(cs.avg * 100).toFixed(1)}%</div><div class="small muted">average vs<br>closing price</div></div>
+        <div><div class="big">${pct(cs.beat)}</div><div class="small muted">beat the<br>closing price</div></div>
+        <div><div class="big">${cs.n}</div><div class="small muted">bets<br>checked</div></div></div>
+        <div class="small muted" style="margin-top:8px">The best sign of real value is getting a better price than the fair price at kick-off, again and again. Results swing with luck; this doesn't.</div></div>`
+      : `<div class="note">Once you've placed some Premier League singles on the match result or over/under 2.5 goals, this compares your price with the fair price at kick-off. Beating it regularly is the best sign you're finding real value. (Closing prices for corners, cards, player bets and NBA aren't available free.)</div>`}
     <h2>Your betting</h2>
     ${s.settled.length ? `<div class="card"><div class="row between" style="text-align:center">
         <div><div class="big" style="color:${s.profit >= 0 ? "var(--good)" : "#ff5d6c"}">${money(s.profit)}</div><div class="small muted">profit / loss</div></div>
@@ -2189,7 +2283,7 @@ function viewHome(){
       <span class="small muted">${it.t < now ? "Started" : ukDate(g.date).split(" ").slice(0, 1).join("") + " " + ukTime(g.date)}</span></div>
       <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="chip">NBA</span><span class="chip">${g.home.abbr} ${pct(g.pHome)}</span><span class="chip">Total ${g.total.toFixed(0)}</span></div></div>`;
   };
-  return `<div class="row" style="gap:8px;margin-bottom:6px"><button class="btn2" style="flex:1" onclick="pickSlips()">Scan bet slip</button><button class="btn2" style="flex:1" onclick="location.hash='#/sim'">Simulator</button></div>
+  return `<div class="row" style="gap:8px;margin-bottom:6px"><button class="btn2" style="flex:1" onclick="pickSlips()">Scan bet slip</button><button class="btn2" style="flex:1" onclick="location.hash='#/singles'">Suggested singles</button></div>
     ${liveSection()}
     ${s.settled.length ? `<div class="card tap" onclick="location.hash='#/analysis'"><div class="row between"><span class="small muted">Profit this month</span><b style="color:${month >= 0 ? "var(--good)" : "#ff5d6c"}">${month >= 0 ? "+" : ""}${money(month)}</b></div>
       <div class="row between"><span class="small muted">All time</span><span>${money(s.profit)} · ${(s.roi * 100).toFixed(1)}% ROI</span></div></div>` : ""}
@@ -2286,7 +2380,7 @@ function route(keepScroll){
   if (["gw","table","teams","players","accuracy","fixture","team","squad","refs"].includes(k) && SPORT !== "fb") { SPORT = "fb"; try { localStorage.setItem("plstats_sport", "fb"); } catch(e) {} }
   renderNav();
   const fbOk = f => () => D ? f() : nbNoData();
-  const views = {home:viewHome, sim:viewSim, analysis:viewAnalysis, slip:viewSlip,
+  const views = {home:viewHome, sim:viewSim, analysis:viewAnalysis, slip:viewSlip, singles:viewSingles,
                  gw:fbOk(viewGW), table:fbOk(viewTable), teams:fbOk(viewTeams), players:fbOk(viewPlayers), accuracy:fbOk(viewAccuracy), refs:fbOk(viewRefs),
                  fixture:fbOk(()=>viewFixtureCentre(parts[1], parts[2])), team:fbOk(()=>viewTeam(parts[1])), squad:fbOk(()=>viewSquad(parts[1])),
                  bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup, scan:viewScan, diag:viewDiag,
@@ -2299,7 +2393,7 @@ function route(keepScroll){
   if (!((k==="bets"&&parts[1]==="new")||(k==="bet"&&parts[2]==="edit"))) draft = null;
   if (document.querySelector("[data-k]")) bindForm();
   const tab0 = k === "diag" ? "bets" : null;
-  const tab = tab0 || (k === "slip" ? "sim" : k === "n" ? "games"
+  const tab = tab0 || (k === "slip" ? "sim" : k === "singles" ? "analysis" : k === "n" ? "games"
     : ({gw:"games", fixture:"games", team:"games", table:"games", teams:"games", players:"games", accuracy:"games", refs:"games", squad:"games", bet:"bets", backup:"bets", scan:"bets"}[k] || k));
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.tab===tab));
   if (BETS_DIRTY) { BETS_DIRTY = false; saveBets(); }
