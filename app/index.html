@@ -94,10 +94,15 @@ h2.row{display:flex}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:8px;font-weight:650;font-size:13px}
 .seg button.on{background:var(--panel2);color:var(--text)}
+.rf{flex:none;width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;margin-right:8px;padding:0}
+.rf svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+.rf.busy svg{animation:sp 1s linear infinite}
+#toast{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 74px);z-index:20;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#toast .row{gap:8px}
 </style>
 </head>
 <body>
-<header><button class="back" id="back" hidden aria-label="Back">‹</button><div style="flex:1;min-width:0"><h1 id="title">PL Stats</h1><div class="sub" id="sub"></div></div><div class="sw" id="sportsw"></div></header>
+<header><button class="back" id="back" hidden aria-label="Back">‹</button><div style="flex:1;min-width:0"><h1 id="title">PL Stats</h1><div class="sub" id="sub"></div></div><button class="rf" id="rfbtn" aria-label="Refresh" onclick="doRefresh()"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><div class="sw" id="sportsw"></div></header>
 <input type="file" id="slipfile" accept="image/*" multiple hidden onchange="if(this.files.length){runScan([...this.files]);this.value=''}">
 <main id="view"><div class="muted">Loading…</div></main>
 <nav id="nav"></nav>
@@ -119,10 +124,11 @@ const tkey = t => encodeURIComponent(t);
 function setHead(title, sub, back){ $("#title").textContent = title; $("#sub").textContent = sub || ""; $("#back").hidden = !back; }
 $("#back").onclick = () => history.length > 1 ? history.back() : (location.hash = "#/");
 
-async function load(){ await Promise.all([loadFB(), loadNBA()]); }
-async function loadFB(){
+async function load(fresh){ await Promise.all([loadFB(fresh), loadNBA(fresh)]); }
+const bust = (u, fresh) => fresh ? u + (u.includes("?") ? "&" : "?") + "t=" + Date.now() : u;
+async function loadFB(fresh){
   for (const u of DATA_URLS){
-    try { const r = await fetch(u, {cache:"no-cache"}); if (r.ok){ D = await r.json(); try{localStorage.setItem("plstats",JSON.stringify(D))}catch(e){} return; } } catch(e){}
+    try { const r = await fetch(bust(u, fresh), {cache:"no-cache"}); if (r.ok){ D = await r.json(); try{localStorage.setItem("plstats",JSON.stringify(D))}catch(e){} return; } } catch(e){}
   }
   try { D = JSON.parse(localStorage.getItem("plstats")); } catch(e){}
 }
@@ -314,10 +320,25 @@ function legStatus(l){
   return s;
 }
 function legStatusLive(l){
+  const s = legStatusData(l);
+  return s === "pending" ? (liveFinal(l) || "pending") : s;
+}
+// a game that has finished according to the live feed settles straight away (no waiting for the morning update)
+function liveFinal(l){
+  if (l.kind === "nba") { const r = LIVE.nba[l.gid]; return r && r.state === "post" ? nbLegStatus(l, r) : null; }
+  if (l.kind !== "pl") return null;
+  const r = LIVE.fb[l.fx]; if (!r || r.state !== "post") return null;
+  if (l.mk === "score" || l.mk === "card") { const s = liveLeg(l); return s && s.state === "won" ? "won" : s && /^Not /.test(s.txt) ? "lost" : null; }
+  const st = plLegStatus(l, r); return st === "pending" ? null : st;
+}
+function legStatusData(l){
   if (l.kind === "nba") return nbLegStatus(l);
   if (l.kind !== "pl") return "pending";
   const f = fxById(l.fx); if (!f || !f.r) return "pending";
-  const r = f.r, hg = r.hg, ag = r.ag;
+  return plLegStatus(l, f.r);
+}
+function plLegStatus(l, r){
+  const hg = r.hg, ag = r.ag;
   const ou = (v, line, dir) => v == null ? "pending" : v === line ? (l.tw ? "lost" : "void") : ((v > line) === (dir !== "under") ? "won" : "lost");
   switch (l.mk) {
     case "1x2": { const res = hg > ag ? "H" : hg === ag ? "D" : "A"; return res === l.sel ? "won" : "lost"; }
@@ -404,7 +425,7 @@ function viewBets(){
         <div><div class="big">${s.staked ? (s.roi*100).toFixed(1) + "%" : "–"}</div><div class="small muted">return on stake</div></div>
         <div><div class="big">${s.won + s.lost ? Math.round(100 * s.won / (s.won + s.lost)) + "%" : "–"}</div><div class="small muted">win rate</div></div></div>
       <div class="row between small muted" style="margin-top:10px"><span>Staked ${money(s.staked)} · returned ${money(s.ret)}</span><span>${s.pend} open (${money(s.pendStake)})</span></div>
-      ${plChart(s.series)}</div>` : `<div class="note">Add the bets you place and they'll settle themselves from the Premier League results each morning. Bets on other sports can be settled with a tap.</div>`;
+      ${plChart(s.series)}</div>` : `<div class="note">Add the bets you place and they'll settle themselves as soon as the game ends (Premier League and NBA). Tap the refresh button at the top to check now. Bets on other sports can be settled with a tap.</div>`;
   return `<div class="row" style="gap:8px"><button class="btn" style="flex:1" onclick="location.hash='#/bets/new'">+ Add a bet</button>
     <button class="btn" style="flex:1;background:var(--home);color:#0b0f17" onclick="pickSlips()">Scan bet slip</button></div>
     ${liveSection()}
@@ -762,7 +783,9 @@ function parseSegment(seg0, ctx){
   if (won) bet.ret = parseFloat(won[1].replace(/,/g, ""));
   const retIdx = seg.findIndex(l => /^returns?$/i.test(l)); if (bet.ret == null && retIdx >= 0) bet.ret = money2(seg[retIdx + 1] || "");
   const lostWord = seg.some(l => /\blost\b/i.test(l)), wonWord = /\bwon\b|you won/i.test(text);
-  if (/potential/i.test(text)) bet.ret = null;
+  // still running: "To Return £31.00", "Cash Out £4.43", "Potential returns" are what it *could* pay, not a result
+  const stillOpen = /potential|to return|cash\s?out|est\w*\.?\s+returns?|possible returns?/i.test(text) && !/\breturned\b|you won|\bsettled\b/i.test(text);
+  if (stillOpen) bet.ret = null;
   else if (lostWord && !wonWord) { bet.result = "lost"; bet.ret = 0; }
   else if (bet.ret != null && bet.ret > 0 && (wonWord || /returned|you won/i.test(text))) bet.result = "won";
   else if (bet.ret === 0 && /returned|\breturns?\b/i.test(text)) bet.result = "lost";
@@ -1083,6 +1106,15 @@ function viewDiag(){
     <button class="btn2" style="width:100%;margin-bottom:10px" onclick="diagTest()">Test live scores</button>
     ${DIAG.plug ? `<div class="card small" style="word-break:break-word">${esc(DIAG.plug)}</div>` : ""}
     <button class="btn2" style="width:100%;margin-bottom:10px" onclick="DIAG.plug='testing…';route(true);diagPlugins()">Test share add-on</button>
+    <h2>Update stats from the app</h2>
+    <div class="card small">
+      ${ghToken() ? `<div style="margin-bottom:8px"><b style="color:var(--good)">GitHub key saved.</b> The refresh button's <b>Update stats now</b> runs the full update (3–5 minutes).</div>
+        <button class="btn2" style="width:100%" onclick="localStorage.removeItem('plstats_ghtoken');route(true)">Remove key</button>`
+      : `<div class="muted" style="margin-bottom:8px">To run the full stats update from your phone, paste a GitHub key here. It's saved only on this phone.<br><br>
+        On GitHub: your picture → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Repository access: <b>Only select repositories → pl-stats</b>. Permissions: <b>Actions → Read and write</b>. Nothing else.</div>
+        <input id="ghtok" type="password" placeholder="github_pat_…" style="width:100%;margin-bottom:8px" autocomplete="off">
+        <button class="btn2" style="width:100%" onclick="saveGhToken()">Save key</button>`}
+    </div>
     <h2>Last shares</h2><div class="card">${log.length ? log.map(e => row(new Date(e.t).toLocaleTimeString("en-GB") + " " + e.stage, e.info)).join("") : `<div class="small muted">Nothing shared yet.</div>`}</div>
     <button class="btn2" style="width:100%;margin-bottom:10px" onclick="localStorage.removeItem('plstats_sharelog');route(true)">Clear log</button>
     <button class="btn2" style="width:100%" onclick="SHARE_DEBUG=!SHARE_DEBUG;localStorage.setItem('plstats_sharedebug',SHARE_DEBUG?'1':'0');route(true)">${SHARE_DEBUG ? "Hide share steps on screen" : "Show share steps on screen"}</button>`;
@@ -1092,9 +1124,9 @@ function viewDiag(){
 let NB = null;
 let SPORT = (() => { try { return localStorage.getItem("plstats_sport") || "fb"; } catch(e) { return "fb"; } })();
 const NBA_URLS = location.hostname.endsWith("github.io") ? ["nba.json"] : ["https://cinderssc-gypsy.github.io/pl-stats/nba.json", "nba.json"];
-async function loadNBA(){
+async function loadNBA(fresh){
   for (const u of NBA_URLS) {
-    try { const r = await fetch(u, {cache:"no-cache"}); if (r.ok) { NB = await r.json(); try { localStorage.setItem("plstats_nba", JSON.stringify(NB)); } catch(e) {} return; } } catch(e) {}
+    try { const r = await fetch(bust(u, fresh), {cache:"no-cache"}); if (r.ok) { NB = await r.json(); try { localStorage.setItem("plstats_nba", JSON.stringify(NB)); } catch(e) {} return; } } catch(e) {}
   }
   try { NB = JSON.parse(localStorage.getItem("plstats_nba")); } catch(e) {}
 }
@@ -1256,8 +1288,8 @@ function nbLegLabel(l){
   }
   return "NBA selection";
 }
-function nbLegStatus(l){
-  const r = NB && NB.results && NB.results[l.gid]; if (!r || r.hs == null) return "pending";
+function nbLegStatus(l, live){
+  const r = live || (NB && NB.results && NB.results[l.gid]); if (!r || r.hs == null) return "pending";
   const ou = (v, line, dir) => v === line ? "void" : ((v > line) === (dir !== "under") ? "won" : "lost");
   const H = r.hs, A = r.as;
   switch (l.mk) {
@@ -1325,8 +1357,8 @@ async function jget(url){
 }
 const ymd = d => `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,"0")}${String(d.getUTCDate()).padStart(2,"0")}`;
 // which open selections are in (or about to be in) play
-function liveLegs(){
-  const now = Date.now(), out = [];
+function liveLegs(wide){
+  const now = Date.now(), out = [], back = (wide ? 72 : 14) * 3600e3;
   for (const b of BETS) {
     if (betOutcome(b).ret != null) continue;
     b.legs.forEach((l, i) => {
@@ -1334,7 +1366,7 @@ function liveLegs(){
       let t = null;
       if (l.kind === "pl") { const f = fxById(l.fx); if (f && !f.r) t = new Date(f.kickoff).getTime(); }
       if (l.kind === "nba") { const g = nbGame(l.gid); if (g && !(NB.results && NB.results[l.gid])) t = new Date(g.date).getTime(); }
-      if (t && now > t - 20*60e3 && now < t + 14*3600e3) out.push({b, l, i, t});
+      if (t && now > t - 20*60e3 && now < t + back) out.push({b, l, i, t});
     });
   }
   return out;
@@ -1390,8 +1422,8 @@ async function refreshNBA(gids){
     LIVE.nba[gid] = rec;
   }
 }
-async function refreshLive(force){
-  const legs = liveLegs();
+async function refreshLive(force, wide){
+  const legs = liveLegs(wide);
   if (!legs.length || LIVE.busy) return;
   if (!force && Date.now() - LIVE.at < 45e3) return;
   LIVE.busy = true; LIVE.err = "";
@@ -1474,7 +1506,78 @@ function liveSection(){
       ${b.legs.map(l => `<div style="margin-top:9px"><div class="small"><b>${esc(legLabel(l))}</b> <span class="muted">${esc(legMatch(l))}</span></div>
         ${legStatus(l) !== "pending" ? `<div class="small" style="margin-top:4px">${badge(legStatus(l))}</div>` : liveLegs().some(x => x.l === l) ? liveLegRow(l) : `<div class="small muted" style="margin-top:4px">Later</div>`}</div>`).join("")}
     </div>`).join("")}
-    <div class="small muted" style="margin:-4px 4px 10px">Updates every minute while the app is open${LIVE.at ? ` · last ${new Date(LIVE.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}` : ""}. Final results settle with the next morning's update.</div>`;
+    <div class="small muted" style="margin:-4px 4px 10px">Updates every minute while the app is open${LIVE.at ? ` · last ${new Date(LIVE.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}` : ""}. Bets settle as soon as the game finishes.</div>`;
+}
+
+// ---------- Refresh button ----------
+const GH = {owner: "cinderssc-gypsy", repo: "pl-stats", wf: "app.yml"};
+let RF = {busy: false, job: null};
+function toast(html, ms){
+  let el = $("#toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; document.body.appendChild(el); }
+  el.innerHTML = html; clearTimeout(toast.t);
+  if (ms) toast.t = setTimeout(() => el.remove(), ms);
+}
+const hhmm = iso => { try { return new Date(iso).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}); } catch(e) { return "?"; } };
+const ghToken = () => { try { return localStorage.getItem("plstats_ghtoken") || ""; } catch(e) { return ""; } };
+async function doRefresh(){
+  if (RF.busy) return;
+  RF.busy = true; $("#rfbtn").classList.add("busy");
+  toast(`Refreshing bets and stats…`);
+  await load(true);
+  try { await refreshLive(true, true); } catch(e) {}
+  for (const b of BETS) for (const l of b.legs) legStatus(l);   // settle anything that's now finished
+  if (BETS_DIRTY) { BETS_DIRTY = false; saveBets(); }
+  RF.busy = false; $("#rfbtn").classList.remove("busy");
+  route(true); scheduleLive();
+  const at = D ? D.generated : NB ? NB.generated : null;
+  toast(`<div class="row between"><div><b>Up to date</b><div class="small muted">Bets checked against live scores · stats from ${at ? hhmm(at) : "?"}</div></div>
+    ${RF.job ? "" : `<button class="chip" style="color:var(--text);min-height:34px" onclick="updateStats()">Update stats now</button>`}</div>`, 7000);
+}
+async function gh(path, opts){
+  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}${path}`, {...(opts || {}), headers: {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken(), "X-GitHub-Api-Version": "2022-11-28", ...((opts || {}).headers || {})}});
+  if (r.status === 401 || r.status === 403) throw new Error("GitHub didn't accept the key (check it hasn't expired and has Actions: read and write).");
+  if (!r.ok && r.status !== 204) throw new Error("GitHub said HTTP " + r.status);
+  return r.status === 204 ? null : r.json();
+}
+async function updateStats(){
+  if (!ghToken()) { toast(`<b>One-off setup needed</b><div class="small muted" style="margin:4px 0 8px">The app needs a GitHub key to start the stats update.</div><button class="chip" style="color:var(--text);min-height:34px" onclick="$('#toast').remove();location.hash='#/diag'">Set it up</button>`, 10000); return; }
+  if (RF.job) return;
+  const before = D ? D.generated : "";
+  const started = Date.now();
+  RF.job = "starting";
+  toast(`<b>Updating stats…</b><div class="small muted">Starting the update on GitHub</div>`);
+  try {
+    await gh(`/actions/workflows/${GH.wf}/dispatches`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ref: "main", inputs: {build_app: "false"}})});
+    let run = null;
+    for (let i = 0; i < 60; i++) {            // up to ~15 minutes
+      await new Promise(r => setTimeout(r, 15000));
+      const j = await gh(`/actions/workflows/${GH.wf}/runs?event=workflow_dispatch&per_page=1`);
+      run = (j.workflow_runs || [])[0];
+      if (!run || new Date(run.created_at).getTime() < started - 60e3) { toast(`<b>Updating stats…</b><div class="small muted">Waiting for GitHub to start</div>`); continue; }
+      if (run.status !== "completed") { toast(`<b>Updating stats…</b><div class="small muted">Running on GitHub · ${Math.round((Date.now() - started) / 60000)} min so far (usually 3–5)</div>`); continue; }
+      break;
+    }
+    if (!run || run.status !== "completed") throw new Error("It's taking longer than usual. Check Actions on GitHub.");
+    if (run.conclusion !== "success") throw new Error("The update failed on GitHub (" + run.conclusion + "). Check Actions for the red cross.");
+    toast(`<b>Updating stats…</b><div class="small muted">Done on GitHub, waiting for the new stats to go live</div>`);
+    for (let i = 0; i < 24; i++) {              // Pages can take a minute or two
+      await load(true);
+      if (D && D.generated !== before) break;
+      await new Promise(r => setTimeout(r, 10000));
+    }
+    for (const b of BETS) for (const l of b.legs) legStatus(l);
+    if (BETS_DIRTY) { BETS_DIRTY = false; saveBets(); }
+    route(true);
+    toast(`<b>Stats updated</b><div class="small muted">Now from ${D ? hhmm(D.generated) : "?"}</div>`, 6000);
+  } catch(e) {
+    toast(`<b>Stats update didn't finish</b><div class="small muted">${esc(e.message || e)}</div>`, 12000);
+  }
+  RF.job = null;
+}
+function saveGhToken(){
+  const v = ($("#ghtok") || {}).value || "";
+  try { if (v.trim()) localStorage.setItem("plstats_ghtoken", v.trim()); else localStorage.removeItem("plstats_ghtoken"); } catch(e) {}
+  route(true);
 }
 
 // ---------- Router ----------
