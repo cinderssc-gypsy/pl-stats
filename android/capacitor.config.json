@@ -6,5 +6,12 @@
     "url": "https://cinderssc-gypsy.github.io/pl-stats/",
     "cleartext": false
   },
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }

@@ -86,6 +86,11 @@ input[type=date]{color-scheme:dark}
 .spin{width:34px;height:34px;border:4px solid var(--panel2);border-top-color:var(--accent);border-radius:50%;margin:0 auto;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 details summary{cursor:pointer}
+.lbar{height:6px;border-radius:3px;background:var(--panel2);margin-top:5px;overflow:hidden}.lbar i{display:block;height:100%;border-radius:3px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff5d6c;margin-right:6px;animation:pulse 1.4s ease-in-out infinite;vertical-align:1px}
+@keyframes pulse{50%{opacity:.25}}
+.card.live{border-color:#ff5d6c55}
+h2.row{display:flex}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:8px;font-weight:650;font-size:13px}
 .seg button.on{background:var(--panel2);color:var(--text)}
@@ -265,7 +270,7 @@ function viewAccuracy(){
 const BK = "plstats_bets_v1";
 let BETS = [];
 try { BETS = JSON.parse(localStorage.getItem(BK) || "[]"); } catch(e) { BETS = []; }
-function saveBets(){ try { localStorage.setItem(BK, JSON.stringify(BETS)); } catch(e) {} }
+function saveBets(){ try { localStorage.setItem(BK, JSON.stringify(BETS)); } catch(e) {} if (typeof scheduleLive === "function") setTimeout(scheduleLive, 0); }
 const money = v => (v < 0 ? "-£" : "£") + Math.abs(v).toFixed(2);
 const FX = () => D.season_fixtures || [];
 const fxById = id => FX().find(f => f.id === id);
@@ -402,6 +407,7 @@ function viewBets(){
       ${plChart(s.series)}</div>` : `<div class="note">Add the bets you place and they'll settle themselves from the Premier League results each morning. Bets on other sports can be settled with a tap.</div>`;
   return `<div class="row" style="gap:8px"><button class="btn" style="flex:1" onclick="location.hash='#/bets/new'">+ Add a bet</button>
     <button class="btn" style="flex:1;background:var(--home);color:#0b0f17" onclick="pickSlips()">Scan bet slip</button></div>
+    ${liveSection()}
     ${head}
     ${BETS.length ? `<div class="seg">${[["all","All"],["pending","Open"],["settled","Settled"]].map(([k,t])=>`<button class="${betFilter===k?"on":""}" onclick="betFilter='${k}';route()">${t}</button>`).join("")}</div>` : ""}
     ${list.map(({b, o}) => {
@@ -433,6 +439,7 @@ function viewBet(id){
       return `<div class="card"><div class="row between" style="gap:8px;align-items:flex-start"><div style="min-width:0"><b>${esc(legLabel(l))}</b>
         <div class="small muted">${f ? esc(`${f.home} v ${f.away}`) + (f.r ? ` · ${f.r.hg}-${f.r.ag}` : ` · ${kick(f.kickoff)}`) : l.kind === "nba" ? esc(nbLegMatch(l)) + (nr && nr.hs != null ? ` · ${nr.as}-${nr.hs}` : "") + (nr && l.mk === "prop" && nr.p[l.player] ? ` · ${(NBA_COMBO[l.stat] || [l.stat]).reduce((s, x) => s + nr.p[l.player][NB_IDX[x]], 0)} ${SHORTLBL[l.stat]}` : "") : "Settle by hand"}${l.odds ? ` · ${l.odds}` : ""}</div></div>${badge(st)}</div>
         <div class="chips">${["won","lost","void"].map(s=>`<button class="chip ${l.override===s?"p-hi":""}" onclick="setLeg('${b.id}',${i},'${s}')">${ST[s][0]}</button>`).join("")}
+        ${st === "pending" && liveLegs().some(x => x.l === l) ? liveLegRow(l) : ""}
         ${l.kind === "pl" || l.kind === "nba" ? `<button class="chip ${!l.override?"p-hi":""}" onclick="setLeg('${b.id}',${i},'')">Auto</button>` : `<button class="chip" onclick="setLeg('${b.id}',${i},'')">Pending</button>`}</div></div>`; }).join("")}
     <h2>Settle whole bet by hand</h2>
     <div class="card"><div class="chips">${["won","lost","void"].map(s=>`<button class="chip ${b.manual&&b.manual.status===s?"p-hi":""}" onclick="setManual('${b.id}','${s}')">${ST[s][0]}</button>`).join("")}
@@ -1222,6 +1229,169 @@ function chanceAt(pid, stat, line){
   return 0.5 + trust * (raw - 0.5);
 }
 
+// ---------- Live tracking of open bets (ESPN public feeds, fetched on the phone) ----------
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports";
+let LIVE = {fb:{}, nba:{}, at:0, busy:false, err:""};
+let liveTimer = null;
+async function jget(url){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+  try { const r = await fetch(url, {signal: ctl.signal, cache: "no-store"}); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+const ymd = d => `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,"0")}${String(d.getUTCDate()).padStart(2,"0")}`;
+// which open selections are in (or about to be in) play
+function liveLegs(){
+  const now = Date.now(), out = [];
+  for (const b of BETS) {
+    if (betOutcome(b).ret != null) continue;
+    b.legs.forEach((l, i) => {
+      if (l.override || l.auto) return;
+      let t = null;
+      if (l.kind === "pl") { const f = fxById(l.fx); if (f && !f.r) t = new Date(f.kickoff).getTime(); }
+      if (l.kind === "nba") { const g = nbGame(l.gid); if (g && !(NB.results && NB.results[l.gid])) t = new Date(g.date).getTime(); }
+      if (t && now > t - 20*60e3 && now < t + 14*3600e3) out.push({b, l, i, t});
+    });
+  }
+  return out;
+}
+const num0 = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+async function refreshFootball(fixIds){
+  const fxs = fixIds.map(fxById).filter(Boolean);
+  const days = [...new Set(fxs.map(f => ymd(new Date(f.kickoff))))];
+  for (const day of days) {
+    const sb = await jget(`${ESPN}/soccer/eng.1/scoreboard?dates=${day}`);
+    for (const ev of sb.events || []) {
+      const comp = (ev.competitions || [{}])[0], cs = comp.competitors || [];
+      const H = cs.find(c => c.homeAway === "home"), A = cs.find(c => c.homeAway === "away");
+      if (!H || !A) continue;
+      const th = teamIn(H.team.displayName || "")[0], ta = teamIn(A.team.displayName || "")[0];
+      const f = fxs.find(x => x.home === th && x.away === ta); if (!f) continue;
+      const st = ev.status || {}, state = (st.type || {}).state;
+      const rec = {state, clock: (st.type || {}).shortDetail || st.displayClock || "", hg: num0(H.score), ag: num0(A.score), players: {}};
+      if (state !== "pre") {
+        try {
+          const s = await jget(`${ESPN}/soccer/eng.1/summary?event=${ev.id}`);
+          for (const t of (s.boxscore || {}).teams || []) {
+            const side = teamIn(t.team.displayName || "")[0] === f.home ? "h" : "a";
+            const v = {}; for (const x of t.statistics || []) v[x.name] = num0(x.displayValue);
+            Object.assign(rec, side === "h" ? {hc: v.wonCorners, hk: (v.yellowCards || 0) + (v.redCards || 0), hs: v.totalShots, hst: v.shotsOnTarget, hf: v.foulsCommitted}
+                                           : {ac: v.wonCorners, ak: (v.yellowCards || 0) + (v.redCards || 0), as: v.totalShots, ast: v.shotsOnTarget, af: v.foulsCommitted});
+          }
+          for (const team of s.rosters || []) for (const p of team.roster || []) {
+            const v = {}; for (const x of p.stats || []) v[x.name] = num0(x.value ?? x.displayValue);
+            rec.players[(p.athlete || {}).displayName || ""] = {g: v.totalGoals || 0, card: (v.yellowCards || 0) + (v.redCards || 0)};
+          }
+        } catch(e) {}
+      }
+      LIVE.fb[f.id] = rec;
+    }
+  }
+}
+async function refreshNBA(gids){
+  for (const gid of gids) {
+    const s = await jget(`${ESPN}/basketball/nba/summary?event=${gid}`);
+    const comp = ((s.header || {}).competitions || [{}])[0], st = comp.status || {};
+    const cs = comp.competitors || [], H = cs.find(c => c.homeAway === "home") || {}, A = cs.find(c => c.homeAway === "away") || {};
+    const rec = {state: (st.type || {}).state, clock: (st.type || {}).shortDetail || "", hs: num0(H.score), as: num0(A.score), p: {}, dnp: []};
+    for (const side of (s.boxscore || {}).players || []) {
+      const stt = (side.statistics || [{}])[0], names = stt.names || stt.labels || [], ix = n => names.indexOf(n);
+      for (const a of stt.athletes || []) {
+        const id = (a.athlete || {}).id, x = a.stats || [];
+        if (a.didNotPlay || !x.length) { rec.dnp.push(id); continue; }
+        const g = n => num0(x[ix(n)]), tp = String(x[ix("3PT")] || "0-0").split("-")[0];
+        rec.p[id] = [g("MIN"), g("PTS"), g("REB"), g("AST"), num0(tp), g("STL"), g("BLK")];
+      }
+    }
+    LIVE.nba[gid] = rec;
+  }
+}
+async function refreshLive(force){
+  const legs = liveLegs();
+  if (!legs.length || LIVE.busy) return;
+  if (!force && Date.now() - LIVE.at < 45e3) return;
+  LIVE.busy = true; LIVE.err = "";
+  try {
+    const fx = [...new Set(legs.filter(x => x.l.kind === "pl").map(x => x.l.fx))];
+    const gs = [...new Set(legs.filter(x => x.l.kind === "nba").map(x => x.l.gid))];
+    if (fx.length) await refreshFootball(fx);
+    if (gs.length) await refreshNBA(gs);
+    LIVE.at = Date.now();
+  } catch(e) { LIVE.err = "Couldn't reach the live scores just now."; }
+  LIVE.busy = false;
+  const h = location.hash;
+  if (h.startsWith("#/bets") && !h.includes("new") || h.startsWith("#/bet/") && !h.endsWith("/edit")) route(true);
+}
+function scheduleLive(){
+  clearInterval(liveTimer);
+  if (liveLegs().length) { refreshLive(); liveTimer = setInterval(() => { if (!document.hidden) refreshLive(); }, 60e3); }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLive(true); });
+// how a selection stands right now: {txt, state: won|lost|live|pre, frac}
+function liveLeg(l){
+  const ouNow = (v, line, dir, unit) => {
+    const L = +line, over = dir !== "under";
+    return {txt: `${v} / ${L} ${unit}`, frac: Math.min(1, v / Math.max(L, 0.5)), state: over ? (v > L ? "won" : "live") : (v > L ? "lost" : "live")};
+  };
+  if (l.kind === "pl") {
+    const r = LIVE.fb[l.fx]; if (!r) return null;
+    if (r.state === "pre") return {txt: "Not started", state: "pre", clock: r.clock};
+    const base = {clock: r.clock, score: `${r.hg}-${r.ag}`};
+    const v = {goals: [r.hg, r.ag], corners: [r.hc, r.ac], cards: [r.hk, r.ak], shots: [r.hs, r.as], sot: [r.hst, r.ast], fouls: [r.hf, r.af], fk: [r.af, r.hf]};
+    switch (l.mk) {
+      case "1x2": case "dc": { const res = r.hg > r.ag ? "H" : r.hg === r.ag ? "D" : "A"; const ok = l.mk === "1x2" ? res === l.sel : (l.sel || "").includes({H:"1",D:"X",A:"2"}[res]);
+        return {...base, txt: ok ? "Winning right now" : "Losing right now", state: ok ? "live-good" : "live-bad"}; }
+      case "btts": { const y = r.hg > 0 && r.ag > 0; return {...base, txt: `${r.hg}-${r.ag}`, state: l.sel === "no" ? (y ? "lost" : "live-good") : (y ? "won" : "live")}; }
+      case "total": { const x = v[l.stat || "goals"]; if (x[0] == null) return {...base, txt: "No live stats yet", state: "live"};
+        return {...base, ...ouNow(x[0] + x[1], l.line, l.ou, STAT[l.stat || "goals"][2])}; }
+      case "team": { const x = v[l.stat || "goals"]; const val = l.side === "A" ? x[1] : x[0]; if (val == null) return {...base, txt: "No live stats yet", state: "live"};
+        return {...base, ...ouNow(val, l.line, l.ou, STAT[l.stat || "goals"][2])}; }
+      case "score": case "card": {
+        const nrm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[\s-]+/).filter(Boolean);
+        const toks = nrm(l.player || "");
+        const hit = Object.entries(r.players).find(([n]) => { const nt = nrm(n); if (!nt.length) return false;
+          return toks.includes(nt[nt.length - 1]) && (nt.length === 1 || toks.includes(nt[0])); });
+        const pv = hit ? hit[1] : null; const done = pv && (l.mk === "score" ? pv.g > 0 : pv.card > 0);
+        return {...base, txt: done ? (l.mk === "score" ? "Scored" : "Carded") : pv ? (l.mk === "score" ? "Not scored yet" : "Not carded yet") : "Waiting for player stats", state: done ? "won" : "live"}; }
+    }
+    return {...base, txt: "", state: "live"};
+  }
+  if (l.kind === "nba") {
+    const r = LIVE.nba[l.gid]; if (!r) return null;
+    if (r.state === "pre") return {txt: "Not started", state: "pre", clock: r.clock};
+    const base = {clock: r.clock, score: `${r.as}-${r.hs}`};
+    switch (l.mk) {
+      case "prop": { const row = r.p[l.player]; if (!row) return {...base, txt: r.dnp.includes(l.player) ? "Not playing" : "Hasn't played yet", state: "live"};
+        const val = (NBA_COMBO[l.stat] || [l.stat]).reduce((s, x) => s + row[NB_IDX[x]], 0);
+        return {...base, ...ouNow(val, l.line, l.ou, SHORTLBL[l.stat]), mins: row[0]}; }
+      case "ml": { const ok = l.side === "A" ? r.as > r.hs : r.hs > r.as; return {...base, txt: ok ? "Winning right now" : "Losing right now", state: ok ? "live-good" : "live-bad"}; }
+      case "spread": { const m = (l.side === "A" ? r.as - r.hs : r.hs - r.as) + (+l.line); return {...base, txt: `${m > 0 ? "Covering" : "Not covering"} (${m > 0 ? "+" : ""}${m})`, state: m > 0 ? "live-good" : "live-bad"}; }
+      case "total": return {...base, ...ouNow(r.hs + r.as, l.line, l.ou, "pts")};
+      case "tteam": return {...base, ...ouNow(l.side === "A" ? r.as : r.hs, l.line, l.ou, "pts")};
+    }
+  }
+  return null;
+}
+const LCOL = {won: "var(--good)", lost: "#ff5d6c", "live-good": "var(--good)", "live-bad": "#ff5d6c", live: "var(--mid)", pre: "var(--muted)"};
+function liveLegRow(l){
+  const s = liveLeg(l);
+  if (!s) return `<div class="small muted">Waiting for live data…</div>`;
+  const col = LCOL[s.state] || "var(--muted)";
+  return `<div class="row between small" style="margin-top:4px"><span style="color:${col};font-weight:700">${esc(s.txt)}${s.mins != null ? ` · ${s.mins} min` : ""}</span><span class="muted">${esc([s.score, s.clock].filter(Boolean).join(" · "))}</span></div>
+    ${s.frac != null ? `<div class="lbar"><i style="width:${Math.round(s.frac * 100)}%;background:${col}"></i></div>` : ""}`;
+}
+function liveSection(){
+  const legs = liveLegs(); if (!legs.length) return "";
+  const byBet = new Map(); legs.forEach(x => { if (!byBet.has(x.b.id)) byBet.set(x.b.id, x.b); });
+  return `<h2 class="row between"><span><span class="dot"></span> Live now</span><button class="chip" onclick="refreshLive(true)" style="color:var(--text)">${LIVE.busy ? "Updating…" : "Refresh"}</button></h2>
+    ${LIVE.err ? `<div class="note">${esc(LIVE.err)}</div>` : ""}
+    ${[...byBet.values()].map(b => `<div class="card tap live" onclick="location.hash='#/bet/${b.id}'">
+      <div class="row between"><b>${esc(b.legs.length > 1 ? `${b.legs.length}-fold · ${b.book || ""}` : b.book || "Single")}</b><span class="small muted">${money(b.stake)}${+b.odds > 1 ? " to return " + money(winReturn(b, b.odds)) : ""}</span></div>
+      ${b.legs.map(l => `<div style="margin-top:9px"><div class="small"><b>${esc(legLabel(l))}</b> <span class="muted">${esc(legMatch(l))}</span></div>
+        ${legStatus(l) !== "pending" ? `<div class="small" style="margin-top:4px">${badge(legStatus(l))}</div>` : liveLegs().some(x => x.l === l) ? liveLegRow(l) : `<div class="small muted" style="margin-top:4px">Later</div>`}</div>`).join("")}
+    </div>`).join("")}
+    <div class="small muted" style="margin:-4px 4px 10px">Updates every minute while the app is open${LIVE.at ? ` · last ${new Date(LIVE.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}` : ""}. Final results settle with the next morning's update.</div>`;
+}
+
 // ---------- Router ----------
 function route(keepScroll){
   if (!D && !NB){ $("#view").innerHTML = `<div class="note">No data yet. Connect to the internet and reopen the app.</div>`; return; }
@@ -1247,7 +1417,7 @@ function route(keepScroll){
   if (!keepScroll) window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", () => route());
-load().then(() => { route(); checkShared(); });
+load().then(() => { route(); checkShared(); scheduleLive(); });
 </script>
 </body>
 </html>
