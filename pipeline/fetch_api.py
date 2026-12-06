@@ -187,6 +187,11 @@ def diagnose(key):
 
 
 def main():
+    try:
+        import nba_fetch
+        nba_fetch.main()
+    except Exception as e:  # NBA problems must never stop the football update
+        print(f"NBA fetch failed: {e}")
     fetch_fpl()
     fetch_football_data()
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip().strip('"').strip("'")

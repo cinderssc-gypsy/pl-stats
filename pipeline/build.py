@@ -259,3 +259,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    try:
+        import nba_build
+        nba_build.main()
+    except Exception as e:  # NBA problems must never stop the football update
+        print(f"NBA build failed: {e}")

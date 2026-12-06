@@ -8701,21 +8701,21 @@ Jason Steele,GKP,Brighton,111,14,0,0,0,0.0,0.0,0,0,0,0
 Jan Paul van Hecke,DEF,Spurs,112,14,0,0,0,0.0,0.0,0,0,0,0
 Ferdi Kadıoğlu,DEF,Brighton,113,14,67,0,0,0.02,0.06,0,0,1,3
 Olivier Boscagli,DEF,Brighton,114,14,0,0,0,0.0,0.0,0,0,0,0
-Maxim De Cuyper,DEF,Brighton,115,14,67,0,0,0.55,0.07,0,0,1,2
+Maxim De Cuyper,DEF,Brighton,115,14,67,0,0,0.62,0.07,0,0,1,2
 Lewis Dunk,DEF,Brighton,116,14,0,0,0,0.0,0.0,0,0,0,0
 Diego Coppola,DEF,Brighton,117,14,0,0,0,0.0,0.0,0,0,0,0
 Igor Julio dos Santos de Paulo,DEF,Brighton,118,14,0,0,0,0.0,0.0,0,0,0,0
-João Pedro Loureiro da Costa,DEF,Brighton,119,14,90,0,0,0.0,0.03,0,0,1,4
+João Pedro Loureiro da Costa,DEF,Brighton,119,14,90,0,0,0.0,0.03,0,0,1,6
 Michael Svoboda,DEF,Brighton,120,14,0,0,0,0.0,0.0,0,0,0,0
 Mitoma Kaoru,MID,Brighton,121,14,0,0,0,0.0,0.0,0,0,0,0
 Yankuba Minteh,MID,Brighton,122,14,22,0,0,0.08,0.0,0,0,0,2
 Jack Hinshelwood,MID,Brighton,123,14,11,0,0,0.0,0.0,0,0,0,3
-Pascal Groß,MID,Brighton,124,14,90,0,0,0.07,0.41,0,0,1,6
-Georginio Rutter,FWD,Brighton,125,14,78,0,0,0.02,0.02,0,0,1,4
+Pascal Groß,MID,Brighton,124,14,90,0,0,0.08,0.41,0,0,1,5
+Georginio Rutter,FWD,Brighton,125,14,78,0,0,0.03,0.02,0,0,1,4
 Matt O'Riley,MID,Brighton,126,14,0,0,0,0.0,0.0,0,0,0,0
-Diego Gómez Amarilla,MID,Brighton,127,14,78,0,0,0.21,0.07,0,0,1,8
+Diego Gómez Amarilla,MID,Brighton,127,14,78,0,0,0.2,0.07,0,0,1,9
 Facundo Buonanotte,MID,Brighton,128,14,0,0,0,0.0,0.0,0,0,0,0
-Yasin Ayari,MID,Brighton,129,14,90,0,0,0.13,0.11,0,0,1,5
+Yasin Ayari,MID,Brighton,129,14,90,0,0,0.14,0.15,0,0,1,6
 Mats Wieffer,DEF,Brighton,130,14,0,0,0,0.0,0.0,0,0,0,0
 Carlos Baleba,MID,Man Utd,131,14,0,0,0,0.0,0.0,0,0,0,0
 Harry Howell,MID,Brighton,132,14,0,0,0,0.0,0.0,0,0,0,0
@@ -8914,7 +8914,7 @@ Anis Mehmeti,MID,Ipswich Town,324,14,0,0,0,0.0,0.0,0,0,0,0
 Karl Darlow,GKP,Man Utd,325,14,0,0,0,0.0,0.0,0,0,0,0
 Lucas Estella Perri,GKP,Leeds,326,14,0,0,0,0.0,0.0,0,0,0,0
 Jaka Bijol,DEF,Leeds,327,14,1,0,0,0.0,0.0,0,0,0,0
-Pascal Struijk,DEF,Brighton,328,14,90,0,0,0.19,0.02,0,0,1,5
+Pascal Struijk,DEF,Brighton,328,14,90,0,0,0.33,0.02,0,0,1,6
 Joe Rodon,DEF,Leeds,329,14,0,0,0,0.0,0.0,0,0,0,0
 Jayden Bogle,DEF,Leeds,330,14,90,0,0,0.02,0.06,0,0,1,7
 Gabriel Gudmundsson,DEF,Leeds,331,14,90,0,0,0.04,0.01,0,0,1,5
@@ -9055,7 +9055,7 @@ William Osula,FWD,Newcastle,465,14,0,0,0,0.0,0.0,0,0,0,0
 Sean Neave,FWD,Newcastle,466,14,0,0,0,0.0,0.0,0,0,0,0
 Matz Sels,GKP,Nott'm Forest,467,14,90,0,0,0.0,0.0,0,0,1,0
 John Victor Maciel Furtado,GKP,Nott'm Forest,468,14,0,0,0,0.0,0.0,0,0,0,0
-Neco Williams,DEF,Nott'm Forest,469,14,68,0,0,0.02,0.01,0,0,1,7
+Neco Williams,DEF,Nott'm Forest,469,14,68,0,0,0.02,0.16,0,0,1,7
 Felipe Rodrigues da Silva,DEF,Nott'm Forest,470,14,0,0,0,0.0,0.0,0,0,0,0
 Nikola Milenković,DEF,Nott'm Forest,471,14,0,0,0,0.0,0.0,0,0,0,0
 Murillo Costa dos Santos,DEF,Nott'm Forest,472,14,90,0,0,0.0,0.01,0,0,1,15
@@ -9064,20 +9064,20 @@ Jair Paula da Cunha Filho,DEF,Nott'm Forest,474,14,90,0,0,0.0,0.01,0,0,1,4
 Nicolò Savona,DEF,Nott'm Forest,475,14,0,0,0,0.0,0.0,0,0,0,0
 Omar Richards,DEF,Nott'm Forest,476,14,0,0,0,0.0,0.0,0,0,0,0
 Zach Abbott,DEF,Nott'm Forest,477,14,0,0,0,0.0,0.0,0,0,0,0
-Luca Netz,DEF,Nott'm Forest,478,14,21,0,0,0.0,0.0,0,0,0,2
+Luca Netz,DEF,Nott'm Forest,478,14,21,0,0,0.0,0.0,0,0,0,1
 Tyler Bindon,DEF,Nott'm Forest,479,14,0,0,0,0.0,0.0,0,0,0,0
-Morgan Gibbs-White,MID,Nott'm Forest,480,14,90,0,0,0.34,0.23,0,0,1,6
+Morgan Gibbs-White,MID,Nott'm Forest,480,14,90,0,0,0.54,0.22,0,0,1,6
 Elliot Anderson,MID,Man City,481,14,90,0,0,0.0,0.04,1,0,1,11
-Callum Hudson-Odoi,MID,Nott'm Forest,482,14,11,0,0,0.1,0.01,0,0,0,2
-Dan Ndoye,MID,Nott'm Forest,483,14,56,0,0,0.38,0.02,0,0,1,6
+Callum Hudson-Odoi,MID,Nott'm Forest,482,14,11,0,0,0.09,0.01,0,0,0,2
+Dan Ndoye,MID,Nott'm Forest,483,14,56,0,0,0.32,0.02,0,0,1,6
 Omari Hutchinson,MID,Nott'm Forest,484,14,0,0,0,0.0,0.0,0,0,0,0
 Dilane Bakwa,MID,Nott'm Forest,485,14,0,0,0,0.0,0.0,0,0,0,0
 James McAtee,MID,Nott'm Forest,486,14,0,0,0,0.0,0.0,0,0,0,0
 Nicolás Domínguez,MID,Nott'm Forest,487,14,0,0,0,0.0,0.0,0,0,0,0
 Ibrahim Sangaré,MID,Nott'm Forest,488,14,33,0,0,0.0,0.03,0,0,0,3
-Ryan Yates,MID,Nott'm Forest,489,14,56,0,0,0.27,0.01,0,0,1,8
-Chris Wood,FWD,Nott'm Forest,490,14,33,0,0,0.2,0.01,0,0,0,1
-Igor Jesus Maciel da Cruz,FWD,Nott'm Forest,491,14,78,0,0,0.2,0.02,0,0,1,4
+Ryan Yates,MID,Nott'm Forest,489,14,56,0,0,0.27,0.0,0,0,1,8
+Chris Wood,FWD,Nott'm Forest,490,14,33,0,0,0.26,0.01,0,0,0,1
+Igor Jesus Maciel da Cruz,FWD,Nott'm Forest,491,14,78,0,0,0.19,0.02,0,0,1,4
 Taiwo Awoniyi,FWD,Coventry City,492,14,0,0,0,0.0,0.0,0,0,0,0
 Arnaud Kalimuendo,FWD,Nott'm Forest,493,14,0,0,0,0.0,0.0,0,0,0,0
 Guglielmo Vicario,GKP,Spurs,494,14,0,0,0,0.0,0.0,0,0,0,0
@@ -9090,7 +9090,7 @@ Cristian Romero,DEF,Spurs,500,14,0,0,0,0.0,0.0,0,0,0,0
 Kevin Danso,DEF,Sunderland,501,14,0,0,0,0.0,0.0,0,0,0,0
 Andrew Robertson,DEF,Spurs,502,14,0,0,0,0.0,0.0,0,0,0,0
 Micky van de Ven,DEF,Spurs,503,14,0,0,0,0.0,0.0,0,0,0,0
-Luka Vušković,DEF,Brighton,504,14,90,0,0,0.0,0.08,0,0,1,8
+Luka Vušković,DEF,Brighton,504,14,90,0,0,0.0,0.07,0,0,1,8
 Djed Spence,DEF,Spurs,505,14,0,0,0,0.0,0.0,0,0,0,0
 Destiny Udogie,DEF,Spurs,506,14,0,0,0,0.0,0.0,0,0,0,0
 Ashley Phillips,DEF,Spurs,507,14,0,0,0,0.0,0.0,0,0,0,0
@@ -9144,7 +9144,7 @@ Kayne van Oevelen,GKP,Ipswich Town,554,14,0,0,0,0.0,0.0,0,0,0,0
 Remi Matthews,GKP,Crystal Palace,555,14,0,0,0,0.0,0.0,0,0,0,0
 Matt Targett,DEF,Hull City,556,14,0,0,0,0.0,0.0,0,0,0,0
 Christos Tzolis,MID,Arsenal,557,14,0,0,0,0.0,0.0,0,0,0,0
-Xaver Schlager,MID,Nott'm Forest,558,14,90,0,0,0.0,0.03,0,0,1,13
+Xaver Schlager,MID,Nott'm Forest,558,14,90,0,0,0.0,0.03,0,0,1,14
 Aladji Bamba,MID,Newcastle,559,14,0,0,0,0.0,0.0,0,0,0,0
 Mike Penders,GKP,Chelsea,560,14,0,0,0,0.0,0.0,0,0,0,0
 Aaron Anselmino,DEF,Chelsea,561,14,0,0,0,0.0,0.0,0,0,0,0
@@ -9167,7 +9167,7 @@ Takehiro Tomiyasu,DEF,Crystal Palace,577,14,0,0,0,0.0,0.0,0,0,0,0
 Mykhailo Mudryk,MID,Spurs,578,14,0,0,0,0.0,0.0,0,0,0,0
 Ronald Araujo,DEF,Liverpool,579,14,82,0,0,0.0,0.06,1,0,1,15
 Shea Charles,MID,Fulham,580,14,0,0,0,0.0,0.0,0,0,0,0
-Ousmane Diomande,DEF,Nott'm Forest,581,14,90,0,0,0.04,0.0,1,0,1,16
+Ousmane Diomande,DEF,Nott'm Forest,581,14,90,0,0,0.04,0.0,1,0,1,17
 Brian Madjo,FWD,Aston Villa,582,14,30,1,0,0.41,0.0,0,0,0,0
 Pep Chavarría,DEF,Chelsea,583,14,90,0,0,0.06,0.15,0,0,1,2
 Gustavo Hamer,MID,Coventry City,584,14,28,0,0,0.0,0.01,1,0,0,6
@@ -9225,7 +9225,7 @@ Hugo Larsson,MID,Fulham,635,14,0,0,0,0.0,0.0,0,0,0,0
 Manuel Ángel Morán Ibáñez,MID,Fulham,636,14,0,0,0,0.0,0.0,0,0,0,0
 Robinio Vaz,FWD,Hull City,637,14,0,0,0,0.0,0.0,0,0,0,0
 Brooke Norton-Cuffy,DEF,Hull City,638,14,70,0,0,0.0,0.0,0,0,1,5
-José María Andrés Baixauli,MID,Brighton,639,14,90,0,0,0.07,0.02,1,0,1,10
+José María Andrés Baixauli,MID,Brighton,639,14,90,0,0,0.06,0.02,1,0,1,10
 Zian Flemming,FWD,Ipswich Town,640,14,15,0,0,0.0,0.01,0,0,0,0
 Melvin Bard,DEF,Leeds,641,14,0,0,0,0.0,0.0,0,0,0,0
 Sorba Thomas,MID,Hull City,642,14,70,0,0,0.06,0.02,0,0,1,7
