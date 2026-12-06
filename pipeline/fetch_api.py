@@ -55,9 +55,12 @@ def fetch_fpl():
         for t in boot["teams"]:
             w.writerow([t["id"], t["name"], t["short_name"]])
     with open(RAW / "fpl27-players_raw.csv", "w", newline="") as f:
-        w = csv.writer(f); w.writerow(["id", "first_name", "second_name", "web_name", "team", "status"])
+        w = csv.writer(f); w.writerow(["id", "first_name", "second_name", "web_name", "team", "status",
+                                       "element_type", "news", "chance_next", "chance_this", "now_cost"])
         for e in boot["elements"]:
-            w.writerow([e["id"], e["first_name"], e["second_name"], e["web_name"], e["team"], e["status"]])
+            w.writerow([e["id"], e["first_name"], e["second_name"], e["web_name"], e["team"], e["status"],
+                        pos.get(e.get("element_type"), ""), (e.get("news") or "").replace("\n", " "),
+                        e.get("chance_of_playing_next_round"), e.get("chance_of_playing_this_round"), e.get("now_cost")])
     with open(RAW / "fpl27-fixtures.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["id", "event", "finished", "kickoff_time", "team_h", "team_a", "team_h_score", "team_a_score", "stats"])
@@ -117,6 +120,19 @@ def fetch_football_data():
         print(f"Football-Data {code}: {r.text.count(chr(10)) - 1} matches saved")
     except Exception as e:
         print(f"Football-Data download failed ({e}) - keeping the previous copy")
+
+
+def fetch_fd_fixtures():
+    """Upcoming matches with bookmaker odds (and referees once appointed) from Football-Data."""
+    try:
+        r = requests.get("https://www.football-data.co.uk/fixtures.csv", timeout=60, headers=UA)
+        r.raise_for_status()
+        if not r.content.lstrip(b"\xef\xbb\xbf").startswith(b"Div"):
+            raise ValueError(f"unexpected file start: {r.content[:60]!r}")
+        (RAW / "fd-fixtures.csv").write_bytes(r.content)
+        print(f"Football-Data fixtures with odds: {r.text.count(chr(10)) - 1} rows saved")
+    except Exception as e:
+        print(f"Football-Data fixtures download failed ({e}) - odds will be missing")
 
 
 class Client:
@@ -194,6 +210,12 @@ def main():
         print(f"NBA fetch failed: {e}")
     fetch_fpl()
     fetch_football_data()
+    fetch_fd_fixtures()
+    try:
+        import espn_soccer
+        espn_soccer.main()
+    except Exception as e:  # player shots/fouls are a bonus; never stop the update
+        print(f"ESPN soccer fetch failed: {e}")
     key = (os.environ.get("API_FOOTBALL_KEY") or "").strip().strip('"').strip("'")
     if not key:
         print("API_FOOTBALL_KEY not set - skipping API fetch (sample data will be used)")

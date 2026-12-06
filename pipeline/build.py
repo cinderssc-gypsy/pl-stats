@@ -239,8 +239,8 @@ def main():
     data = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "season": "2026/27", "data_through_gw": next_gw - 1, "next_gw": next_gw,
-        "source_note": "Live data from API-Football, with match history from Football-Data (2019/20-2025/26)." if live else ("Match stats from Football-Data (2019/20 to now), player minutes, goals, cards and xG from FPL. "
-                        "Player shots and fouls need a paid API-Football plan."
+        "source_note": "Live data from API-Football, with match history from Football-Data (2019/20-2025/26)." if live else ("Match stats, xG, referees and bookmaker odds from Football-Data (2019/20 to now). Player minutes, goals, "
+                        "cards, xG and injury news from FPL. Player shots and fouls from ESPN."
                         if (RAW / "season-2627.csv").exists() else
                         "Sample build: match history from Football-Data (2019/20-2025/26), "
                         "this season's results, cards and player minutes from FPL data."),
@@ -252,6 +252,13 @@ def main():
         "season_fixtures": results_and_fixtures(cur),
         "accuracy": bt,
     }
+    try:  # lineups, squads, props, simulator inputs, odds, refs... (never block the core update)
+        import extras
+        extras.build(data, models, allm, next_gw)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        print(f"extras failed: {e}")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(",", ":"), default=float))
     print(f"wrote {OUT} ({OUT.stat().st_size/1024:.0f} KB), GW{next_gw}, {len(fixtures)} fixtures, {len(data['players'])} players")

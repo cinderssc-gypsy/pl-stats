@@ -94,6 +94,9 @@ h2.row{display:flex}
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:10px}
 .seg button{flex:1;background:none;border:0;color:var(--muted);padding:8px;border-radius:8px;font-weight:650;font-size:13px}
 .seg button.on{background:var(--panel2);color:var(--text)}
+.chip.on{background:var(--accent);color:#0b0f17;border-color:var(--accent)}
+.subnav{margin:0 0 12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.subnav a.chip{text-decoration:none;color:var(--text);padding:6px 12px}.subnav a.chip.on{color:#0b0f17}
+.chips button.chip.on{color:#0b0f17}
 .rf{flex:none;width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;margin-right:8px;padding:0}
 .rf svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
 .rf.busy svg{animation:sp 1s linear infinite}
@@ -122,7 +125,7 @@ const ord = n => n + (n%100>=11&&n%100<=13 ? "th" : ["th","st","nd","rd"][n%10] 
 const tkey = t => encodeURIComponent(t);
 
 function setHead(title, sub, back){ $("#title").textContent = title; $("#sub").textContent = sub || ""; $("#back").hidden = !back; }
-$("#back").onclick = () => history.length > 1 ? history.back() : (location.hash = "#/");
+$("#back").onclick = () => history.length > 1 ? history.back() : (location.hash = "#/home");
 
 async function load(fresh){ await Promise.all([loadFB(fresh), loadNBA(fresh)]); }
 const bust = (u, fresh) => fresh ? u + (u.includes("?") ? "&" : "?") + "t=" + Date.now() : u;
@@ -166,29 +169,6 @@ function statBlock(st, home, away){
     ${st.away_lines.map(l=>`<div class="line"><div class="t">${sh(away)} o${l.line}</div><div class="v ${cls(l.over)}"><b>${pct(l.over)}</b></div></div>`).join("")}</div></div>`;
 }
 
-function viewFixture(i){
-  const f = D.fixtures[+i]; if (!f) return viewGW();
-  setHead(`${sh(f.home)} v ${sh(f.away)}`, kick(f.kickoff), true);
-  const g = f.goals;
-  const ps = D.players.filter(p => p.p_score != null && (p.team===f.home||p.team===f.away));
-  const scorers = [...ps].sort((a,b)=>b.p_score-a.p_score).slice(0,8);
-  const cards = [...ps].sort((a,b)=>b.p_card-a.p_card).slice(0,6);
-  const prow = (p,v) => `<div class="prow"><div class="nm"><div>${esc(p.name)}</div><div class="small muted">${esc(p.team)} · ${p.position} · ~${p.exp_mins} mins</div></div><div class="val ${cls(v)}"><b>${pct(v)}</b></div></div>`;
-  return `<div class="card"><div class="teams" style="text-align:center">${esc(f.home)}<span class="vs">v</span>${esc(f.away)}</div>
-    <div class="bar"><div class="h" style="flex:${g.home_win}">${pct(g.home_win)}</div><div class="d" style="flex:${g.draw}">${pct(g.draw)}</div><div class="a" style="flex:${g.away_win}">${pct(g.away_win)}</div></div>
-    <div class="row between small muted"><span>${sh(f.home)} win</span><span>Draw</span><span>${sh(f.away)} win</span></div>
-    <div class="chips" style="justify-content:center">${chip("Over 1.5",g.over_1_5)}${chip("Over 2.5",g.over_2_5)}${chip("Over 3.5",g.over_3_5)}${chip("BTTS",g.btts)}
-    ${chip(sh(f.home)+" clean sheet",g.home_clean_sheet)}${chip(sh(f.away)+" clean sheet",g.away_clean_sheet)}</div>
-    <div class="small muted" style="text-align:center;margin-top:10px">Most likely scores: ${g.likely_scores.map(s=>`<b style="color:var(--text)">${s.score}</b> ${pct(s.p)}`).join(" · ")}</div></div>
-    <h2>Match stats · expected</h2>
-    ${["goals","shots","sot","corners","fouls","cards"].map(k=>statBlock(f.stats[k],f.home,f.away)).join("")}
-    <h2>Anytime goalscorer</h2><div class="card">${scorers.map(p=>prow(p,p.p_score)).join("")}</div>
-    <h2>To be carded</h2><div class="card">${cards.map(p=>prow(p,p.p_card)).join("")}</div>
-    ${D.live ? [["p_sot","1+ shot on target"],["p_shot2","2+ shots"],["p_foul","Commits 1+ foul"],["p_fouled","Is fouled 1+ time"]].map(([k,t])=>
-      `<h2>${t}</h2><div class="card">${[...ps].sort((a,b)=>b[k]-a[k]).slice(0,6).map(p=>prow(p,p[k])).join("")}</div>`).join("") : ""}
-    <div class="note">Player chances use each player's share of his team's expected goals and his recent minutes. Referee isn't known until it's announced, so card numbers use an average referee.</div>`;
-}
-
 // ---------- Table ----------
 function viewTable(){
   setHead("League table", `${D.season} · after GW${D.data_through_gw}`);
@@ -224,6 +204,7 @@ function viewTeam(name){
     <div class="row between" style="margin-top:10px;text-align:center">
       ${[["W",r.w],["D",r.d],["L",r.l],["Scored",r.gf],["Conceded",r.ga],["Clean sheets",r.cs],["Cards",r.cards]].map(([a,b])=>`<div><div class="big">${b}</div><div class="small muted">${a}</div></div>`).join("")}</div></div>
     ${fx>=0?`<div class="card tap" onclick="location.hash='#/fixture/${fx}'"><div class="small muted">Next match · GW${D.next_gw}</div><div class="teams">${esc(D.fixtures[fx].home)}<span class="vs">v</span>${esc(D.fixtures[fx].away)}</div><div class="small muted">${kick(D.fixtures[fx].kickoff)} · tap for predictions</div></div>`:""}
+    ${squadOf(name).length ? `<div class="card tap" onclick="location.hash='#/squad/${tkey(name)}'"><b>Squad sheet</b><div class="small muted">Availability, injury news, minutes, goals, xG and cards for every player</div></div>` : ""}
     <h2>Per game · <span style="color:var(--home)">for</span> / <span style="color:var(--away)">against</span></h2><div class="card">${rows}</div>
     <h2>Squad</h2><div class="card" style="padding:6px 10px"><table><tr><th></th><th>Player</th><th>Mins</th><th>G</th><th>A</th>${D.live?"<th>Sh</th><th>SoT</th><th>F</th>":"<th>xG</th>"}<th>YC</th></tr>
     ${players.map(p=>`<tr><td></td><td>${esc(p.name)}${p.status!=="a"?`<span class="badge inj">${p.status==="i"?"INJ":p.status==="s"?"SUS":p.status==="d"?"DBT":"OUT"}</span>`:""}</td><td>${p.mins}</td><td>${p.goals}</td><td>${p.assists}</td>${D.live?`<td>${p.shots}</td><td>${p.sot}</td><td>${p.fouls}</td>`:`<td>${p.xg.toFixed(1)}</td>`}<td>${p.yc}</td></tr>`).join("")}</table></div>`;
@@ -284,7 +265,9 @@ const STAT = {goals:["hg","ag","goals"], corners:["hc","ac","corners"], cards:["
               sot:["hst","ast","shots on target"], shots:["hs","as","shots"], fouls:["hf","af","fouls"],
               fk:["af","hf","free kicks"]};  // free kicks won = the other team's fouls
 const MARKETS = {"1x2":"Match result", dc:"Double chance", btts:"Both teams to score", total:"Match total (over/under)",
-                 team:"Team total (over/under)", score:"Player to score (anytime)", card:"Player to be carded"};
+                 team:"Team total (over/under)", score:"Player to score (anytime)", card:"Player to be carded",
+                 pprop:"Player shots, fouls or assists"};
+const PSTAT = {sh:"shots", sot:"shots on target", fc:"fouls committed", fs:"times fouled", a:"assists"};
 const BOOKS = ["Bet365","Sky Bet","Paddy Power","William Hill","Betfair Sportsbook","Betfair Exchange","Smarkets","Matchbook","Ladbrokes","Coral","BetVictor","Betway","Unibet","Boylesports","Star Sports"];
 
 function parseOdds(s){
@@ -307,6 +290,7 @@ function legLabel(l){
     case "team": return `${side} ${l.ou === "under" ? "under" : "over"} ${l.line} ${STAT[l.stat||"goals"][2]}${l.tw ? " (3-way)" : ""}`;
     case "score": return `${l.player || "Player"} to score`;
     case "card": return `${l.player || "Player"} to be carded`;
+    case "pprop": return `${l.player || "Player"} ${l.n || 1}+ ${PSTAT[l.pst || "sh"]}`;
   }
   return "Selection";
 }
@@ -328,7 +312,7 @@ function liveFinal(l){
   if (l.kind === "nba") { const r = LIVE.nba[l.gid]; return r && r.state === "post" ? nbLegStatus(l, r) : null; }
   if (l.kind !== "pl") return null;
   const r = LIVE.fb[l.fx]; if (!r || r.state !== "post") return null;
-  if (l.mk === "score" || l.mk === "card") { const s = liveLeg(l); return s && s.state === "won" ? "won" : s && /^Not /.test(s.txt) ? "lost" : null; }
+  if (l.mk === "score" || l.mk === "card" || l.mk === "pprop") { const s = liveLeg(l); return s && s.state === "won" ? "won" : s && (/^Not /.test(s.txt) || s.found) ? "lost" : null; }
   const st = plLegStatus(l, r); return st === "pending" ? null : st;
 }
 function legStatusData(l){
@@ -525,9 +509,11 @@ function legEditor(l, i){
      <select data-k="legs.${i}.ou" data-r>${opt("over","Over",l.ou)}${opt("under","Under",l.ou)}</select>
      <input data-k="legs.${i}.line" inputmode="decimal" value="${esc(l.line)}" style="max-width:90px">
      ${Number.isInteger(+l.line) ? `<label class="small row" style="gap:6px;width:100%"><input type="checkbox" ${l.tw ? "checked" : ""} onchange="draft.legs[${i}].tw=this.checked" style="width:20px;height:20px"> 3-way line (exactly ${l.line} loses, no refund)</label>` : ""}`;
-  if (l.mk === "score" || l.mk === "card") {
+  if (l.mk === "score" || l.mk === "card" || l.mk === "pprop") {
     const ps = D.players.filter(p => f && (p.team === f.home || p.team === f.away)).sort((a, b) => a.team === b.team ? b.mins - a.mins : a.team < b.team ? -1 : 1);
     fields = `<select data-k="legs.${i}.player" data-r><option value="">${f ? "Choose a player" : "Choose the match first"}</option>${ps.map(p => opt(p.name, `${p.name} (${p.team})`, l.player)).join("")}</select>`;
+    if (l.mk === "pprop") fields += `<input data-k="legs.${i}.n" inputmode="numeric" value="${esc(l.n || 1)}" style="max-width:60px"><span class="small">or more</span>
+      <select data-k="legs.${i}.pst" data-r>${Object.entries(PSTAT).map(([k, v]) => opt(k, v, l.pst || "sh")).join("")}</select>`;
   }
   return `<div class="card"><div class="row between"><b>Selection ${i+1} · Premier League</b>${rm}</div>
     <select data-k="legs.${i}.fx" data-r style="width:100%;margin-top:8px">${fxOptions(l.fx)}</select>
@@ -580,7 +566,8 @@ function saveDraft(){
   if (!(odds > 1) && !draft.manual) return err("Enter the odds, e.g. 2.5 or 6/4.");
   for (const [i, l] of draft.legs.entries()) {
     if (l.kind === "pl" && !l.fx) return err(`Choose the match for selection ${i+1}.`);
-    if (l.kind === "pl" && (l.mk === "score" || l.mk === "card") && !l.player) return err(`Choose the player for selection ${i+1}.`);
+    if (l.kind === "pl" && (l.mk === "score" || l.mk === "card" || l.mk === "pprop") && !l.player) return err(`Choose the player for selection ${i+1}.`);
+    if (l.kind === "pl" && l.mk === "pprop" && !(parseInt(l.n) >= 1)) return err(`Enter how many for selection ${i+1}, e.g. 2.`);
     if (l.kind === "pl" && (l.mk === "total" || l.mk === "team") && isNaN(parseFloat(l.line))) return err(`Enter the line for selection ${i+1}, e.g. 2.5.`);
     if (l.kind === "other" && !l.desc.trim()) return err(`Describe selection ${i+1}.`);
     if (l.kind === "nba" && !l.gid) return err(`Choose the game for selection ${i+1}.`);
@@ -1132,15 +1119,18 @@ async function loadNBA(fresh){
 }
 function setSport(s){
   SPORT = s; try { localStorage.setItem("plstats_sport", s); } catch(e) {}
-  renderNav(); location.hash = s === "nba" ? "#/n/games" : "#/";
+  renderNav();
+  const k = location.hash.replace(/^#\/?/, "").split("/")[0];
+  if (["", "gw", "table", "teams", "players", "accuracy", "refs", "fixture", "team", "squad", "n"].includes(k)) location.hash = s === "nba" ? "#/n/games" : "#/gw";
+  else { if (k === "sim" && SIM.sport !== s) simReset(s); route(true); }
 }
 const NB_ICONS = {games:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', table:'<path d="M4 6h16M4 12h16M4 18h16"/>',
   teams:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>', players:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
-  bets:'<path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/>', accuracy:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'};
+  bets:'<path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h4"/>',
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>', sim:'<path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 14h9"/>',
+  analysis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', accuracy:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'};
 function renderNav(){
-  const tabs = SPORT === "nba"
-    ? [["#/n/games","games","Games"],["#/n/table","table","Table"],["#/n/teams","teams","Teams"],["#/n/players","players","Players"],["#/bets","bets","Bets"],["#/n/accuracy","accuracy","Accuracy"]]
-    : [["#/","games","Gameweek"],["#/table","table","Table"],["#/teams","teams","Teams"],["#/players","players","Players"],["#/bets","bets","Bets"],["#/accuracy","accuracy","Accuracy"]];
+  const tabs = [["#/home","home","Home"],[SPORT === "nba" ? "#/n/games" : "#/gw","games","Matches"],["#/sim","sim","Simulator"],["#/bets","bets","Bets"],["#/analysis","analysis","Analysis"]];
   $("#nav").innerHTML = tabs.map(([h, k, t]) => `<a href="${h}" data-tab="${k}"><svg viewBox="0 0 24 24">${NB_ICONS[k]}</svg>${t}</a>`).join("");
   $("#sportsw").innerHTML = [["fb","Football"],["nba","NBA"]].map(([k, t]) => `<button class="${SPORT===k?"on":""}" onclick="setSport('${k}')">${t}</button>`).join("");
 }
@@ -1187,7 +1177,8 @@ function viewNbGame(id){
   return `<div class="card"><div class="teams" style="text-align:center">${esc(A.name)}<span class="vs">@</span>${esc(H.name)}</div>
     <div class="bar"><div class="a" style="flex:${1-f.pHome}">${pct(1-f.pHome)}</div><div class="h" style="flex:${f.pHome}">${pct(f.pHome)}</div></div>
     <div class="row between small muted"><span>${esc(f.away.abbr)} win</span><span>Projected ${Math.round(f.expAway)}-${Math.round(f.expHome)}</span><span>${esc(f.home.abbr)} win</span></div>
-    <div class="chips" style="justify-content:center">${Object.entries(f.pOver).map(([L, p]) => chip(`Total o${L}`, p)).join("")}</div></div>
+    <div class="chips" style="justify-content:center">${Object.entries(f.pOver).map(([L, p]) => chip(`Total o${L}`, p)).join("")}</div>
+    <button class="btn2" style="width:100%;margin-top:12px" onclick="simGoNB('${f.id}')">Simulate a bet builder for this game</button></div>
     <h2>Player projections</h2>${statSeg()}
     <h2>${esc(A.name)}</h2><div class="card" style="padding:4px 12px">${f.players.away.map(propRow).join("") || `<div class="muted small" style="padding:10px">No player data yet.</div>`}</div>
     <h2>${esc(H.name)}</h2><div class="card" style="padding:4px 12px">${f.players.home.map(propRow).join("") || `<div class="muted small" style="padding:10px">No player data yet.</div>`}</div>
@@ -1364,7 +1355,7 @@ function liveLegs(wide){
     b.legs.forEach((l, i) => {
       if (l.override || l.auto) return;
       let t = null;
-      if (l.kind === "pl") { const f = fxById(l.fx); if (f && !f.r) t = new Date(f.kickoff).getTime(); }
+      if (l.kind === "pl") { const f = fxById(l.fx); if (f && (!f.r || l.mk === "pprop")) t = new Date(f.kickoff).getTime(); }
       if (l.kind === "nba") { const g = nbGame(l.gid); if (g && !(NB.results && NB.results[l.gid])) t = new Date(g.date).getTime(); }
       if (t && now > t - 20*60e3 && now < t + back) out.push({b, l, i, t});
     });
@@ -1396,7 +1387,8 @@ async function refreshFootball(fixIds){
           }
           for (const team of s.rosters || []) for (const p of team.roster || []) {
             const v = {}; for (const x of p.stats || []) v[x.name] = num0(x.value ?? x.displayValue);
-            rec.players[(p.athlete || {}).displayName || ""] = {g: v.totalGoals || 0, card: (v.yellowCards || 0) + (v.redCards || 0)};
+            rec.players[(p.athlete || {}).displayName || ""] = {g: v.totalGoals || 0, card: (v.yellowCards || 0) + (v.redCards || 0),
+              sh: v.totalShots || 0, sot: v.shotsOnTarget || 0, fc: v.foulsCommitted || 0, fs: v.foulsSuffered || 0, a: v.goalAssists || 0};
           }
         } catch(e) {}
       }
@@ -1462,12 +1454,15 @@ function liveLeg(l){
         return {...base, ...ouNow(x[0] + x[1], l.line, l.ou, STAT[l.stat || "goals"][2])}; }
       case "team": { const x = v[l.stat || "goals"]; const val = l.side === "A" ? x[1] : x[0]; if (val == null) return {...base, txt: "No live stats yet", state: "live"};
         return {...base, ...ouNow(val, l.line, l.ou, STAT[l.stat || "goals"][2])}; }
-      case "score": case "card": {
+      case "score": case "card": case "pprop": {
         const nrm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[\s-]+/).filter(Boolean);
         const toks = nrm(l.player || "");
         const hit = Object.entries(r.players).find(([n]) => { const nt = nrm(n); if (!nt.length) return false;
           return toks.includes(nt[nt.length - 1]) && (nt.length === 1 || toks.includes(nt[0])); });
-        const pv = hit ? hit[1] : null; const done = pv && (l.mk === "score" ? pv.g > 0 : pv.card > 0);
+        const pv = hit ? hit[1] : null;
+        if (l.mk === "pprop") { const need = +l.n || 1, v = pv ? (pv[l.pst || "sh"] || 0) : 0;
+          return pv ? {...base, txt: `${v} / ${need} ${PSTAT[l.pst || "sh"]}`, frac: Math.min(1, v / need), state: v >= need ? "won" : "live", found: true} : {...base, txt: "Waiting for player stats", state: "live"}; }
+        const done = pv && (l.mk === "score" ? pv.g > 0 : pv.card > 0);
         return {...base, txt: done ? (l.mk === "score" ? "Scored" : "Carded") : pv ? (l.mk === "score" ? "Not scored yet" : "Not carded yet") : "Waiting for player stats", state: done ? "won" : "live"}; }
     }
     return {...base, txt: "", state: "live"};
@@ -1507,6 +1502,566 @@ function liveSection(){
         ${legStatus(l) !== "pending" ? `<div class="small" style="margin-top:4px">${badge(legStatus(l))}</div>` : liveLegs().some(x => x.l === l) ? liveLegRow(l) : `<div class="small muted" style="margin-top:4px">Later</div>`}</div>`).join("")}
     </div>`).join("")}
     <div class="small muted" style="margin:-4px 4px 10px">Updates every minute while the app is open${LIVE.at ? ` · last ${new Date(LIVE.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}` : ""}. Bets settle as soon as the game finishes.</div>`;
+}
+
+// ---------- Simulator (plays a match 10,000 times) ----------
+const RNG = Math.random;
+function gammaS(k){                     // Marsaglia-Tsang, mean k
+  if (k < 1) return gammaS(k + 1) * Math.pow(RNG(), 1 / k);
+  const d = k - 1/3, c = 1 / Math.sqrt(9 * d);
+  for (;;) { let x, v; do { const u1 = RNG(), u2 = RNG(); x = Math.sqrt(-2 * Math.log(u1 || 1e-12)) * Math.cos(2 * Math.PI * u2); v = 1 + c * x; } while (v <= 0);
+    v = v * v * v; const u = RNG(); if (u < 1 - 0.0331 * x ** 4 || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; }
+}
+const unitGamma = k => k == null || !isFinite(k) ? 1 : gammaS(k) / k;   // mean 1, variance 1/k
+function poisS(l){
+  if (l <= 0) return 0;
+  if (l > 40) return Math.max(0, Math.round(l + Math.sqrt(l) * Math.sqrt(-2 * Math.log(RNG() || 1e-12)) * Math.cos(2 * Math.PI * RNG())));
+  const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= RNG(); } while (p > L); return k - 1;
+}
+const normS = () => Math.sqrt(-2 * Math.log(RNG() || 1e-12)) * Math.cos(2 * Math.PI * RNG());
+// leftover spread after a shared factor of variance vf, so the total matches the model's spread (1/k)
+const residK = (k, vf) => { if (k == null) return null; const r = (1 / k - vf) / (1 + vf); return r > 0.002 ? 1 / r : null; };
+
+const SIM_N = 10000;
+let SIM = {sport: null, game: "", legs: [], res: null, odds: "", busy: false};
+const FB_PROPS = {score:["Anytime goal", "g", 1], score2:["2+ goals", "g", 2], assist:["Assist", "a", 1], ga:["Goal or assist", "ga", 1],
+  card:["Carded", "yc", 1], shot1:["1+ shot", "sh", 1], shot2:["2+ shots", "sh", 2], shot3:["3+ shots", "sh", 3],
+  sot1:["1+ shot on target", "sot", 1], sot2:["2+ shots on target", "sot", 2], foul1:["1+ foul", "fc", 1], foul2:["2+ fouls", "fc", 2],
+  fouled1:["Fouled 1+ time", "fs", 1], fouled2:["Fouled 2+ times", "fs", 2]};
+const SIM_STATS = {goals:"Goals", corners:"Corners", cards:"Cards", shots:"Shots", sot:"Shots on target", fouls:"Fouls"};
+
+function fbProp(f, id){ for (const side of ["home", "away"]) { const p = ((f.props || {})[side] || []).find(x => x.id === +id); if (p) return {...p, side}; } return null; }
+function simLegLabel(l, f){
+  const H = f ? f.home : "Home", A = f ? f.away : "Away";
+  switch (l.t) {
+    case "res": return l.sel === "D" ? "Draw" : `${l.sel === "H" ? H : A} to win`;
+    case "dc": return {"1X":`${H} or draw`, "X2":`${A} or draw`, "12":`${H} or ${A}`}[l.sel];
+    case "btts": return `Both teams to score: ${l.sel === "no" ? "No" : "Yes"}`;
+    case "tot": return `${l.ou === "under" ? "Under" : "Over"} ${l.line} ${SIM_STATS[l.stat].toLowerCase()}`;
+    case "team": return `${l.side === "A" ? A : H} ${l.ou === "under" ? "under" : "over"} ${l.line} ${SIM_STATS[l.stat].toLowerCase()}`;
+    case "half": return `${l.half === 1 ? "1st" : "2nd"} half ${l.ou === "under" ? "under" : "over"} ${l.line} goals`;
+    case "htres": return `Half-time: ${l.sel === "D" ? "draw" : (l.sel === "H" ? H : A) + " ahead"}`;
+    case "prop": { const p = f && fbProp(f, l.pid); return `${p ? p.name : "Player"}: ${FB_PROPS[l.prop][0].toLowerCase()}`; }
+    case "nbprop": { const p = NB && NB.players[l.pid]; return `${p ? p.name : "Player"} ${l.ou === "under" ? "under" : "over"} ${l.line} ${(NB.labels || {})[l.stat] || l.stat}`; }
+    case "nbml": return `${nbTeam(l.side === "A" ? f.away.abbr : f.home.abbr).name} to win`;
+    case "nbtot": return `Game total ${l.ou === "under" ? "under" : "over"} ${l.line}`;
+    case "nbteam": return `${(l.side === "A" ? f.away : f.home).abbr} ${l.ou === "under" ? "under" : "over"} ${l.line} points`;
+    case "nbspread": return `${(l.side === "A" ? f.away : f.home).abbr} ${+l.line > 0 ? "+" : ""}${l.line}`;
+  }
+  return "Selection";
+}
+
+function simFootball(f, legs){
+  const s = f.sim, share = (f.halves || {}).share || 0.44;
+  const VA = 1 / 8, VN = 1 / 10, VG = 0.25 * VA;   // shared "on top" and "feisty game" factors
+  // each stat gets as much of the shared factor as its own spread allows, and the rest as its own noise
+  const kk = {}, wt = {};
+  for (const st in s) { const vf = ["fouls", "cards"].includes(st) ? VN : VA, target = s[st][2] ? 1 / s[st][2] : (st === "goals" ? VG : 0.03);
+    wt[st] = Math.min(1, Math.sqrt(target / vf)); kk[st] = residK(s[st][2], vf * wt[st] * wt[st]); }
+  const players = {};                                 // player legs need per-player tallies
+  for (const l of legs) if (l.t === "prop") { const p = fbProp(f, l.pid); if (p) players[l.pid] = p; }
+  const pl = Object.values(players);
+  const weights = (side, key, teamMu) => { const mine = pl.filter(p => p.side === side).map(p => ({id: p.id, w: key === "ga" ? 0 : (p.lam[key] || 0)}));
+    const used = mine.reduce((a, x) => a + x.w, 0); return {mine, rest: Math.max(teamMu - used, teamMu * 0.02, 1e-6), tot: Math.max(teamMu, used)}; };
+  const W = {};
+  for (const side of ["home", "away"]) { const i = side === "home" ? 0 : 1, j = 1 - i;
+    const sub = (key, minus, teamMu) => { const mine = pl.filter(p => p.side === side).map(p => ({id: p.id, w: Math.max(0, (p.lam[key] || 0) - (p.lam[minus] || 0))}));
+      const used = mine.reduce((a, x) => a + x.w, 0); return {mine, rest: Math.max(teamMu - used, teamMu * 0.02, 1e-6)}; };
+    W[side] = {g: weights(side, "g", s.goals[i]), a: weights(side, "a", s.goals[i] * 0.75),
+      sot: sub("sot", "g", Math.max(s.sot[i] - s.goals[i], 0.1)), sh: sub("sh", "sot", Math.max(s.shots[i] - s.sot[i], 0.1)),
+      fc: weights(side, "fc", s.fouls[i]), fs: weights(side, "fs", s.fouls[j]), yc: weights(side, "yc", s.cards[i])}; }
+  const deal = (n, w, tally, key) => { if (!w.mine.length || !n) return; const tot = w.mine.reduce((a, x) => a + x.w, 0) + w.rest;
+    for (let e = 0; e < n; e++) { let u = RNG() * tot; for (const x of w.mine) { if ((u -= x.w) < 0) { tally[x.id][key]++; break; } } } };
+  const hits = new Array(legs.length).fill(0); let all = 0;
+  const dist = {goals: new Array(12).fill(0), corners: new Array(25).fill(0)};
+  for (let it = 0; it < SIM_N; it++) {
+    const Ah = unitGamma(8), Aa = unitGamma(8), N = unitGamma(10);
+    const draw = (st, i, F) => poisS(s[st][i] * (1 + wt[st] * (F - 1)) * unitGamma(kk[st]));
+    const hg = draw("goals", 0, Ah), ag = draw("goals", 1, Aa);
+    const c = {goals: [hg, ag], shots: [draw("shots", 0, Ah), draw("shots", 1, Aa)], sot: [draw("sot", 0, Ah), draw("sot", 1, Aa)],
+      corners: [draw("corners", 0, Ah), draw("corners", 1, Aa)], fouls: [draw("fouls", 0, N), draw("fouls", 1, N)], cards: [draw("cards", 0, N), draw("cards", 1, N)]};
+    for (const i of [0, 1]) { c.sot[i] = Math.max(c.sot[i], c.goals[i]); c.shots[i] = Math.max(c.shots[i], c.sot[i]); }
+    let h1 = 0, a1 = 0; for (let e = 0; e < hg; e++) if (RNG() < share) h1++; for (let e = 0; e < ag; e++) if (RNG() < share) a1++;
+    const tally = {}; for (const p of pl) tally[p.id] = {g:0, a:0, sh:0, sot:0, fc:0, fs:0, yc:0};
+    if (pl.length) for (const side of ["home", "away"]) { const i = side === "home" ? 0 : 1, w = W[side];
+      deal(c.goals[i], w.g, tally, "g"); let assisted = 0; for (let e = 0; e < c.goals[i]; e++) if (RNG() < 0.75) assisted++;
+      deal(assisted, w.a, tally, "a");
+      for (const p of pl) if (p.side === side) tally[p.id].sot = tally[p.id].g;           // every goal is a shot on target...
+      deal(c.sot[i] - c.goals[i], w.sot, tally, "sot");
+      for (const p of pl) if (p.side === side) tally[p.id].sh = tally[p.id].sot;          // ...and every shot on target is a shot
+      deal(c.shots[i] - c.sot[i], w.sh, tally, "sh");
+      deal(c.fouls[i], w.fc, tally, "fc"); deal(c.fouls[1 - i], w.fs, tally, "fs"); deal(c.cards[i], w.yc, tally, "yc"); }
+    for (const p of pl) { const t = tally[p.id]; t.ga = t.g + t.a; }
+    dist.goals[Math.min(11, hg + ag)]++; dist.corners[Math.min(24, c.corners[0] + c.corners[1])]++;
+    let ok = true;
+    legs.forEach((l, k) => {
+      let w = false;
+      const ou = (v) => l.ou === "under" ? v < +l.line : v > +l.line;
+      switch (l.t) {
+        case "res": w = l.sel === "H" ? hg > ag : l.sel === "A" ? ag > hg : hg === ag; break;
+        case "dc": w = l.sel === "1X" ? hg >= ag : l.sel === "X2" ? ag >= hg : hg !== ag; break;
+        case "btts": w = (hg > 0 && ag > 0) === (l.sel !== "no"); break;
+        case "tot": w = ou(c[l.stat][0] + c[l.stat][1]); break;
+        case "team": w = ou(c[l.stat][l.side === "A" ? 1 : 0]); break;
+        case "half": w = ou(l.half === 1 ? h1 + a1 : hg + ag - h1 - a1); break;
+        case "htres": w = l.sel === "H" ? h1 > a1 : l.sel === "A" ? a1 > h1 : h1 === a1; break;
+        case "prop": { const t = tally[l.pid], d = FB_PROPS[l.prop]; w = !!t && t[d[1]] >= d[2]; break; }
+      }
+      if (w) hits[k]++; else ok = false;
+    });
+    if (ok) all++;
+  }
+  return {p: hits.map(h => h / SIM_N), all: all / SIM_N, dist};
+}
+
+function simNBA(g, legs){
+  const k = NB.k || {}, shrink = NB.shrink || {};
+  const VP = 1 / 150, VT = 1 / 200, VM = 1 / 20, vf = VP + VT + VM;
+  const kr = {}; for (const st of ["pts", "reb", "ast", "tpm", "stl", "blk"]) kr[st] = residK(k[st] || 8, vf);
+  const pids = [...new Set(legs.filter(l => l.t === "nbprop").map(l => l.pid))];
+  const side = pid => (g.players.home || []).includes(pid) ? 0 : 1;
+  const hits = new Array(legs.length).fill(0); let all = 0;
+  for (let it = 0; it < SIM_N; it++) {
+    const P = unitGamma(150), T = [unitGamma(200), unitGamma(200)];
+    const sc = [g.expHome * P * T[0] + normS() * 8, g.expAway * P * T[1] + normS() * 8].map(Math.round);
+    if (sc[0] === sc[1]) sc[RNG() < 0.5 ? 0 : 1]++;   // no ties: overtime
+    const box = {};
+    for (const pid of pids) { const pj = (NB.players[pid] || {}).proj; if (!pj) continue; const M = unitGamma(20), f = P * T[side(pid)] * M, b = {};
+      for (const st of ["pts", "reb", "ast", "tpm", "stl", "blk"]) b[st] = poisS((pj.stats[st] || {mu: 0}).mu * f * unitGamma(kr[st]));
+      b.pra = b.pts + b.reb + b.ast; b.pr = b.pts + b.reb; b.pa = b.pts + b.ast; b.ra = b.reb + b.ast; box[pid] = b; }
+    let ok = true;
+    legs.forEach((l, i) => {
+      const ou = v => l.ou === "under" ? v < +l.line : v > +l.line; let w = false;
+      if (l.t === "nbprop") w = !!box[l.pid] && ou(box[l.pid][l.stat]);
+      if (l.t === "nbml") w = l.side === "A" ? sc[1] > sc[0] : sc[0] > sc[1];
+      if (l.t === "nbtot") w = ou(sc[0] + sc[1]);
+      if (l.t === "nbteam") w = ou(sc[l.side === "A" ? 1 : 0]);
+      if (l.t === "nbspread") w = (l.side === "A" ? sc[1] - sc[0] : sc[0] - sc[1]) + (+l.line) > 0;
+      if (w) hits[i]++; else ok = false;
+    });
+    if (ok) all++;
+  }
+  // each player leg is set to the app's own calibrated chance (the same number shown on the player's page),
+  // and the combined chance is scaled by the same ratios so the links between legs are kept
+  const nbOver = (mu, kk, line) => { if (mu <= 0) return 0; const p = kk / (kk + mu); let pm = Math.pow(p, kk), cdf = 0;
+    for (let n = 0; n <= Math.floor(line); n++) { cdf += pm; pm *= (n + kk) / (n + 1) * (1 - p); } return Math.max(0, 1 - cdf); };
+  const statMu = (pid, st) => { const x = ((NB.players[pid] || {}).proj || {stats: {}}).stats[st]; return x ? x.mu : 0; };
+  let raw = hits.map(h => h / SIM_N), adj = raw.map((p, i) => { const l = legs[i]; if (l.t !== "nbprop") return p;
+    const q = nbOver(statMu(l.pid, l.stat), k[l.stat] || 8, +l.line); const m = l.ou === "under" ? 1 - q : q;
+    const sh = shrink[l.stat] != null ? shrink[l.stat] : 1; return 0.5 + sh * (m - 0.5); });
+  let ratio = 1; raw.forEach((p, i) => { if (p > 0) ratio *= adj[i] / p; });
+  return {p: adj, all: Math.min(1, (all / SIM_N) * ratio)};
+}
+
+function simGames(){
+  if (SIM.sport === "nba") return (NB && NB.fixtures || []).map(g => ({id: g.id, label: `${g.away.abbr} @ ${g.home.abbr} · ${ukDate(g.date)} ${ukTime(g.date)}`}));
+  return (D && D.fixtures || []).map((f, i) => ({id: String(i), label: `${f.home} v ${f.away} · ${new Date(f.kickoff).toLocaleDateString("en-GB", {weekday: "short", day: "numeric"})}`}));
+}
+const simFx = () => SIM.sport === "nba" ? (NB && NB.fixtures || []).find(g => g.id === SIM.game) : D && D.fixtures[+SIM.game];
+function simReset(sport, game){ SIM = {sport, game: game || "", legs: [], res: null, odds: "", busy: false, add: null}; }
+function simAddLeg(l){ SIM.legs.push(l); SIM.res = null; SIM.add = null; route(true); }
+function simGo(fxIndex, pid, prop){   // from a match screen: open the simulator with this pick
+  SPORT = "fb";
+  if (SIM.sport !== "fb" || SIM.game !== String(fxIndex)) simReset("fb", String(fxIndex));
+  if (pid) SIM.legs.push({t: "prop", pid: +pid, prop});
+  SIM.res = null; location.hash = "#/sim";
+}
+function simGoNB(gid, pid, stat, line, ou){
+  SPORT = "nba";
+  if (SIM.sport !== "nba" || SIM.game !== gid) simReset("nba", gid);
+  if (pid) SIM.legs.push({t: "nbprop", pid, stat, line, ou: ou || "over"});
+  SIM.res = null; location.hash = "#/sim";
+}
+function simRun(){
+  const f = simFx(); if (!f || !SIM.legs.length) return;
+  SIM.busy = true; route(true);
+  setTimeout(() => { SIM.res = SIM.sport === "nba" ? simNBA(f, SIM.legs) : simFootball(f, SIM.legs); SIM.busy = false; route(true); }, 30);
+}
+function fairOdds(p){ return p > 0 ? (1 / p) : Infinity; }
+const fracOdds = d => { if (!isFinite(d)) return "–"; const x = d - 1; const F = [[1,10],[1,5],[1,4],[2,7],[1,3],[2,5],[1,2],[4,7],[8,13],[4,6],[8,11],[4,5],[5,6],[10,11],[1,1],[11,10],[6,5],[5,4],[11,8],[6,4],[13,8],[7,4],[15,8],[2,1],[9,4],[5,2],[11,4],[3,1],[10,3],[7,2],[4,1],[9,2],[5,1],[11,2],[6,1],[13,2],[7,1],[15,2],[8,1],[9,1],[10,1],[11,1],[12,1],[14,1],[16,1],[18,1],[20,1],[25,1],[33,1],[40,1],[50,1],[66,1],[80,1],[100,1],[150,1],[200,1],[250,1],[500,1],[1000,1]];
+  let best = F[0]; for (const fr of F) if (Math.abs(fr[0] / fr[1] - x) < Math.abs(best[0] / best[1] - x)) best = fr; return best[1] === 1 && best[0] === 1 ? "evens" : `${best[0]}/${best[1]}`; };
+
+function simLegForm(){
+  const f = simFx(); if (!f) return "";
+  const a = SIM.add || (SIM.add = {t: SIM.sport === "nba" ? "nbprop" : "res"});
+  const sel = (k, opts) => `<select onchange="SIM.add.${k}=this.value;route(true)">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(a[k]) === String(v) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  const inp = (k, ph) => `<input inputmode="decimal" value="${esc(a[k] || "")}" placeholder="${ph}" oninput="SIM.add.${k}=this.value" style="max-width:90px">`;
+  let types, fields = "";
+  if (SIM.sport === "nba") {
+    types = [["nbprop","Player points, rebounds…"],["nbml","Team to win"],["nbspread","Handicap (spread)"],["nbtot","Game total points"],["nbteam","Team total points"]];
+    const H = f.home.abbr, A = f.away.abbr;
+    if (a.t === "nbprop") { const ids = [...(f.players.home || []), ...(f.players.away || [])].filter(id => NB.players[id]);
+      a.pid = a.pid || ids[0]; a.stat = a.stat || "pts"; a.ou = a.ou || "over";
+      const pj = (NB.players[a.pid] || {}).proj, mu = pj && pj.stats[a.stat] ? pj.stats[a.stat].mu : null;
+      fields = sel("pid", ids.map(id => [id, `${NB.players[id].name} (${NB.players[id].team})`])) + sel("stat", NBSTAT.map(s => [s, (NB.labels || {})[s] || s])) + sel("ou", [["over","Over"],["under","Under"]]) + inp("line", mu != null ? (Math.floor(mu) + 0.5).toFixed(1) : "24.5"); }
+    if (a.t === "nbml") { a.side = a.side || "H"; fields = sel("side", [["H", H], ["A", A]]); }
+    if (a.t === "nbspread") { a.side = a.side || "H"; fields = sel("side", [["H", H], ["A", A]]) + inp("line", "-4.5"); }
+    if (a.t === "nbtot" || a.t === "nbteam") { a.ou = a.ou || "over"; fields = (a.t === "nbteam" ? sel("side", [["H", H], ["A", A]]) : "") + sel("ou", [["over","Over"],["under","Under"]]) + inp("line", a.t === "nbtot" ? String(Math.round(f.total) + 0.5) : "112.5"); if (a.t === "nbteam") a.side = a.side || "H"; }
+  } else {
+    types = [["res","Match result"],["dc","Double chance"],["btts","Both teams to score"],["tot","Match total (goals, corners, cards…)"],["team","Team total"],["half","Goals in a half"],["htres","Half-time result"],["prop","Player (goal, shots, card…)"]];
+    const H = f.home, A = f.away;
+    if (a.t === "res" || a.t === "htres") { a.sel = a.sel || "H"; fields = sel("sel", [["H", H], ["D", "Draw"], ["A", A]]); }
+    if (a.t === "dc") { a.sel = a.sel || "1X"; fields = sel("sel", [["1X", `${H} or draw`], ["X2", `${A} or draw`], ["12", `${H} or ${A}`]]); }
+    if (a.t === "btts") { a.sel = a.sel || "yes"; fields = sel("sel", [["yes","Yes"],["no","No"]]); }
+    if (a.t === "tot" || a.t === "team") { a.stat = a.stat || "goals"; a.ou = a.ou || "over"; if (a.t === "team") a.side = a.side || "H";
+      const st = f.stats[a.stat], exp = a.t === "tot" ? st.home_exp + st.away_exp : (a.side === "A" ? st.away_exp : st.home_exp);
+      fields = (a.t === "team" ? sel("side", [["H", H], ["A", A]]) : "") + sel("stat", Object.entries(SIM_STATS)) + sel("ou", [["over","Over"],["under","Under"]]) + inp("line", (Math.floor(exp) + 0.5).toFixed(1)); }
+    if (a.t === "half") { a.half = +(a.half || 1); a.ou = a.ou || "over"; fields = sel("half", [[1, "1st half"], [2, "2nd half"]]) + sel("ou", [["over","Over"],["under","Under"]]) + inp("line", "0.5"); }
+    if (a.t === "prop") { const ps = [...(f.props || {}).home || [], ...(f.props || {}).away || []];
+      a.pid = a.pid || (ps[0] || {}).id; a.prop = a.prop || "score";
+      const noFoul = (D.player_stats_source !== "espn");
+      fields = sel("pid", ps.map(p => [p.id, `${p.name} (${sh(p.side === "home" ? H : A)})${p.xi ? "" : " · bench"}`])) + sel("prop", Object.entries(FB_PROPS).filter(([k]) => !(noFoul && /foul/.test(k))).map(([k, v]) => [k, v[0]])); }
+  }
+  return `<div class="card"><b>Add a selection</b>
+    <div class="ctrl" style="margin-top:8px;flex-wrap:wrap">${sel("t", types)}</div>
+    <div class="ctrl" style="flex-wrap:wrap">${fields}</div>
+    <div id="simerr" class="small" style="color:#ff5d6c"></div>
+    <button class="btn2" style="width:100%;margin-top:4px" onclick="simAddFromForm()">Add selection</button></div>`;
+}
+function simAddFromForm(){
+  const a = {...SIM.add};
+  const needLine = ["tot","team","half","nbprop","nbtot","nbteam","nbspread"].includes(a.t);
+  if (needLine && isNaN(parseFloat(a.line))) { const e = $("#simerr"); if (e) e.textContent = "Enter the line, e.g. 2.5."; return; }
+  if (needLine) a.line = String(parseFloat(a.line));
+  if (a.t === "half") a.half = +a.half;
+  if (a.t === "prop") a.pid = +a.pid;
+  simAddLeg(a);
+}
+const pctD = p => p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : Math.round(p * 100) + "%";
+function viewSim(){
+  if (!SIM.sport || SIM.sport !== SPORT) simReset(SPORT === "nba" ? "nba" : "fb");
+  if (SIM.sport === "fb" && !D || SIM.sport === "nba" && !NB) return nbNoData();
+  setHead("Bet builder simulator", `Plays the match ${SIM_N.toLocaleString("en-GB")} times`);
+  const games = simGames();
+  if (!SIM.game && games.length) SIM.game = games[0].id;
+  const f0 = simFx();
+  if (f0 && SIM.sport === "fb" && !f0.sim) return `<div class="note">The simulator needs the new stats data. Run the GitHub update once (or tap refresh after it's run) and it'll appear here.</div>`;
+  const f = f0;
+  const r = SIM.res;
+  const odds = parseOdds(SIM.odds);
+  let out = "";
+  if (r) {
+    const indep = r.p.reduce((a, p) => a * p, 1), fair = fairOdds(r.all);
+    out = `<div class="card" style="text-align:center"><div class="small muted">All ${SIM.legs.length} together</div>
+      <div class="big" style="font-size:34px">${pctD(r.all)}</div>
+      <div class="small muted">Fair odds <b style="color:var(--text)">${isFinite(fair) ? fair.toFixed(2) : "–"}</b> (${fracOdds(fair)})${SIM.legs.length > 1 && indep > 0 ? ` · ${r.all >= indep ? "+" : ""}${Math.round((r.all / indep - 1) * 100)}% vs treating them as unlinked` : ""}</div>
+      <div class="ctrl" style="margin-top:12px;justify-content:center"><input value="${esc(SIM.odds)}" placeholder="Bookmaker's price, e.g. 9/1" oninput="SIM.odds=this.value" onchange="route(true)" style="max-width:200px"></div>
+      ${odds > 1 ? (() => { const ev = r.all * odds - 1; const st = kellyStake(r.all, odds);
+        return `<div style="margin-top:8px;font-weight:700;color:${ev > 0 ? "var(--good)" : "#ff5d6c"}">${ev > 0 ? `Value: about ${Math.round(ev * 100)}% edge` : `No value: the price is ${Math.round(-ev * 100)}% short`}</div>
+        ${ev > 0 ? `<div class="small muted">Suggested stake ${money(st)} (${esc(stakeNote())})</div>` : ""}
+        ${ev > 0.5 ? `<div class="small muted" style="margin-top:4px">An edge this big usually means something the model can't see, such as team news or a different line. Check the selections match the bookmaker's.</div>` : ""}`; })() : ""}
+      <button class="btn2" style="width:100%;margin-top:12px" onclick="simSaveBet()">Save as a bet</button></div>`;
+  }
+  return `<div class="card"><label class="lb">${SIM.sport === "nba" ? "NBA game" : "Premier League match"} <span class="muted">(switch sport at the top)</span></label><select style="width:100%" onchange="simReset(SIM.sport, this.value);route(true)">${games.map(g => `<option value="${g.id}" ${g.id === SIM.game ? "selected" : ""}>${esc(g.label)}</option>`).join("") || "<option>No upcoming games</option>"}</select></div>
+    ${f ? `${SIM.legs.length ? `<div class="card">${SIM.legs.map((l, i) => `<div class="prow"><div class="nm"><div>${esc(simLegLabel(l, f))}</div>${r ? `<div class="small muted">on its own ${pctD(r.p[i])} · fair ${fairOdds(r.p[i]).toFixed(2)}</div>` : ""}</div>
+        <button class="x" onclick="SIM.legs.splice(${i},1);SIM.res=null;route(true)">Remove</button></div>`).join("")}</div>
+      <button class="btn" onclick="simRun()" ${SIM.busy ? "disabled" : ""}>${SIM.busy ? "Simulating…" : r ? "Run again" : `Simulate ${SIM_N.toLocaleString("en-GB")} matches`}</button>` : `<div class="note">Add the selections of your bet builder. The simulator plays the match ${SIM_N.toLocaleString("en-GB")} times with realistic links between them (a team on top wins more corners and has more shots; a feisty game has more fouls and cards), then counts how often they all land.</div>`}
+    ${out}
+    ${simLegForm()}` : ""}
+    <div class="note">Each run is a fresh set of random matches, so results move by about a percentage point between runs.${SIM.sport === "fb" && D && D.player_stats_source !== "espn" ? " Player shot numbers are estimated from xG until match-by-match player stats are collected." : ""}</div>`;
+}
+function simSaveBet(){
+  const f = simFx(); if (!f) return;
+  const legs = SIM.legs.map(l => simToTracker(l, f));
+  startDraft(null);
+  draft.legs = legs; draft.odds = SIM.odds || ""; draft.note = "From the simulator";
+  location.hash = "#/bets/new";
+}
+function simToTracker(l, f){
+  if (SIM.sport === "nba") {
+    const base = {kind: "nba", gid: f.id, home: f.home.abbr, away: f.away.abbr, odds: "", side: l.side || "H", ou: l.ou || "over", line: l.line || "", player: "", pname: "", stat: "pts"};
+    if (l.t === "nbprop") return {...base, mk: "prop", player: l.pid, pname: (NB.players[l.pid] || {}).name || "", stat: l.stat};
+    return {...base, mk: {nbml: "ml", nbtot: "total", nbteam: "tteam", nbspread: "spread"}[l.t]};
+  }
+  const fx = `${f.home}|${f.away}`, base = {kind: "pl", fx, odds: "", sel: l.sel, stat: l.stat || "goals", side: l.side || "H", ou: l.ou || "over", line: l.line || "", player: ""};
+  if (l.t === "res") return {...base, mk: "1x2"};
+  if (l.t === "dc") return {...base, mk: "dc"};
+  if (l.t === "btts") return {...base, mk: "btts"};
+  if (l.t === "tot") return {...base, mk: "total"};
+  if (l.t === "team") return {...base, mk: "team"};
+  if (l.t === "prop") { const p = fbProp(f, l.pid), full = fullName(l.pid) || (p && p.name) || "";
+    if (l.prop === "score") return {...base, mk: "score", player: full};
+    if (l.prop === "card") return {...base, mk: "card", player: full};
+    const d = FB_PROPS[l.prop]; if (["sh", "sot", "fc", "fs", "a"].includes(d[1])) return {...base, mk: "pprop", player: full, pst: d[1], n: d[2]}; }
+  return {kind: "other", desc: `${simLegLabel(l, f)} (${f.home} v ${f.away})`, odds: ""};
+}
+function fullName(id){ for (const t in (D.squads || {})) { const p = D.squads[t].find(x => x.id === +id); if (p) return p.full; } return null; }
+
+// ---------- Staking ----------
+const SET_KEY = "plstats_settings";
+let SETTINGS = (() => { try { return {bank: 200, kelly: 0.25, minEdge: 0.03, ...JSON.parse(localStorage.getItem(SET_KEY) || "{}")}; } catch(e) { return {bank: 200, kelly: 0.25, minEdge: 0.03}; } })();
+function saveSettings(){ try { localStorage.setItem(SET_KEY, JSON.stringify(SETTINGS)); } catch(e) {} }
+function kellyStake(p, odds){ const b = odds - 1; if (b <= 0) return 0; const k = (p * odds - 1) / b; return Math.max(0, Math.round(SETTINGS.bank * SETTINGS.kelly * k * 100) / 100); }
+const stakeNote = () => `${Math.round(SETTINGS.kelly * 100)}% Kelly on a ${money(SETTINGS.bank)} bank`;
+
+// ---------- Match centre (Preview · Lineups · Props · Stats) ----------
+let LINEUPS = (() => { try { return JSON.parse(localStorage.getItem("plstats_lineups") || "{}"); } catch(e) { return {}; } })();
+function saveLineups(){ try { localStorage.setItem("plstats_lineups", JSON.stringify(LINEUPS)); } catch(e) {} }
+const fxKey = f => `${f.home}|${f.away}`;
+const STATUS_TXT = {i: "Injured", s: "Suspended", d: "Doubtful", u: "Unavailable", n: "Unavailable"};
+const pName = (f, id) => { for (const side of ["home", "away"]) { const p = ((f.props || {})[side] || []).find(x => x.id === id); if (p) return p.name; }
+  for (const t of [f.home, f.away]) { const p = ((D.squads || {})[t] || []).find(x => x.id === id); if (p) return p.name; } return "?"; };
+const squadOf = t => (D.squads || {})[t] || [];
+const posOf = (t, id) => (squadOf(t).find(x => x.id === id) || {}).pos || "";
+
+async function fetchLineup(i){
+  const f = D.fixtures[+i]; if (!f) return;
+  const key = fxKey(f), now = Date.now(), ko = new Date(f.kickoff).getTime();
+  const c = LINEUPS[key];
+  if (c && c.at && now - c.at < (c.confirmed ? 10 * 60e3 : 3 * 60e3)) return;
+  if (now < ko - 2 * 3600e3) return;                    // teams aren't named until about an hour before
+  LINEUPS[key] = {...(c || {}), at: now, busy: true}; route(true);
+  try {
+    const sb = await jget(`${ESPN}/soccer/eng.1/scoreboard?dates=${ymd(new Date(ko))}`);
+    const ev = (sb.events || []).find(e => { const cs = ((e.competitions || [{}])[0].competitors || []);
+      const H = cs.find(x => x.homeAway === "home"), A = cs.find(x => x.homeAway === "away");
+      return H && A && teamIn(H.team.displayName || "")[0] === f.home && teamIn(A.team.displayName || "")[0] === f.away; });
+    if (!ev) throw new Error("not found");
+    const s = await jget(`${ESPN}/soccer/eng.1/summary?event=${ev.id}`);
+    const out = {at: Date.now(), confirmed: false, teams: {}};
+    for (const t of s.rosters || []) {
+      const side = t.homeAway === "home" ? "home" : "away";
+      const start = (t.roster || []).filter(p => p.starter).map(p => ({name: (p.athlete || {}).displayName || "", pos: (p.position || {}).abbreviation || "", n: p.jersey || ""}));
+      const bench = (t.roster || []).filter(p => !p.starter).map(p => ({name: (p.athlete || {}).displayName || "", pos: (p.position || {}).abbreviation || ""}));
+      if (start.length >= 11) { out.confirmed = true; out.teams[side] = {formation: t.formation || "", start, bench}; }
+    }
+    LINEUPS[key] = out;
+  } catch(e) { LINEUPS[key] = {...(c || {}), at: Date.now(), busy: false, err: true}; }
+  saveLineups(); route(true);
+}
+// match a confirmed ESPN name to one of our players for that team
+function matchPlayer(team, name){
+  const nrm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z]+/).filter(Boolean);
+  const toks = nrm(name); if (!toks.length) return null;
+  let best = null, bs = 0;
+  for (const p of squadOf(team)) { const ft = new Set([...nrm(p.full), ...nrm(p.name)]);
+    const sc = toks.filter(x => ft.has(x)).length + (ft.has(toks[toks.length - 1]) ? 2 : 0); if (sc > bs) { bs = sc; best = p; } }
+  return bs >= 2 ? best : null;
+}
+// re-work the main markets with the confirmed XI: each side's goal threat vs the predicted XI
+function lineupAdjust(f, lu){
+  const mult = {};
+  for (const side of ["home", "away"]) {
+    const team = f[side], props = (f.props || {})[side] || [], t = lu.teams[side];
+    if (!t) { mult[side] = 1; continue; }
+    const thr = p => p ? p.lam.g + 0.6 * p.lam.a : 0.02;
+    const pred = props.filter(p => p.xi).reduce((a, p) => a + thr(p), 0);
+    const conf = t.start.reduce((a, s) => { const m = matchPlayer(team, s.name); const p = m && props.find(x => x.id === m.id);
+      return a + (p ? thr(p) * (p.xi ? 1 : Math.min(1.4, 90 / Math.max(p.mins, 20) * 0.6)) : 0.03); }, 0);
+    mult[side] = pred > 0 ? Math.min(1.15, Math.max(0.8, conf / pred)) : 1;
+  }
+  const mh = f.stats.goals.home_exp * mult.home, ma = f.stats.goals.away_exp * mult.away;
+  const pois = m => { const a = []; let p = Math.exp(-m); for (let k = 0; k < 11; k++) { a.push(p); p *= m / (k + 1); } return a; };
+  const ph = pois(mh), pa = pois(ma); let hw = 0, dr = 0, aw = 0, o25 = 0, bt = 0;
+  for (let i = 0; i < 11; i++) for (let j = 0; j < 11; j++) { const p = ph[i] * pa[j]; if (i > j) hw += p; else if (i === j) dr += p; else aw += p; if (i + j > 2) o25 += p; if (i && j) bt += p; }
+  return {mult, home_win: hw, draw: dr, away_win: aw, over_2_5: o25, btts: bt};
+}
+const delta = (a, b) => { const d = Math.round((a - b) * 100); return d ? `<span style="color:${d > 0 ? "var(--good)" : "#ff5d6c"}">${d > 0 ? "▲" : "▼"}${Math.abs(d)}</span>` : ""; };
+
+function fxTabs(i, cur){
+  return `<div class="seg">${[["preview","Preview"],["lineups","Lineups"],["props","Players"],["stats","Stats"]].map(([k, t]) =>
+    `<button class="${cur === k ? "on" : ""}" onclick="location.hash='#/fixture/${i}/${k}'">${t}</button>`).join("")}</div>`;
+}
+function viewFixtureCentre(i, tab){
+  const f = D.fixtures[+i]; if (!f) return viewGW();
+  tab = tab || "preview";
+  setHead(`${sh(f.home)} v ${sh(f.away)}`, kick(f.kickoff) + (f.ref ? ` · ref ${f.ref}` : ""), true);
+  const lu = LINEUPS[fxKey(f)];
+  if (tab === "lineups" || tab === "preview") setTimeout(() => fetchLineup(i), 0);
+  const body = tab === "lineups" ? fxLineups(f, i, lu) : tab === "props" ? fxProps(f, i) : tab === "stats" ? fxStats(f) : fxPreview(f, i, lu);
+  return fxTabs(i, tab) + body;
+}
+function fxPreview(f, i, lu){
+  const g = f.goals, h = f.halves;
+  const adj = lu && lu.confirmed ? lineupAdjust(f, lu) : null;
+  const val = (f.value || []).filter(v => v.edge >= SETTINGS.minEdge);
+  return `${adj ? `<div class="card" style="border-color:var(--good)"><div class="row between"><b>Confirmed lineups are in</b><a href="#/fixture/${i}/lineups" class="small" style="color:var(--accent)">See XIs</a></div>
+      <div class="small muted" style="margin-top:4px">Chances re-worked with the actual starting XIs:</div>
+      <div class="chips">${chip(sh(f.home) + " win", adj.home_win)}${delta(adj.home_win, g.home_win)} ${chip("Draw", adj.draw)}${delta(adj.draw, g.draw)} ${chip(sh(f.away) + " win", adj.away_win)}${delta(adj.away_win, g.away_win)}
+      ${chip("Over 2.5", adj.over_2_5)}${delta(adj.over_2_5, g.over_2_5)} ${chip("BTTS", adj.btts)}${delta(adj.btts, g.btts)}</div></div>` : ""}
+    <div class="card"><div class="teams" style="text-align:center">${esc(f.home)}<span class="vs">v</span>${esc(f.away)}</div>
+    <div class="bar"><div class="h" style="flex:${g.home_win}">${pct(g.home_win)}</div><div class="d" style="flex:${g.draw}">${pct(g.draw)}</div><div class="a" style="flex:${g.away_win}">${pct(g.away_win)}</div></div>
+    <div class="row between small muted"><span>${sh(f.home)} win</span><span>Draw</span><span>${sh(f.away)} win</span></div>
+    <div class="chips" style="justify-content:center">${chip("Over 1.5",g.over_1_5)}${chip("Over 2.5",g.over_2_5)}${chip("Over 3.5",g.over_3_5)}${chip("BTTS",g.btts)}
+    ${chip(sh(f.home)+" clean sheet",g.home_clean_sheet)}${chip(sh(f.away)+" clean sheet",g.away_clean_sheet)}</div>
+    <div class="small muted" style="text-align:center;margin-top:10px">Most likely scores: ${g.likely_scores.map(s=>`<b style="color:var(--text)">${s.score}</b> ${pct(s.p)}`).join(" · ")}</div>
+    <button class="btn2" style="width:100%;margin-top:12px" onclick="simGo(${i})">Simulate a bet builder for this match</button></div>
+    ${val.length ? `<h2>Value bets</h2><div class="card">${val.map(v => valueRow(v, f, i, false)).join("")}</div>` : ""}
+    ${h ? `<h2>Halves</h2><div class="card">
+      <div class="small muted">Half-time result</div><div class="chips">${chip(sh(f.home) + " ahead", h.ht.home)}${chip("Level", h.ht.draw)}${chip(sh(f.away) + " ahead", h.ht.away)}</div>
+      <div class="small muted" style="margin-top:6px">Goals</div><div class="chips">${chip("1st half o0.5", h.h1_over["0.5"])}${chip("1st half o1.5", h.h1_over["1.5"])}${chip("2nd half o0.5", h.h2_over["0.5"])}${chip("2nd half o1.5", h.h2_over["1.5"])}</div>
+      <div class="small muted" style="margin-top:6px">Highest-scoring half</div><div class="chips">${chip("1st", h.highest.first)}${chip("2nd", h.highest.second)}${chip("Equal", h.highest.tie)}</div></div>` : ""}
+    <h2>Match stats · expected</h2>
+    ${["goals","shots","sot","corners","fouls","cards"].map(k=>statBlock(f.stats[k],f.home,f.away)).join("")}
+    <div class="note">${f.ref ? `Referee ${esc(f.ref)} is included in the cards and fouls numbers.` : "The referee isn't known yet, so cards and fouls use an average referee."}</div>`;
+}
+function fxLineups(f, i, lu){
+  const side = s => {
+    const team = f[s], x = (f.xi || {})[s] || {ids: [], out: [], doubt: []};
+    const conf = lu && lu.confirmed && lu.teams[s];
+    const order = {GKP: 0, DEF: 1, MID: 2, FWD: 3};
+    const pred = [...x.ids].sort((a, b) => (order[posOf(team, a)] ?? 4) - (order[posOf(team, b)] ?? 4));
+    const list = conf ? conf.start.map(p => `<div class="prow"><div class="nm">${esc(p.name)}</div><span class="small muted">${esc(p.pos)}</span></div>`).join("")
+      : pred.map(id => `<div class="prow"><div class="nm">${esc(pName(f, id))}</div><span class="small muted">${posOf(team, id)}</span></div>`).join("");
+    const absent = [...x.out.map(p => ({...p, kind: "out"})), ...x.doubt.map(p => ({...p, kind: "doubt"}))];
+    return `<h2 class="row between"><span>${esc(team)}</span><span class="small" style="color:${conf ? "var(--good)" : "var(--muted)"}">${conf ? "Confirmed" + (conf.formation ? " · " + esc(conf.formation) : "") : "Predicted"}</span></h2>
+      <div class="card">${list || `<div class="small muted">No lineup data.</div>`}
+      ${conf && conf.bench.length ? `<div class="small muted" style="margin-top:8px">Bench: ${conf.bench.map(b => esc(b.name)).join(", ")}</div>` : ""}</div>
+      ${absent.length ? `<div class="card">${absent.map(p => `<div class="prow"><div class="nm"><div>${esc(p.name)} <span class="badge inj">${p.kind === "out" ? "OUT" : (p.chance != null ? p.chance + "%" : "DOUBT")}</span></div><div class="small muted">${esc(p.news || "")}</div></div></div>`).join("")}</div>` : ""}
+      <div class="card tap" onclick="location.hash='#/squad/${tkey(team)}'"><b>Full squad sheet</b><div class="small muted">Every player's minutes, goals, xG, cards and availability</div></div>`;
+  };
+  const ko = new Date(f.kickoff).getTime(), mins = Math.round((ko - Date.now()) / 60000);
+  const status = lu && lu.busy ? "Checking for the confirmed teams…" : lu && lu.confirmed ? `Confirmed teams, updated ${new Date(lu.at).toLocaleTimeString("en-GB", {hour: "2-digit", minute: "2-digit"})}.`
+    : mins > 120 ? "Teams are usually named about an hour before kick-off. Until then these are predicted from recent starts and injury news."
+    : "Teams aren't confirmed yet. Pull down or reopen to check again.";
+  return `<div class="note">${status}</div>${side("home")}${side("away")}
+    <button class="btn2" style="width:100%" onclick="delete LINEUPS['${esc(fxKey(f)).replace(/'/g, "\\'")}'];fetchLineup(${i})">Check for confirmed teams</button>`;
+}
+let propSort = "score";
+function fxProps(f, i){
+  const cols = Object.entries(FB_PROPS).filter(([k]) => D.player_stats_source === "espn" || !/foul/.test(k));
+  const rows = ["home", "away"].flatMap(s => ((f.props || {})[s] || []).map(p => ({...p, side: s})));
+  rows.sort((a, b) => (b.p[propSort] || 0) - (a.p[propSort] || 0));
+  return `<div class="chips" style="margin-bottom:10px">${cols.map(([k, v]) => `<button class="chip${propSort === k ? " on" : ""}" onclick="propSort='${k}';route(true)">${v[0]}</button>`).join("")}</div>
+    <div class="card">${rows.filter(p => p.p[propSort] != null).slice(0, 30).map(p => `<div class="prow tap" onclick="simGo(${i}, ${p.id}, '${propSort}')">
+      <div class="nm"><div>${esc(p.name)}${p.xi ? "" : ` <span class="small muted">bench</span>`}</div><div class="small muted">${esc(p.side === "home" ? f.home : f.away)} · ${p.pos} · ~${p.mins} mins</div></div>
+      <div class="val ${cls(p.p[propSort])}"><b>${pct(p.p[propSort])}</b></div></div>`).join("") || `<div class="small muted">No player data for this match.</div>`}</div>
+    <div class="note">Tap a player to add him to the bet builder simulator. ${D.player_stats_source === "espn" ? "Shots and fouls come from each player's match stats this season." : "Shot numbers are estimated from each player's xG and position until match-by-match player stats are collected (fouls appear then too)."} Minutes are from recent games, so a surprise benching changes everything: check the Lineups tab before kick-off.</div>`;
+}
+function fxStats(f){
+  const ref = f.ref && (D.refs || {})[f.ref], lg = D.ref_league || {};
+  const sp = f.splits || {}, hs = (sp.home || {}).home, as = (sp.away || {}).away;
+  const xg = D.xg || {};
+  const row = (l, a, b, d = 2) => `<tr><td>${l}</td><td style="text-align:center">${a == null ? "–" : (+a).toFixed(d)}</td><td style="text-align:center">${b == null ? "–" : (+b).toFixed(d)}</td></tr>`;
+  return `${ref ? `<h2>Referee · ${esc(f.ref)}</h2><div class="card"><div class="row between" style="text-align:center">
+      <div><div class="big">${ref.cards.toFixed(1)}</div><div class="small muted">cards a game<br>(league ${(lg.cards || 0).toFixed(1)})</div></div>
+      <div><div class="big">${ref.fouls.toFixed(0)}</div><div class="small muted">fouls a game<br>(league ${(lg.fouls || 0).toFixed(0)})</div></div>
+      <div><div class="big">${pct(ref.over35)}</div><div class="small muted">games with<br>4+ cards</div></div></div>
+      <div class="small muted" style="margin-top:8px">${ref.games} games over the last few seasons (${ref.games_now} this season) · ${ref.reds} reds</div></div>` : ""}
+    <h2>${esc(f.home)} at home · ${esc(f.away)} away</h2>
+    <div class="card" style="padding:6px 10px"><table><tr><th></th><th style="text-align:center">${sh(f.home)} home</th><th style="text-align:center">${sh(f.away)} away</th></tr>
+      ${hs || as ? `${row("Played", hs && hs.p, as && as.p, 0)}${row("Won", hs && hs.w, as && as.w, 0)}${row("Scored / game", hs && hs.gf, as && as.gf)}${row("Conceded / game", hs && hs.ga, as && as.ga)}
+      ${row("xG for", hs && hs.xgf, as && as.xgf)}${row("xG against", hs && hs.xga, as && as.xga)}${row("Corners for", hs && hs.cf, as && as.cf, 1)}${row("Corners against", hs && hs.ca, as && as.ca, 1)}
+      ${row("Cards", hs && hs.kf, as && as.kf, 1)}${row("Shots for", hs && hs.sf, as && as.sf, 1)}
+      <tr><td>Over 2.5</td><td style="text-align:center">${hs ? pct(hs.o25) : "–"}</td><td style="text-align:center">${as ? pct(as.o25) : "–"}</td></tr>
+      <tr><td>Both scored</td><td style="text-align:center">${hs ? pct(hs.btts) : "–"}</td><td style="text-align:center">${as ? pct(as.btts) : "–"}</td></tr>` : `<tr><td colspan="3" class="muted">No games yet this season.</td></tr>`}</table></div>
+    ${xg[f.home] || xg[f.away] ? `<h2>Expected goals (xG) this season</h2><div class="card" style="padding:6px 10px"><table><tr><th></th><th style="text-align:center">xG for</th><th style="text-align:center">xG against</th><th style="text-align:center">Goals for</th><th style="text-align:center">Against</th></tr>
+      ${[f.home, f.away].filter(t => xg[t]).map(t => `<tr><td>${sh(t)}</td><td style="text-align:center">${xg[t].xgf.toFixed(2)}</td><td style="text-align:center">${xg[t].xga.toFixed(2)}</td><td style="text-align:center">${xg[t].gf.toFixed(2)}</td><td style="text-align:center">${xg[t].ga.toFixed(2)}</td></tr>`).join("")}</table>
+      <div class="small muted" style="margin:6px 0">Scoring more than the xG suggests often cools off; scoring less often picks up.</div></div>` : ""}
+    <h2>Head to head</h2><div class="card">${(f.h2h || []).map(m => `<div class="prow"><div class="nm"><div>${esc(m.home)} <b>${m.hg}-${m.ag}</b> ${esc(m.away)}</div>
+      <div class="small muted">${new Date(m.date).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"})}${m.hc != null ? ` · corners ${m.hc}-${m.ac}` : ""}${m.hk != null ? ` · cards ${m.hk}-${m.ak}` : ""}</div></div></div>`).join("") || `<div class="small muted">No recent meetings.</div>`}</div>`;
+}
+
+// ---------- Squad sheet ----------
+function viewSquad(team){
+  team = decodeURIComponent(team);
+  const sq = squadOf(team); if (!sq.length) return viewTeam(tkey(team));
+  setHead(team, "Squad sheet", true);
+  const espn = D.player_stats_source === "espn";
+  const groups = [["GKP", "Goalkeepers"], ["DEF", "Defenders"], ["MID", "Midfielders"], ["FWD", "Forwards"]];
+  const formBar = p => `<span style="display:inline-flex;gap:2px;vertical-align:middle">${(p.form || []).map((m, k) => `<i style="display:inline-block;width:5px;height:14px;border-radius:2px;background:${m >= 60 ? "var(--good)" : m > 0 ? "var(--mid)" : "var(--line)"}" title="${m} mins"></i>`).join("")}</span>`;
+  return `<div class="note">Last ${(D.squad_gws || []).length} gameweeks: <span style="color:var(--good)">■</span> 60+ mins <span style="color:var(--mid)">■</span> sub <span style="color:var(--muted)">■</span> didn't play</div>
+    ${groups.map(([k, t]) => { const ps = sq.filter(p => p.pos === k); if (!ps.length) return "";
+      return `<h2>${t}</h2><div class="card" style="padding:6px 8px;overflow-x:auto"><table style="font-size:12.5px"><tr><th>Player</th><th></th><th>St</th><th>Min</th><th>G</th><th>A</th><th>xG</th>${espn ? "<th>Sh</th><th>SoT</th><th>F</th>" : ""}<th>YC</th></tr>
+        ${ps.map(p => `<tr><td>${esc(p.name)}${p.status !== "a" ? ` <span class="badge inj">${p.chance != null && p.status === "d" ? p.chance + "%" : (STATUS_TXT[p.status] || "OUT").slice(0, 3).toUpperCase()}</span>` : ""}
+          ${p.news ? `<div class="small muted" style="max-width:150px;white-space:normal">${esc(p.news)}</div>` : ""}</td><td>${formBar(p)}</td>
+          <td>${p.starts}</td><td>${p.mins}</td><td>${p.g}</td><td>${p.a}</td><td>${(+p.xg).toFixed(1)}</td>${espn ? `<td>${p.sh ?? "–"}</td><td>${p.sot ?? "–"}</td><td>${p.fc ?? "–"}</td>` : ""}<td>${p.yc}${p.rc ? `+${p.rc}R` : ""}</td></tr>`).join("")}</table></div>`; }).join("")}`;
+}
+
+// ---------- Referees ----------
+function viewRefs(){
+  setHead("Referees", "Cards and fouls per game");
+  const lg = D.ref_league || {};
+  const refs = Object.entries(D.refs || {}).filter(([, r]) => r.games >= 3).sort((a, b) => b[1].cards - a[1].cards);
+  const next = new Set((D.fixtures || []).map(f => f.ref).filter(Boolean));
+  return `<div class="note">League average ${(lg.cards || 0).toFixed(1)} cards and ${(lg.fouls || 0).toFixed(0)} fouls a game. Referees with a game this round are marked.</div>
+    <div class="card" style="padding:6px 10px"><table><tr><th>Referee</th><th>Games</th><th>Cards</th><th>4+ cards</th><th>Fouls</th></tr>
+    ${refs.map(([n, r]) => `<tr><td>${esc(n)}${next.has(n) ? ` <span class="badge" style="background:var(--accent);color:#0b0f17">NEXT</span>` : ""}</td><td>${r.games}</td><td><b>${r.cards.toFixed(1)}</b></td><td>${pct(r.over35)}</td><td>${r.fouls.toFixed(0)}</td></tr>`).join("")}</table></div>`;
+}
+
+// ---------- Value + analysis ----------
+function valueRow(v, f, i, showMatch){
+  const p = v.p != null ? v.p : (1 + v.edge) / v.odds;
+  const stake = kellyStake(p, v.odds);
+  return `<div class="prow tap" onclick="location.hash='#/fixture/${i}'"><div class="nm"><div>${esc(v.label)}</div>
+    <div class="small muted">${showMatch ? esc(f.home + " v " + f.away) + " · " : ""}best ${v.odds.toFixed(2)}${v.b365 ? ` · Bet365 ${(+v.b365).toFixed(2)}` : ""}${v.model != null ? ` · model ${pct(v.model)} / market ${pct(v.market)}` : ""}</div>
+    <div class="small muted">Suggested stake ${money(stake)}</div></div>
+    <div class="val" style="color:${v.edge > 0 ? "var(--good)" : "#ff5d6c"}"><b>${v.edge > 0 ? "+" : ""}${Math.round(v.edge * 100)}%</b></div></div>`;
+}
+function allValue(){
+  const out = [];
+  (D && D.fixtures || []).forEach((f, i) => (f.value || []).forEach(v => { if (v.edge >= SETTINGS.minEdge) out.push({v, f, i}); }));
+  return out.sort((a, b) => b.v.edge - a.v.edge);
+}
+const ODDS_BANDS = [[0, 1.5, "Under 1.5"], [1.5, 2, "1.5 to 2"], [2, 3, "2 to 3"], [3, 5, "3 to 5"], [5, 10, "5 to 10"], [10, 1e9, "10 and over"]];
+function viewAnalysis(){
+  setHead("Analysis", "Value bets and how your betting is going");
+  const vals = D ? allValue() : [];
+  const s = betSummary();
+  const sport = b => b.legs.every(l => l.kind === "nba") ? "NBA" : b.legs.every(l => l.kind === "pl") ? "Premier League" : b.legs.some(l => l.kind === "other") ? "Other / mixed" : "Mixed";
+  const band = b => { const o = +b.odds || 0; const x = ODDS_BANDS.find(([lo, hi]) => o >= lo && o < hi); return o > 1 && x ? x[2] : "No odds"; };
+  const month = b => new Date(betDate(b)).toLocaleDateString("en-GB", {month: "long", year: "numeric"});
+  const tbl = (key, title) => { const g = {};
+    for (const x of s.settled) { const k = key(x.b); g[k] = g[k] || {n: 0, st: 0, ret: 0, w: 0}; g[k].n++; g[k].st += x.b.stake; g[k].ret += x.o.ret; if (x.o.ret > x.b.stake) g[k].w++; }
+    const rows = Object.entries(g); if (!rows.length) return "";
+    return `<h2>${title}</h2><div class="card" style="padding:6px 10px"><table><tr><th></th><th>Bets</th><th>Won</th><th>P/L</th><th>ROI</th></tr>
+      ${rows.sort((a, b) => (b[1].ret - b[1].st) - (a[1].ret - a[1].st)).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.n}</td><td>${Math.round(100 * v.w / v.n)}%</td>
+        <td style="color:${v.ret - v.st >= 0 ? "var(--good)" : "#ff5d6c"}"><b>${money(v.ret - v.st)}</b></td><td>${v.st ? Math.round(100 * (v.ret - v.st) / v.st) + "%" : "–"}</td></tr>`).join("")}</table></div>`; };
+  return `<h2>Value finder · Premier League</h2>
+    ${vals.length ? `<div class="card">${vals.slice(0, 15).map(x => valueRow(x.v, x.f, x.i, true)).join("")}</div>`
+      : `<div class="note">${D && D.fixtures.some(f => f.odds) ? `Nothing with an edge of ${Math.round(SETTINGS.minEdge * 100)}%+ this round.` : "Bookmaker odds for this round aren't in yet. They usually appear a few days before the games."}</div>`}
+    <div class="note">The edge is worked out from the model's chance blended half-and-half with the market's (odds with the bookmaker margin taken out), because the market knows team news the model can't see. Treat small edges with caution. For bet builders and player bets, use the simulator and type in the bookmaker's price.</div>
+    <h2>Stakes</h2><div class="card">
+      <div class="ctrl"><div style="flex:1"><label class="lb">Betting bank £</label><input inputmode="decimal" value="${SETTINGS.bank}" onchange="SETTINGS.bank=Math.max(0,parseFloat(this.value)||0);saveSettings();route(true)" style="width:100%"></div>
+      <div style="flex:1"><label class="lb">Stake size</label><select style="width:100%" onchange="SETTINGS.kelly=+this.value;saveSettings();route(true)">${[[0.1,"Cautious (10% Kelly)"],[0.25,"Standard (25% Kelly)"],[0.5,"Bold (50% Kelly)"]].map(([v, t]) => `<option value="${v}" ${SETTINGS.kelly === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
+      <div class="ctrl"><div style="flex:1"><label class="lb">Show edges from</label><select style="width:100%" onchange="SETTINGS.minEdge=+this.value;saveSettings();route(true)">${[[0.01,"1%"],[0.03,"3%"],[0.05,"5%"],[0.1,"10%"]].map(([v, t]) => `<option value="${v}" ${SETTINGS.minEdge === v ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
+      <div class="small muted">Kelly staking bets more when the edge is bigger and the odds shorter. A fraction of it keeps the swings bearable when the edges are estimates.</div></div>
+    <h2>Your betting</h2>
+    ${s.settled.length ? `<div class="card"><div class="row between" style="text-align:center">
+        <div><div class="big" style="color:${s.profit >= 0 ? "var(--good)" : "#ff5d6c"}">${money(s.profit)}</div><div class="small muted">profit / loss</div></div>
+        <div><div class="big">${(s.roi * 100).toFixed(1)}%</div><div class="small muted">return on stake</div></div>
+        <div><div class="big">${s.settled.length}</div><div class="small muted">settled bets</div></div></div>${plChart(s.series)}</div>
+      ${tbl(sport, "By sport")}${tbl(betKind, "By market")}${tbl(b => b.book || "Unknown", "By bookmaker")}${tbl(band, "By odds")}${tbl(month, "By month")}`
+      : `<div class="note">Once some of your bets have settled, this shows where you win and lose: by sport, market, bookmaker, odds and month.</div>`}`;
+}
+
+// ---------- Home ----------
+function viewHome(){
+  setHead("Today", new Date().toLocaleDateString("en-GB", {weekday: "long", day: "numeric", month: "long"}));
+  const now = Date.now(), items = [];
+  (D && D.fixtures || []).forEach((f, i) => { const t = new Date(f.kickoff).getTime(); if (t > now - 2.5 * 3600e3) items.push({t, kind: "fb", f, i}); });
+  (NB && NB.fixtures || []).forEach(g => { const t = new Date(g.date).getTime(); if (t > now - 3 * 3600e3) items.push({t, kind: "nba", g}); });
+  items.sort((a, b) => a.t - b.t);
+  const vals = D ? allValue() : [];
+  const s = betSummary();
+  const m0 = new Date(); m0.setDate(1); m0.setHours(0, 0, 0, 0);
+  const month = s.settled.filter(x => new Date(x.d) >= m0).reduce((a, x) => a + x.o.ret - x.b.stake, 0);
+  const card = it => {
+    if (it.kind === "fb") { const f = it.f, g = f.goals, lu = LINEUPS[fxKey(f)], nv = (f.value || []).filter(v => v.edge >= SETTINGS.minEdge).length;
+      const live = it.t < now;
+      return `<div class="card tap" onclick="location.hash='#/fixture/${it.i}'"><div class="row between"><div class="teams" style="font-size:15px">${esc(f.home)}<span class="vs">v</span>${esc(f.away)}</div>
+        <span class="small muted">${live ? "Started" : ukDate(f.kickoff).split(" ").slice(0, 1).join("") + " " + ukTime(f.kickoff)}</span></div>
+        <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="chip">PL</span>${lu && lu.confirmed ? `<span class="chip" style="color:var(--good)">Lineups out</span>` : ""}${nv ? `<span class="chip" style="color:var(--good)">${nv} value bet${nv > 1 ? "s" : ""}</span>` : ""}
+        <span class="chip">${sh(f.home)} ${pct(g.home_win)} · D ${pct(g.draw)} · ${sh(f.away)} ${pct(g.away_win)}</span></div></div>`; }
+    const g = it.g;
+    return `<div class="card tap" onclick="location.hash='#/n/game/${g.id}'"><div class="row between"><div class="teams" style="font-size:15px">${esc(g.away.abbr)}<span class="vs">@</span>${esc(g.home.abbr)}</div>
+      <span class="small muted">${it.t < now ? "Started" : ukDate(g.date).split(" ").slice(0, 1).join("") + " " + ukTime(g.date)}</span></div>
+      <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="chip">NBA</span><span class="chip">${g.home.abbr} ${pct(g.pHome)}</span><span class="chip">Total ${g.total.toFixed(0)}</span></div></div>`;
+  };
+  return `<div class="row" style="gap:8px;margin-bottom:6px"><button class="btn2" style="flex:1" onclick="pickSlips()">Scan bet slip</button><button class="btn2" style="flex:1" onclick="location.hash='#/sim'">Simulator</button></div>
+    ${liveSection()}
+    ${s.settled.length ? `<div class="card tap" onclick="location.hash='#/analysis'"><div class="row between"><span class="small muted">Profit this month</span><b style="color:${month >= 0 ? "var(--good)" : "#ff5d6c"}">${month >= 0 ? "+" : ""}${money(month)}</b></div>
+      <div class="row between"><span class="small muted">All time</span><span>${money(s.profit)} · ${(s.roi * 100).toFixed(1)}% ROI</span></div></div>` : ""}
+    ${vals.length ? `<h2 class="row between"><span>Top value</span><a href="#/analysis" class="small" style="color:var(--accent)">All</a></h2><div class="card">${vals.slice(0, 3).map(x => valueRow(x.v, x.f, x.i, true)).join("")}</div>` : ""}
+    <h2>Coming up</h2>${items.slice(0, 12).map(card).join("") || `<div class="note">No games in the next few days.</div>`}`;
+}
+
+// ---------- Sub-navigation inside Matches ----------
+function subNav(cur){
+  const tabs = SPORT === "nba"
+    ? [["#/n/games","games","Games"],["#/n/table","table","Table"],["#/n/teams","teams","Teams"],["#/n/players","players","Players"],["#/n/accuracy","accuracy","Accuracy"]]
+    : [["#/gw","gw","Fixtures"],["#/table","table","Table"],["#/teams","teams","Teams"],["#/players","players","Players"],["#/refs","refs","Referees"],["#/accuracy","accuracy","Accuracy"]];
+  return `<div class="chips subnav">${tabs.map(([h, k, t]) => `<a class="chip${k === cur ? " on" : ""}" href="${h}">${t}</a>`).join("")}</div>`;
 }
 
 // ---------- Refresh button ----------
@@ -1584,23 +2139,26 @@ function saveGhToken(){
 function route(keepScroll){
   let parts = location.hash.replace(/^#\/?/,"").split("/");
   if (!D && !NB && !["scan","diag"].includes(parts[0])){ $("#view").innerHTML = DATA_READY_DONE ? `<div class="note">No data yet. Connect to the internet and reopen the app.</div>` : `<div class="card" style="text-align:center;padding:28px"><div class="spin"></div></div>`; renderNav(); return; }
-  if (!parts[0] && SPORT === "nba") parts = ["n", "games"];
-  const k = parts[0] || "gw";
+  const k = parts[0] || "home";
   if (k === "n" && SPORT !== "nba") { SPORT = "nba"; try { localStorage.setItem("plstats_sport", "nba"); } catch(e) {} }
-  if (["gw","table","teams","players","accuracy","fixture","team"].includes(k) && SPORT !== "fb") { SPORT = "fb"; try { localStorage.setItem("plstats_sport", "fb"); } catch(e) {} }
+  if (["gw","table","teams","players","accuracy","fixture","team","squad","refs"].includes(k) && SPORT !== "fb") { SPORT = "fb"; try { localStorage.setItem("plstats_sport", "fb"); } catch(e) {} }
   renderNav();
-  const views = {gw:viewGW, table:viewTable, teams:viewTeams, players:viewPlayers, accuracy:viewAccuracy,
-                 fixture:()=>viewFixture(parts[1]), team:()=>viewTeam(parts[1]),
+  const fbOk = f => () => D ? f() : nbNoData();
+  const views = {home:viewHome, sim:viewSim, analysis:viewAnalysis,
+                 gw:fbOk(viewGW), table:fbOk(viewTable), teams:fbOk(viewTeams), players:fbOk(viewPlayers), accuracy:fbOk(viewAccuracy), refs:fbOk(viewRefs),
+                 fixture:fbOk(()=>viewFixtureCentre(parts[1], parts[2])), team:fbOk(()=>viewTeam(parts[1])), squad:fbOk(()=>viewSquad(parts[1])),
                  bets:()=>parts[1]==="new"?viewBetForm(null):viewBets(), backup:viewBackup, scan:viewScan, diag:viewDiag,
                  bet:()=>parts[2]==="edit"?viewBetForm(parts[1]):viewBet(parts[1]),
                  n:()=>({games:viewNbGames, game:()=>viewNbGame(parts[2]), player:()=>viewNbPlayer(parts[2]), table:viewNbTable,
                          teams:viewNbTeams, team:()=>viewNbTeam(parts[2]), players:viewNbPlayers, accuracy:viewNbAccuracy}[parts[1]] || viewNbGames)()};
-  $("#view").innerHTML = (views[k]||viewGW)();
+  const sub = k === "n" ? (["games","table","teams","players","accuracy"].includes(parts[1] || "games") ? (parts[1] || "games") : null)
+    : ["gw","table","teams","players","accuracy","refs"].includes(k) ? k : null;
+  $("#view").innerHTML = (sub ? subNav(sub) : "") + (views[k]||viewHome)();
   if (!((k==="bets"&&parts[1]==="new")||(k==="bet"&&parts[2]==="edit"))) draft = null;
   if (document.querySelector("[data-k]")) bindForm();
   const tab0 = k === "diag" ? "bets" : null;
-  const tab = tab0 || (k === "n" ? ({game:"games", player:"players", team:"teams"}[parts[1]] || parts[1] || "games")
-    : ({gw:"games", fixture:"games", team:"teams", bet:"bets", backup:"bets", scan:"bets"}[k] || k));
+  const tab = tab0 || (k === "n" ? "games"
+    : ({gw:"games", fixture:"games", team:"games", table:"games", teams:"games", players:"games", accuracy:"games", refs:"games", squad:"games", bet:"bets", backup:"bets", scan:"bets"}[k] || k));
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on", a.dataset.tab===tab));
   if (BETS_DIRTY) { BETS_DIRTY = false; saveBets(); }
   if (!keepScroll) window.scrollTo(0,0);

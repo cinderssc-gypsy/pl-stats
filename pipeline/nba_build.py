@@ -338,7 +338,7 @@ def main():
     cal = [{"id": g["id"], "date": g["date"], "home": g["home"]["abbr"], "away": g["away"]["abbr"], "done": g["done"]}
            for g in sched if now - timedelta(days=45) <= g["dt"] <= now + timedelta(days=10)]
     out = {"generated": now.isoformat(timespec="minutes"), "season": "2026/27", "labels": LABEL, "steps": STEP,
-           "fixtures": fixtures, "players": players, "teams": team_out, "results": results, "calendar": cal,
+           "fixtures": fixtures, "players": players, "teams": team_out, "results": results, "calendar": cal, "shrink": {k: round(float(v), 3) for k, v in SHRINK.items()},
            "accuracy": summary, "k": {s: round(v, 2) for s, v in K.items()}}
     OUT.write_text(json.dumps(out, separators=(",", ":")))
     print(f"NBA: wrote {OUT.name} ({OUT.stat().st_size // 1024} KB), {len(fixtures)} upcoming games, {len(players)} players")

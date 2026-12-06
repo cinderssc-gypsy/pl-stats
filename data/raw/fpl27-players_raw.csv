@@ -1,680 +1,680 @@
-id,first_name,second_name,web_name,team,status
-1,David,Raya Martín,Raya,1,a
-2,Kepa,Arrizabalaga Revuelta,Arrizabalaga,1,a
-3,Illan,Meslier,Meslier,1,a
-4,Gabriel,dos Santos Magalhães,Gabriel,1,a
-5,Jurriën,Timber,J.Timber,1,a
-6,William,Saliba,Saliba,1,a
-7,Myles,Lewis-Skelly,Lewis-Skelly,1,a
-8,Riccardo,Calafiori,Calafiori,1,a
-9,Piero,Hincapié,Hincapie,1,a
-10,Benjamin,White,White,1,a
-11,Cristhian,Mosquera,Mosquera,1,a
-12,Bukayo,Saka,Saka,1,i
-13,Declan,Rice,Rice,1,a
-14,Eberechi,Eze,Eze,1,a
-15,Martin,Ødegaard,Ødegaard,1,a
-16,Noni,Madueke,Madueke,1,a
-17,Mikel,Merino Zazón,Merino,1,a
-18,Gabriel,Martinelli Silva,Martinelli,1,u
-19,Martín,Zubimendi Ibáñez,Zubimendi,1,i
-20,Max,Dowman,Dowman,1,a
-22,Ethan,Nwaneri,Nwaneri,1,u
-23,Fábio,Ferreira Vieira,Fábio Vieira,1,u
-24,Reiss,Nelson,Nelson,1,u
-25,Viktor,Gyökeres,Gyökeres,1,a
-26,Kai,Havertz,Havertz,1,a
-27,Gabriel,Fernando de Jesus,G.Jesus,1,u
-31,Ezri,Konsa Ngoyo,Konsa,1,a
-452,Bruno,Guimarães Rodriguez Moura,Bruno G.,1,a
-557,Christos,Tzolis,Tzolis,1,a
-29,Marco,Bizot,M.Bizot,2,a
-30,Lucas,Digne,Digne,2,u
-32,Matty,Cash,Cash,2,a
-33,Tyrone,Mings,Mings,2,a
-34,Pau,Torres,Pau,2,a
-35,Lamare,Bogarde,Bogarde,2,a
-36,Ian,Maatsen,Maatsen,2,a
-37,Victor,Lindelöf,Lindelöf,2,a
-38,Andrés,García,A.García,2,u
-39,Kosta,Nedeljkovic,Nedeljkovic,2,u
-41,Emiliano,Buendía Stati,Buendía,2,a
-44,Leon,Bailey,Bailey,2,u
-45,John,McGinn,McGinn,2,a
-46,Ross,Barkley,Barkley,2,a
-47,Boubacar,Kamara,Kamara,2,a
-48,Amadou,Onana,Onana,2,i
-49,Samuel,Iling-Junior,Iling Jr,2,u
-50,Bradley,Burrowes,Burrowes,2,a
-51,George,Hemmings,George Hemmings,2,a
-52,Alysson Edward Franco,da Rocha dos Santos,Alysson,2,a
-53,Johan,Manzambi,Manzambi,2,a
-54,Joao,Gomes,Gomes,2,a
-55,Ollie,Watkins,Watkins,2,u
-56,Tammy,Abraham,Abraham,2,a
-160,Alejandro,Garnacho Ferreyra,Garnacho,2,a
-166,Nicolas,Jackson,N.Jackson,2,a
-582,Brian,Madjo,Madjo,2,a
-596,Matteo,Ruggeri,Ruggeri,2,i
-597,Zion,Suzuki,Suzuki,2,a
-606,Triston,Rowe,Rowe,2,a
-607,Luka,Lynch,Lynch,2,u
-611,Aaron,Wan-Bissaka,Wan-Bissaka,2,a
-618,Leon,Goretzka,Goretzka,2,a
-630,Taylor,Harwood-Bellis,Harwood-Bellis,2,a
-631,Ibrahim,Mbaye,Mbaye,2,a
-667,James,Wright,Wright,2,a
-672,Modou Kéba,Cissé,Cissé,2,a
-57,Đorđe,Petrović,Petrović,3,a
-58,Fraser,Forster,Forster,3,a
-59,Will,Dennis,Dennis,3,u
-60,James,Hill,Hill,3,a
-61,Adrien,Truffert,Truffert,3,a
-62,Bafodé,Diakité,Diakité,3,a
-63,Veljko,Milosavljevic,Milosavljević,3,a
-64,Adam,Smith,Smith,3,a
-65,Julián,Araujo Zúñiga,J.Araujo,3,i
-66,Julio,Soler Barreto,Soler,3,a
-67,Rayan Vitor,Simplício Rocha,Rayan,3,a
-68,Marcus,Tavernier,Tavernier,3,a
-69,Alex,Scott,Scott,3,a
-70,Justin,Kluivert,Kluivert,3,a
-71,Lewis,Cook,Cook,3,a
-72,Ben,Gannon-Doak,Gannon-Doak,3,a
-73,Tyler,Adams,Adams,3,a
-74,David,Brooks,Brooks,3,a
-75,Ryan,Christie,Christie,3,a
-76,Alex,Tóth,Tóth.A,3,i
-77,Amine,Adli,Adli,3,a
-78,Junior,Kroupi,Kroupi.Jr,3,a
-79,Francisco Evanilson,de Lima Barbosa,Evanilson,3,a
-80,Enes,Ünal,Enes Ünal,3,u
-81,Álvaro,Rodríguez,Rodríguez,3,a
-566,António João,Pereira de Albuquerque Tavares da Silva,Silva,3,a
-573,Juanlu,Sánchez,Sanchez,3,i
-608,Daniel,Jebbison,Jebbison,3,a
-615,Michele,Di Gregorio,Di Gregorio,3,a
-82,Caoimhín,Kelleher,Kelleher,4,a
-83,Hákon Rafn,Valdimarsson,Valdimarsson,4,a
-84,Nathan,Collins,Collins,4,i
-85,Sepp,van den Berg,Van den Berg,4,a
-86,Keane,Lewis-Potter,Lewis-Potter,4,a
-87,Kristoffer,Ajer,Ajer,4,a
-88,Michael,Kayode,Kayode,4,a
-89,Rico,Henry,Henry,4,i
-90,Aaron,Hickey,Hickey,4,i
-92,Kim,Ji-soo,Ji-soo,4,a
-93,Jannik,Schuster,Schuster,4,a
-94,Kevin,Schade,Schade,4,a
-95,Dango,Ouattara,O.Dango,4,a
-96,Mikkel,Damsgaard,Damsgaard,4,a
-97,Mathias,Jensen,Jensen,4,a
-98,Vitaly,Janelt,Janelt,4,a
-99,Antoni,Milambo,Milambo,4,i
-100,Fábio,Freitas Gouveia Carvalho,Carvalho,4,a
-102,Yehor,Yarmoliuk,Yarmoliuk,4,a
-103,Josh,Dasilva,Dasilva,4,a
-105,Jaidon,Anthony,Anthony,4,a
-106,Igor Thiago,Nascimento Rodrigues,Thiago,4,a
-107,Kaye,Furo,Furo,4,i
-108,Callum,Wilson,Wilson,4,i
-565,Mamadou,Sangaré,M.Sangaré,4,a
-620,El Hadji Malick,Diouf,Diouf,4,a
-657,Gustavo,Nunes Fernandes Gomes,Nunes,4,a
-660,Benjamin,Fredrick,Fredrick,4,a
-661,Ellery,Balcombe,Balcombe,4,a
-109,Bart,Verbruggen,Verbruggen,5,a
-111,Jason,Steele,Steele,5,a
-113,Ferdi,Kadıoğlu,F.Kadıoğlu,5,a
-114,Olivier,Boscagli,Boscagli,5,a
-115,Maxim,De Cuyper,De Cuyper,5,a
-116,Lewis,Dunk,Dunk,5,i
-117,Diego,Coppola,Coppola,5,a
-118,Igor Julio,dos Santos de Paulo,Igor,5,u
-119,João Pedro,Loureiro da Costa,Costinha,5,a
-120,Michael,Svoboda,Svoboda,5,a
-121,Mitoma,Kaoru,Mitoma,5,i
-122,Yankuba,Minteh,Minteh,5,a
-123,Jack,Hinshelwood,Hinshelwood,5,a
-124,Pascal,Groß,Groß,5,a
-125,Georginio,Rutter,Georginio,5,a
-126,Matt,O'Riley,O'Riley,5,i
-127,Diego,Gómez Amarilla,Gomez,5,a
-128,Facundo,Buonanotte,Buonanotte,5,u
-129,Yasin,Ayari,Ayari,5,a
-130,Mats,Wieffer,Wieffer,5,a
-132,Harry,Howell,Howell,5,u
-133,Tom,Watson,Watson,5,u
-134,Nehemiah,Oriola,Oriola,5,a
-135,Zadok,Yohanna,Yohanna,5,i
-137,Stefanos,Tzimas,Tzimas,5,d
-138,Charalampos,Kostoulas,Kostoulas,5,a
-139,Evan,Ferguson,Ferguson,5,i
-328,Pascal,Struijk,Struijk,5,a
-504,Luka,Vušković,Vuskovic,5,a
-594,Promise,David,David,5,a
-600,Ibrahim,Osman,Osman,5,a
-605,Malick,Yalcouyé,Yalcouyé,5,i
-614,Jaouen,Hadjam,Hadjam,5,a
-624,Amario,Cozier-Duberry,Cozier-Duberry,5,u
-639,José María,Andrés Baixauli,Andrés,5,s
-652,Femi,Azeez,Azeez,5,a
-658,Younes,Ibrahim,Ibrahim,5,a
-28,Emiliano,Martínez Romero,Martinez,6,a
-40,Morgan,Rogers,Rogers,6,a
-101,Jordan,Henderson,Henderson,6,a
-136,Danny,Welbeck,Welbeck,6,a
-140,Robert,Lynch Sánchez,Sánchez,6,u
-141,Filip,Jörgensen,Jörgensen,6,u
-142,Reece,James,James,6,i
-143,Trevoh,Chalobah,Chalobah,6,u
-144,Malo,Gusto,Gusto,6,a
-145,Wesley,Fofana,Fofana,6,a
-146,Benoît,Badiashile Mukinayi,B.Badiashile,6,u
-148,Jorrel,Hato,Hato,6,i
-149,Levi,Samuels Colwill,Colwill,6,a
-150,Mamadou,Sarr,M.Sarr,6,u
-151,Josh,Acheampong,Acheampong,6,a
-152,Marco,Palestra,Palestra,6,a
-154,Cole,Palmer,Palmer,6,a
-156,Pedro,Lomba Neto,Neto,6,a
-157,Estêvão,Almeida de Oliveira Gonçalves,Estêvão,6,a
-158,Jamie,Bynoe-Gittens,Gittens,6,a
-159,Moisés,Caicedo Corozo,Caicedo,6,a
-161,Roméo,Lavia,Lavia,6,a
-163,Dário,Luís Essugo,D.Essugo,6,u
-164,Geovany,Quenda,Quenda,6,a
-165,João Pedro,Junqueira de Jesus,João Pedro,6,i
-168,Marc,Guiu Paz,Marc Guiu,6,u
-169,Shumaira,Mheuka,Mheuka,6,a
-170,Emmanuel,Emegha,Emegha,6,a
-200,Maxence,Lacroix,Lacroix,6,i
-560,Mike,Penders,Penders,6,a
-561,Aaron,Anselmino,Anselmino,6,i
-568,Valentín,Barco,Barco,6,a
-583,Pep,Chavarría,Chavarria,6,a
-662,Mahdi,Nicoll-Jazuli,Nicoll-Jazuli,6,a
-669,Teddy,Sharman-Lowe,Sharman-Lowe,6,a
-670,Olutayo,Subuloye,Subuloye,6,a
-91,Ethan,Pinnock,Pinnock,7,a
-104,Frank,Onyeka,Onyeka,7,a
-110,Carl,Rushworth,Rushworth,7,a
-171,Oliver,Dovin,Dovin,7,u
-172,Ben,Wilson,Wilson,7,a
-173,Bobby,Thomas,Thomas,7,a
-174,Liam,Kitching,Kitching,7,u
-175,Milan,van Ewijk,van Ewijk,7,a
-176,Jay,Dasilva,Dasilva,7,a
-177,Kaine,Kesler-Hayden,Kesler-Hayden,7,a
-178,Jake,Bidwell,Bidwell,7,a
-179,Joel,Latibeaudiere,Latibeaudiere,7,a
-180,Luke,Woolfenden,Woolfenden,7,i
-181,Miguel,Brau,Brau,7,u
-182,Aurèle,Amenda,Amenda,7,i
-183,Jack,Rudoni,Rudoni,7,a
-184,Matt,Grimes,Grimes,7,a
-185,Tatsuhiro,Sakamoto,Sakamoto,7,a
-186,Ephron,Mason-Clark,Mason-Clark,7,a
-187,Josh,Eccles,Eccles,7,i
-188,Victor,Torp,Torp,7,a
-189,George,Shepherd,Shepherd,7,a
-190,Loum,Tchaouna,Tchaouna,7,a
-191,Raphael,Borges Rodrigues,Borges Rodrigues,7,u
-192,Kai,Andrews,Andrews,7,u
-193,Haji,Wright,Wright,7,i
-194,Brandon,Thomas-Asante,Thomas-Asante,7,a
-195,Ellis,Simms,Simms,7,a
-196,Jahnoah,Markelo,Markelo,7,u
-197,Norman,Bassette,Bassette,7,u
-492,Taiwo,Awoniyi,Awoniyi,7,i
-575,Caleb,Yirenkyi,Yirenkyi,7,d
-584,Gustavo,Hamer,Hamer,7,a
-599,Sidiki,Cherif,Cherif,7,a
-623,Dan,Bentley,Bentley,7,a
-655,Yann,Gboho,Gboho,7,a
-656,Stephen,Mfuni,Mfuni,7,a
-42,Evann,Guessand,Guessand,8,a
-153,Axel,Disasi,Disasi,8,a
-198,Dean,Henderson,Henderson,8,a
-199,Walter,Benítez,Benitez,8,a
-202,Chris,Richards,Richards,8,a
-203,Jaydee,Canvot,Canvot,8,a
-204,Tyrick,Mitchell,Mitchell,8,d
-205,Borna,Sosa,Sosa,8,u
-206,Chadi,Riad Dnanou,Chadi Riad,8,i
-207,Oscar,Mingueza,Mingueza,8,a
-208,Ismaïla,Sarr,Sarr,8,i
-210,Adam,Wharton,Wharton,8,a
-211,Yéremy,Pino Santos,Yeremy,8,a
-212,Will,Hughes,Hughes,8,a
-213,Jefferson,Lerma Solís,Lerma,8,a
-214,Daichi,Kamada,Kamada,8,a
-215,Justin,Devenny,Devenny,8,u
-216,Romain,Esse,Esse,8,u
-217,Matheus,França de Oliveira,M.França,8,u
-218,Cheick,Doucouré,Doucouré,8,a
-219,Jesurun,Rak-Sakyi,J.Rak-Sakyi,8,u
-220,Rio,Cardines,Cardines,8,u
-221,Joél,Drakes-Thomas,Drakes-Thomas,8,a
-222,Jørgen,Strand Larsen,Strand Larsen,8,a
-223,Jean-Philippe,Mateta,Mateta,8,a
-224,Eddie,Nketiah,Nketiah,8,a
-225,Christantus,Uche,Uche,8,u
-241,Dwight,McNeil,McNeil,8,a
-555,Remi,Matthews,Matthews,8,a
-577,Takehiro,Tomiyasu,Tomiyasu,8,d
-588,Anan,Khalaili,Khalaili,8,a
-595,Zavier,Gozo,Gozo,8,a
-633,Honest,Ahanor,Ahanor,8,a
-643,Ben,Chilwell,Chilwell,8,a
-644,Quinten,Timber,Timber,8,a
-647,Darío,Osorio,Osorio,8,a
-21,Christian,Nørgaard,Nørgaard,9,i
-209,Brennan,Johnson,Johnson,9,a
-226,Jordan,Pickford,Pickford,9,a
-227,Mark,Travers,Travers,9,a
-228,Tom,King,King,9,a
-229,James,Tarkowski,Tarkowski,9,s
-230,Jarrad,Branthwaite,Branthwaite,9,a
-231,Michael,Keane,Keane,9,a
-232,Jake,O'Brien,O'Brien,9,a
-233,Vitalii,Mykolenko,Mykolenko,9,a
-234,Nathan,Patterson,Patterson,9,u
-235,Adam,Aznou,Aznou,9,u
-236,Kiernan,Dewsbury-Hall,Dewsbury-Hall,9,a
-238,Jack,Grealish,Grealish,9,a
-239,James,Garner,Garner,9,a
-242,Tyrique,George,George,9,a
-243,Carlos,Alcaraz Durán,Alcaraz,9,a
-244,Harrison,Armstrong,Armstrong,9,a
-245,Tyler,Dibling,Dibling,9,a
-246,Merlin,Röhl,Röhl,9,a
-247,Hayden,Hackney,Hackney,9,a
-248,Norberto Bercique,Gomes Betuncal,Beto,9,u
-249,Thierno,Barry,Barry,9,a
-649,Ainsley,Maitland-Niles,Maitland-Niles,9,a
-654,Braiden,Graham,Graham,9,a
-676,George,Pickford,G. Pickford,9,a
-250,Bernd,Leno,Leno,10,a
-251,Benjamin,Lecomte,Lecomte,10,i
-252,Alfie,McNally,McNally,10,u
-253,Joachim,Andersen,Andersen,10,i
-254,Antonee,Robinson,Robinson,10,a
-255,Jorge,Cuenca Barreno,J.Cuenca,10,a
-256,Kenny,Tete,Tete,10,a
-257,Calvin,Bassey,Bassey,10,a
-258,Timothy,Castagne,Castagne,10,a
-261,Alex,Iwobi,Iwobi,10,a
-262,Emile,Smith Rowe,Smith Rowe,10,i
-263,Kevin,Santos Lopes de Macedo,Kevin,10,a
-264,Oscar,Bobb,Bobb,10,i
-265,Sander,Berge,Berge,10,a
-266,Tom,Cairney,Cairney,10,a
-268,Josh,King,King,10,a
-269,Ryan,Sessegnon,Sessegnon,10,a
-270,Harrison,Reed,Reed,10,a
-271,Rodrigo,Muniz Carvalho,Muniz,10,a
-272,Jonah,Kusi-Asare,Kusi-Asare,10,a
-569,Gonzalo,García,Gonzalo,10,a
-570,César,Palacios,Palacios,10,a
-580,Shea,Charles,Charles,10,a
-610,Luc,De Fougerolles,De Fougerolles,10,u
-626,Macaulay,Zepa,Zepa,10,a
-635,Hugo,Larsson,Larsson,10,a
-636,Manuel Ángel,Morán Ibáñez,Ángel,10,a
-650,David,Affengruber,Affengruber,10,a
-674,Dino,Kaiser,Kaiser,10,a
-240,Tim,Iroegbunam,Iroegbunam,11,i
-273,Dillon,Phillips,Phillips,11,a
-274,Jack,Butland,Butland,11,a
-275,Harvey,Cartwright,Cartwright,11,u
-276,Thimothée,Lo-Tutala,Lo-Tutala,11,u
-277,John,Egan,Egan,11,a
-278,Charlie,Hughes,Hughes,11,a
-279,Semi,Ajayi,Ajayi,11,a
-280,Lewie,Coyle,Coyle,11,a
-281,Cody,Drameh,Drameh,11,u
-282,Ryan,Giles,Giles,11,a
-283,Matty,Jacob,Jacob,11,u
-284,Cathal,McCarthy,McCarthy,11,a
-285,Paddy,McNair,McNair,11,a
-286,Mohamed,Belloumi,Belloumi,11,a
-287,Liam,Millar,Millar,11,u
-288,Kieran,Dowell,Dowell,11,a
-289,Matt,Crooks,Crooks,11,a
-290,Regan,Slater,Slater,11,a
-291,Eliot,Matazo,Matazo,11,i
-292,Abdülkadir,Ömür,Ömür,11,a
-293,Abu,Kamara,Kamara,11,u
-294,Óscar,Zambrano,Zambrano,11,a
-295,Oli,McBurnie,McBurnie,11,a
-296,David,Akintola,Akintola,11,u
-297,Darko,Gyabi,Gyabi,11,d
-298,Enis,Destan,Destan,11,u
-299,Mason,Burstow,Burstow,11,u
-340,Joe,Gelhardt,Gelhardt,11,i
-556,Matt,Targett,Targett,11,i
-563,Hidemasa,Morita,Morita,11,i
-572,Konstantinos,Tzolakis,Tzolakis,11,a
-574,Jens,Hjertø-Dahl,Hjertø-Dahl,11,a
-576,Elliot,Stroud,Stroud,11,d
-585,Lucas,Herrington,Herrington,11,a
-586,Nobel,Mendy,Mendy,11,a
-589,Lucas,Gourna-Douath,Gourna-Douath,11,a
-617,Mohamed-Ali,Cho,Cho,11,a
-632,Ilyas,Ansah,Ansah,11,a
-637,Robinio,Vaz,Vaz,11,a
-638,Brooke,Norton-Cuffy,Norton-Cuffy,11,a
-642,Sorba,Thomas,Thomas,11,a
-645,Christos,Mouzakitis,Mouzakitis,11,a
-259,Issa,Diop,Diop,12,a
-267,Saša,Lukić,Lukić,12,a
-300,Christian,Walton,Walton,12,a
-301,Alex,Palmer,Palmer,12,a
-302,David,Button,Button,12,a
-303,Cédric,Kipré,Kipré,12,a
-304,Dara,O'Shea,O'Shea,12,a
-305,Leif,Davis,Davis,12,a
-306,Jacob,Greaves,Greaves,12,a
-307,Ben,Johnson,Johnson,12,u
-308,Darnell,Furlong,Furlong,12,d
-309,Marcelino,Núñez,Núñez,12,a
-310,Azor,Matusiwa,Matusiwa,12,a
-311,Wes,Burns,Burns,12,u
-312,Jack,Taylor,Taylor,12,a
-313,Jack,Clarke,Clarke,12,a
-314,Chiedozie,Ogbene,Ogbene,12,u
-315,Abdul,Fatawu,Fatawu,12,a
-316,Emersonn,Correia da Silva,Emersonn,12,a
-317,George,Hirst,Hirst,12,u
-318,Jaden,Philogene,Philogene,12,a
-319,Sam,Szmodics,Szmodics,12,u
-320,Chuba,Akpom,Akpom,12,a
-321,Sindre,Walle Egeli,Walle Egeli,12,a
-322,Ali,Al-Hamadi,Al-Hamadi,12,u
-323,Kasey,McAteer,McAteer,12,a
-324,Anis,Mehmeti,Mehmeti,12,a
-554,Kayne,van Oevelen,Van Oevelen,12,u
-562,Daizen,Maeda,Maeda,12,a
-564,Kjell,Scherpen,Scherpen,12,a
-571,Florentino Ibrain,Morris Luís,Florentino,12,a
-591,Julio,Enciso,Enciso,12,a
-592,Abdoul,Ouattara,Ouattara,12,a
-602,Cameron,Humphreys,Humphreys,12,u
-619,Exequiel,Palacios,Palacios,12,i
-640,Zian,Flemming,Flemming,12,a
-260,Harry,Wilson,Wilson,13,a
-326,Lucas Estella,Perri,Perri,13,u
-327,Jaka,Bijol,Bijol,13,a
-329,Joe,Rodon,Rodon,13,a
-330,Jayden,Bogle,Bogle,13,a
-331,Gabriel,Gudmundsson,Gudmundsson,13,a
-332,James,Justin,Justin,13,a
-333,Sebastiaan,Bornauw,Bornauw,13,u
-334,Tarik,Muharemović,Muharemović,13,a
-335,Anton,Stach,Stach,13,a
-336,Noah,Okafor,Okafor,13,d
-337,Brenden,Aaronson,Aaronson,13,a
-338,Ethan,Ampadu,Ampadu,13,a
-339,Sean,Longstaff,Longstaff,13,a
-341,Wilfried,Gnonto,Gnonto,13,u
-342,Jack,Harrison,Harrison,13,u
-343,Daniel,James,James,13,i
-344,Ilia,Gruev,Gruev,13,a
-345,Tanaka,Ao,Tanaka,13,a
-346,Dominic,Calvert-Lewin,Calvert-Lewin,13,a
-347,Lukas,Nmecha,Nmecha,13,a
-348,Joël,Piroe,Piroe,13,u
-349,Mateo,Joseph Fernández-Regatillo,Mateo Joseph,13,i
-385,James,Trafford,Trafford,13,a
-598,Nico,Elvedi,Elvedi,13,a
-603,Jayden,Lienou,Lienou,13,a
-604,Alfie,Cresswell,Cresswell,13,a
-625,Alex,Cairns,Cairns,13,a
-629,Michael,Zetterer,Zetterer,13,a
-641,Melvin,Bard,Bard,13,a
-648,Jean-Mattéo,Bahoya,Bahoya,13,a
-350,Alisson,Becker,A.Becker,14,a
-351,Giorgi,Mamardashvili,Mamardashvili,14,a
-352,Freddie,Woodman,Woodman,14,a
-353,Armin,Pecsi,Pecsi,14,u
-354,Vitezslav,Jaros,Jaros,14,i
-355,Harvey,Davies,Davies,14,a
-356,Virgil,van Dijk,Virgil,14,a
-357,Jeremie,Frimpong,Frimpong,14,d
-358,Milos,Kerkez,Kerkez,14,a
-359,Joe,Gomez,Gomez,14,a
-360,Conor,Bradley,Bradley,14,i
-361,Wellity,Lucky,Lucky,14,a
-362,Jeremy,Jacquet,Jacquet,14,a
-363,Giovanni,Leoni,Leoni,14,i
-364,Kostas,Tsimikas,Tsimikas,14,a
-365,Calvin,Ramsay,Ramsay,14,u
-366,Florian,Wirtz,Wirtz,14,a
-367,Cody,Gakpo,Gakpo,14,i
-368,Dominik,Szoboszlai,Szoboszlai,14,a
-369,Rio,Ngumoha,Ngumoha,14,a
-370,Federico,Chiesa,Chiesa,14,a
-371,Ryan,Gravenberch,Gravenberch,14,i
-372,Alexis,Mac Allister,Mac Allister,14,s
-373,Curtis,Jones,C.Jones,14,u
-374,Endo,Wataru,Endo,14,a
-375,Trey,Nyoni,Nyoni,14,a
-376,Stefan,Bajčetić Maquieira,Bajcetic,14,u
-377,Victor,Munoz,Munoz,14,a
-378,James,McConnell,McConnell,14,a
-379,Alexander,Isak,Isak,14,a
-380,Hugo,Ekitiké,Ekitiké,14,i
-381,Lewis,Koumas,Koumas,14,a
-382,Jayden,Danns,Danns,14,a
-383,Harvey,Elliott,Elliott,14,u
-579,Ronald,Araujo,Araujo,14,a
-627,Bradley,Barcola,Barcola,14,s
-678,Luke,Chambers,Chambers,14,a
-155,Enzo,Fernández,Enzo,15,a
-237,Iliman,Ndiaye,Ndiaye,15,a
-384,Gianluigi,Donnarumma,Donnarumma,15,a
-386,Marcus,Bettinelli,Bettinelli,15,a
-387,Nico,O'Reilly,O'Reilly,15,a
-388,Marc,Guéhi,Guéhi,15,a
-389,Matheus,Nunes,Matheus N.,15,a
-390,Rúben,dos Santos Gato Alves Dias,Rúben,15,a
-391,Joško,Gvardiol,Gvardiol,15,a
-392,Rayan,Aït-Nouri,Aït-Nouri,15,a
-393,Abdukodir,Khusanov,Khusanov,15,a
-394,Max,Alleyne,Alleyne,15,u
-395,Rico,Lewis,Lewis,15,a
-396,Vitor,de Oliveira Nunes dos Reis,Vitor Reis,15,a
-397,Antoine,Semenyo,Semenyo,15,a
-398,Phil,Foden,Foden,15,a
-399,Rayan,Cherki,Cherki,15,a
-400,Jérémy,Doku,Doku,15,a
-402,Rodrigo 'Rodri',Hernandez Cascante,Rodrigo,15,u
-404,Tijjani,Reijnders,Reijnders,15,u
-406,Mateo,Kovačić,Kovačić,15,d
-407,Claudio,Echeverri,Echeverri,15,u
-408,Kalvin,Phillips,Phillips,15,u
-409,Divine,Mukasa,Mukasa,15,u
-410,Jeremy,Monga,Monga,15,u
-411,Erling,Haaland,Haaland,15,a
-481,Elliot,Anderson,Anderson,15,a
-587,Gerónimo,Rulli,Rulli,15,a
-616,Ayyoub,Bouaddi,Bouaddi,15,a
-621,Ryan,McAidoo,McAidoo,15,a
-622,Kaden,Braithwaite,Braithwaite,15,a
-628,Allan,Andrade Elias,Allan,15,a
-653,Floyd,Samba,Samba,15,a
-43,Youri,Tielemans,Tielemans,16,a
-131,Carlos,Baleba,Baleba,16,i
-162,Andrey,Nascimento dos Santos,Andrey Santos,16,a
-325,Karl,Darlow,Darlow,16,a
-412,Senne,Lammens,Lammens,16,a
-413,Altay,Bayındır,Bayindir,16,u
-414,Tom,Heaton,Heaton,16,a
-415,Patrick,Dorgu,Dorgu,16,a
-416,Matthijs,de Ligt,De Ligt,16,a
-417,Diogo,Dalot Teixeira,Dalot,16,a
-418,Harry,Maguire,Maguire,16,d
-419,Lisandro,Martínez,Martinez,16,a
-420,Leny,Yoro,Yoro,16,d
-421,Ayden,Heaven,Heaven,16,a
-422,Noussair,Mazraoui,Mazraoui,16,a
-423,Luke,Shaw,Shaw,16,d
-424,Harry,Amass,Amass,16,a
-425,Tyler,Fredricson,Fredricson,16,u
-426,Bruno,Borges Fernandes,B.Fernandes,16,a
-427,Bryan,Mbeumo,Mbeumo,16,a
-428,Matheus,Santos Carneiro da Cunha,Cunha,16,a
-429,Marcus,Rashford,Rashford,16,i
-430,Mason,Mount,Mount,16,a
-431,Amad,Diallo,Amad,16,a
-432,Kobbie,Mainoo,Mainoo,16,a
-433,Manuel,Ugarte Ribeiro,Ugarte,16,i
-434,Jack,Fletcher,J.Fletcher,16,a
-435,Shea,Lacey,Lacey,16,a
-436,Toby,Collyer,Collyer,16,u
-437,Bendito,Mantato,Bendito Mantato,16,a
-438,Tyler,Fletcher,Fletcher,16,a
-439,Benjamin,Sesko,Šeško,16,i
-440,Joshua,Zirkzee,Zirkzee,16,a
-441,Chido,Obi,Obi,16,u
-405,Nico,González Iglesias,N.Gonzalez,17,a
-442,Nick,Pope,Pope,17,a
-443,Mark,Gillespie,Gillespie,17,a
-444,Ewen,Jaouen,Jaouen,17,i
-445,Malick,Thiaw,Thiaw,17,a
-446,Fabian,Schär,Schär,17,a
-447,Sven,Botman,Botman,17,a
-448,Dan,Burn,Burn,17,a
-449,Lewis,Hall,Hall,17,a
-450,Tino,Livramento,Livramento,17,a
-451,Alex,Murphy,A.Murphy,17,u
-453,Harvey,Barnes,Barnes,17,a
-454,Anthony,Elanga,Elanga,17,a
-456,Jacob,Ramsey,J.Ramsey,17,a
-457,Jacob,Murphy,J.Murphy,17,a
-458,Joelinton Cássio,Apolinário de Lira,Joelinton,17,d
-459,Lewis,Miley,L.Miley,17,a
-460,Joe,Willock,Willock,17,a
-461,Bazoumana,Touré,Touré,17,a
-462,Sean,Steur,Steur,17,d
-463,Nick,Woltemade,Woltemade,17,u
-464,Yoane,Wissa,Wissa,17,a
-465,William,Osula,Osula,17,a
-466,Sean,Neave,Neave,17,u
-559,Aladji,Bamba,Bamba,17,a
-567,Lukás,Hornícek,Horníček,17,a
-593,Amar,Dedic,Dedić,17,a
-609,Leo,Shahar,Shahar,17,u
-634,Matias,Fernandez-Pardo,Fernandez-Pardo,17,d
-659,Mason,Miley,Miley,17,a
-663,Miodrag,Pivas,Pivas,17,a
-664,Vakhtang,Salia,Salia,17,a
-665,Michael,Mills,Mills,17,a
-666,Kyran,Thompson,Thompson,17,a
-167,Liam,Delap,Delap,18,a
-201,Daniel,Muñoz Mejía,Muñoz,18,a
-467,Matz,Sels,Sels,18,a
-468,John Victor,Maciel Furtado,John,18,a
-469,Neco,Williams,N.Williams,18,a
-470,Felipe,Rodrigues da Silva,Morato,18,u
-471,Nikola,Milenković,Milenković,18,a
-472,Murillo,Costa dos Santos,Murillo,18,a
-473,Ola,Aina,Aina,18,a
-474,Jair,Paula da Cunha Filho,Jair Cunha,18,a
-475,Nicolò,Savona,Savona,18,i
-476,Omar,Richards,O.Richards,18,a
-477,Zach,Abbott,Abbott,18,u
-478,Luca,Netz,Netz,18,a
-479,Tyler,Bindon,Bindon,18,u
-480,Morgan,Gibbs-White,Gibbs-White,18,a
-482,Callum,Hudson-Odoi,Hudson-Odoi,18,a
-483,Dan,Ndoye,Ndoye,18,a
-484,Omari,Hutchinson,Hutchinson,18,u
-485,Dilane,Bakwa,Bakwa,18,u
-486,James,McAtee,McAtee,18,i
-487,Nicolás,Domínguez,Dominguez,18,i
-488,Ibrahim,Sangaré,I.Sangaré,18,a
-489,Ryan,Yates,Yates,18,a
-490,Chris,Wood,Wood,18,a
-491,Igor Jesus,Maciel da Cruz,Igor Jesus,18,a
-493,Arnaud,Kalimuendo,Kalimuendo,18,a
-558,Xaver,Schlager,Schlager,18,a
-581,Ousmane,Diomande,Diomande,18,a
-590,Steven,Benda,Benda,18,a
-679,Grady,McDonnell,McDonnell,18,a
-112,Jan Paul,van Hecke,Van Hecke,19,a
-147,Tosin,Adarabioyo,Tosin,19,a
-401,Omar,Marmoush,Marmoush,19,a
-403,Sávio,Moreira de Oliveira,Sávio,19,i
-455,Sandro,Tonali,Tonali,19,a
-494,Guglielmo,Vicario,Vicario,19,u
-495,Brandon,Austin,Austin,19,a
-496,Antonín,Kinský,Kinsky,19,a
-497,Martin,Dubravka,Dubravka,19,a
-498,Marcos,Senesi Barón,Senesi,19,a
-499,Pedro,Porro Sauceda,Pedro Porro,19,a
-500,Cristian,Romero,Romero,19,u
-502,Andrew,Robertson,Robertson,19,a
-503,Micky,van de Ven,Van de Ven,19,a
-505,Djed,Spence,Spence,19,u
-506,Destiny,Udogie,Udogie,19,a
-507,Ashley,Phillips,Phillips,19,u
-508,Ben,Davies,Davies,19,a
-509,Jun'ai,Byfield,Byfield,19,a
-510,James,Rowswell,Rowswell,19,a
-511,João Victor,de Souza Menezes,Souza,19,u
-512,Mohammed,Kudus,Kudus,19,a
-513,Xavi,Simons,Xavi,19,i
-514,Mathys,Tel,Tel,19,i
-515,James,Maddison,Maddison,19,a
-516,Rodrigo,Bentancur,Bentancur,19,a
-517,Wilson,Odobert,Odobert,19,i
-518,Pape Matar,Sarr,P.M.Sarr,19,u
-519,Conor,Gallagher,Gallagher,19,a
-520,Lucas,Bergvall,Bergvall,19,a
-521,Dejan,Kulusevski,Kulusevski,19,a
-522,Archie,Gray,Gray,19,a
-523,Mikey,Moore,Moore,19,u
-524,Callum,Olusesi,Olusesi,19,a
-525,Mateus,Fernandes,Fernandes,19,a
-526,Dominic,Solanke-Mitchell,Solanke,19,a
-527,Richarlison,de Andrade,Richarlison,19,u
-528,Dane,Scarlett,Scarlett,19,u
-578,Mykhailo,Mudryk,Mudryk,19,i
-601,Luca,Williams-Barnett,Williams-Barnett,19,a
-671,Luca,Gunter,Gunter,19,a
-501,Kevin,Danso,Danso,20,a
-529,Robin,Roefs,Roefs,20,a
-530,Anthony,Patterson,Patterson,20,u
-531,Melker,Ellborg,Ellborg,20,a
-532,Daniel,Ballard,Ballard,20,i
-533,Nordi,Mukiele,Mukiele,20,d
-534,Trai,Hume,Hume,20,a
-535,Omar,Alderete,Alderete,20,d
-536,Reinildo,Mandava,Reinildo,20,a
-537,Jenson,Seelt,Seelt,20,u
-538,Leo Fuhr,Hjelde,Hjelde,20,u
-539,Luke,O'Nien,O'Nien,20,a
-540,Arthur,Masuaku,Masuaku,20,u
-541,Thomas,Meunier,Meunier,20,s
-542,Enzo,Le Fée,E.Le Fée,20,i
-543,Habib,Diarra,Diarra,20,d
-544,Granit,Xhaka,Xhaka,20,i
-545,Noah,Sadiki,Sadiki,20,a
-546,Simon,Adingra,Adingra,20,u
-547,Romaine,Mundle,Mundle,20,i
-548,Chris,Rigg,Rigg,20,a
-549,Chemsdine,Talbi,Talbi,20,a
-550,Djiamgone Jocelin Ta,Bi,Jocelin.T,20,a
-551,Nilson,Angulo,N.Angulo,20,a
-552,Brian,Brobbey,Brobbey,20,d
-553,Wilson,Isidor,Isidor,20,a
-612,Dayann,Méthalie,Methalie,20,a
-613,Jules,Ahoka,Ahoka,20,a
-646,Malick,Fofana,Fofana,20,a
-651,Juan,Angulo,J.Angulo,20,a
-668,Tymur,Tutierov,Tutierov,20,a
-673,Alan,Browne,Browne,20,a
-675,Tom,Proctor,Proctor,20,a
-677,Jenson,Jones,Jones,20,a
+id,first_name,second_name,web_name,team,status,element_type,news,chance_next,chance_this,now_cost
+1,David,Raya Martín,Raya,1,a,GKP,,100,100,62
+2,Kepa,Arrizabalaga Revuelta,Arrizabalaga,1,a,GKP,,,,49
+3,Illan,Meslier,Meslier,1,a,GKP,,,,49
+4,Gabriel,dos Santos Magalhães,Gabriel,1,a,DEF,,,,82
+5,Jurriën,Timber,J.Timber,1,a,DEF,,100,100,65
+6,William,Saliba,Saliba,1,a,DEF,,100,100,59
+7,Myles,Lewis-Skelly,Lewis-Skelly,1,a,MID,,,,52
+8,Riccardo,Calafiori,Calafiori,1,a,DEF,,100,100,57
+9,Piero,Hincapié,Hincapie,1,a,DEF,,100,100,52
+10,Benjamin,White,White,1,a,DEF,,100,100,53
+11,Cristhian,Mosquera,Mosquera,1,a,DEF,,100,100,51
+12,Bukayo,Saka,Saka,1,i,MID,Thigh injury - Expected back 20 Dec,0,0,94
+13,Declan,Rice,Rice,1,a,MID,,100,100,74
+14,Eberechi,Eze,Eze,1,a,MID,,,,62
+15,Martin,Ødegaard,Ødegaard,1,a,MID,,,,66
+16,Noni,Madueke,Madueke,1,a,MID,,100,100,62
+17,Mikel,Merino Zazón,Merino,1,a,MID,,,,56
+18,Gabriel,Martinelli Silva,Martinelli,1,u,MID,Has joined Al Hilal permanently,0,0,63
+19,Martín,Zubimendi Ibáñez,Zubimendi,1,i,MID,Hamstring injury - Expected back 13 Dec,0,0,52
+20,Max,Dowman,Dowman,1,a,MID,,100,100,52
+22,Ethan,Nwaneri,Nwaneri,1,u,MID,Has joined Borussia Dortmund on loan for the rest of the season,0,0,54
+23,Fábio,Ferreira Vieira,Fábio Vieira,1,u,MID,Has joined Hamburger SV permanently,0,0,55
+24,Reiss,Nelson,Nelson,1,u,MID,has departed the club as a free agent.,0,0,55
+25,Viktor,Gyökeres,Gyökeres,1,a,FWD,,,,69
+26,Kai,Havertz,Havertz,1,a,FWD,,100,100,74
+27,Gabriel,Fernando de Jesus,G.Jesus,1,u,FWD,Has joined FC Barcelona permanently,0,0,59
+31,Ezri,Konsa Ngoyo,Konsa,1,a,DEF,,100,100,48
+452,Bruno,Guimarães Rodriguez Moura,Bruno G.,1,a,MID,,100,100,67
+557,Christos,Tzolis,Tzolis,1,a,MID,,100,100,60
+29,Marco,Bizot,M.Bizot,2,a,GKP,,100,100,45
+30,Lucas,Digne,Digne,2,u,DEF,Has joined Paris Saint-Germain permanently,0,0,45
+32,Matty,Cash,Cash,2,a,DEF,,100,100,43
+33,Tyrone,Mings,Mings,2,a,DEF,,,,45
+34,Pau,Torres,Pau,2,a,DEF,,100,100,44
+35,Lamare,Bogarde,Bogarde,2,a,MID,,,,48
+36,Ian,Maatsen,Maatsen,2,a,DEF,,100,100,44
+37,Victor,Lindelöf,Lindelöf,2,a,DEF,,100,100,45
+38,Andrés,García,A.García,2,u,DEF,Has joined Getafe on loan for the rest of the season,0,0,40
+39,Kosta,Nedeljkovic,Nedeljkovic,2,u,DEF,Has joined Rangers on loan for the rest of the season,0,0,40
+41,Emiliano,Buendía Stati,Buendía,2,a,MID,,,,57
+44,Leon,Bailey,Bailey,2,u,MID,Has joined Olympiakos permanently,0,0,54
+45,John,McGinn,McGinn,2,a,MID,,,,55
+46,Ross,Barkley,Barkley,2,a,MID,,100,100,49
+47,Boubacar,Kamara,Kamara,2,a,MID,,100,100,50
+48,Amadou,Onana,Onana,2,i,MID,Knee injury - Unknown return date,0,0,49
+49,Samuel,Iling-Junior,Iling Jr,2,u,MID,Has joined Bolton Wanderers on loan for the rest of the season,0,0,50
+50,Bradley,Burrowes,Burrowes,2,a,MID,,,,43
+51,George,Hemmings,George Hemmings,2,a,MID,,100,100,43
+52,Alysson Edward Franco,da Rocha dos Santos,Alysson,2,a,MID,,100,100,50
+53,Johan,Manzambi,Manzambi,2,a,MID,,100,100,63
+54,Joao,Gomes,Gomes,2,a,MID,,100,100,55
+55,Ollie,Watkins,Watkins,2,u,FWD,Has joined Al Hilal permanently,0,0,78
+56,Tammy,Abraham,Abraham,2,a,FWD,,100,100,55
+160,Alejandro,Garnacho Ferreyra,Garnacho,2,a,MID,,,,56
+166,Nicolas,Jackson,N.Jackson,2,a,FWD,,,,72
+582,Brian,Madjo,Madjo,2,a,FWD,,100,100,53
+596,Matteo,Ruggeri,Ruggeri,2,i,DEF,Hamstring injury - Expected back 13 Dec,0,0,43
+597,Zion,Suzuki,Suzuki,2,a,GKP,,,,51
+606,Triston,Rowe,Rowe,2,a,DEF,,,,40
+607,Luka,Lynch,Lynch,2,u,MID,Has joined Oxford United on loan until January,0,0,45
+611,Aaron,Wan-Bissaka,Wan-Bissaka,2,a,DEF,,100,100,45
+618,Leon,Goretzka,Goretzka,2,a,MID,,100,100,59
+630,Taylor,Harwood-Bellis,Harwood-Bellis,2,a,DEF,,,,45
+631,Ibrahim,Mbaye,Mbaye,2,a,MID,,,,60
+667,James,Wright,Wright,2,a,GKP,,,,40
+672,Modou Kéba,Cissé,Cissé,2,a,DEF,,,,45
+57,Đorđe,Petrović,Petrović,3,a,GKP,,,,45
+58,Fraser,Forster,Forster,3,a,GKP,,,,39
+59,Will,Dennis,Dennis,3,u,GKP,Has joined MK Dons permanently,0,0,40
+60,James,Hill,Hill,3,a,DEF,,,,58
+61,Adrien,Truffert,Truffert,3,a,DEF,,,,54
+62,Bafodé,Diakité,Diakité,3,a,DEF,,,,49
+63,Veljko,Milosavljevic,Milosavljević,3,a,DEF,,100,100,49
+64,Adam,Smith,Smith,3,a,DEF,,,,45
+65,Julián,Araujo Zúñiga,J.Araujo,3,i,DEF,Thigh injury - Unknown return date,0,0,44
+66,Julio,Soler Barreto,Soler,3,a,DEF,,100,100,40
+67,Rayan Vitor,Simplício Rocha,Rayan,3,a,MID,,,,63
+68,Marcus,Tavernier,Tavernier,3,a,MID,,,,70
+69,Alex,Scott,Scott,3,a,MID,,100,100,59
+70,Justin,Kluivert,Kluivert,3,a,MID,,100,100,59
+71,Lewis,Cook,Cook,3,a,MID,,,,49
+72,Ben,Gannon-Doak,Gannon-Doak,3,a,MID,,100,100,47
+73,Tyler,Adams,Adams,3,a,MID,,100,100,50
+74,David,Brooks,Brooks,3,a,MID,,100,100,49
+75,Ryan,Christie,Christie,3,a,MID,,100,100,50
+76,Alex,Tóth,Tóth.A,3,i,MID,Hamstring injury - Unknown return date,0,0,48
+77,Amine,Adli,Adli,3,a,MID,,100,100,48
+78,Junior,Kroupi,Kroupi.Jr,3,a,MID,,100,100,73
+79,Francisco Evanilson,de Lima Barbosa,Evanilson,3,a,FWD,,,,68
+80,Enes,Ünal,Enes Ünal,3,u,FWD,Has joined Getafe permanently,0,0,55
+81,Álvaro,Rodríguez,Rodríguez,3,a,FWD,,100,100,60
+566,António João,Pereira de Albuquerque Tavares da Silva,Silva,3,a,DEF,,,,52
+573,Juanlu,Sánchez,Sanchez,3,i,DEF,Ankle injury - Unknown return date,0,0,44
+608,Daniel,Jebbison,Jebbison,3,a,FWD,,,,49
+615,Michele,Di Gregorio,Di Gregorio,3,a,GKP,,,,45
+82,Caoimhín,Kelleher,Kelleher,4,a,GKP,,,,50
+83,Hákon Rafn,Valdimarsson,Valdimarsson,4,a,GKP,,,,44
+84,Nathan,Collins,Collins,4,i,DEF,Knee injury - Expected back 5 Dec,0,0,54
+85,Sepp,van den Berg,Van den Berg,4,a,DEF,,100,100,49
+86,Keane,Lewis-Potter,Lewis-Potter,4,a,MID,,,,55
+87,Kristoffer,Ajer,Ajer,4,a,DEF,,,,46
+88,Michael,Kayode,Kayode,4,a,DEF,,,,45
+89,Rico,Henry,Henry,4,i,DEF,Hip injury - Unknown return date,0,0,43
+90,Aaron,Hickey,Hickey,4,i,DEF,Hamstring injury - Expected back 5 Dec,0,0,44
+92,Kim,Ji-soo,Ji-soo,4,a,DEF,,,,44
+93,Jannik,Schuster,Schuster,4,a,DEF,,100,100,44
+94,Kevin,Schade,Schade,4,a,MID,,100,100,59
+95,Dango,Ouattara,O.Dango,4,a,MID,,,,62
+96,Mikkel,Damsgaard,Damsgaard,4,a,MID,,100,100,52
+97,Mathias,Jensen,Jensen,4,a,MID,,100,100,54
+98,Vitaly,Janelt,Janelt,4,a,MID,,100,100,50
+99,Antoni,Milambo,Milambo,4,i,MID,Lack of match fitness - Expected back 5 Dec,0,0,50
+100,Fábio,Freitas Gouveia Carvalho,Carvalho,4,a,MID,,100,100,50
+102,Yehor,Yarmoliuk,Yarmoliuk,4,a,MID,,100,100,46
+103,Josh,Dasilva,Dasilva,4,a,MID,,100,100,48
+105,Jaidon,Anthony,Anthony,4,a,MID,,,,59
+106,Igor Thiago,Nascimento Rodrigues,Thiago,4,a,FWD,,100,100,77
+107,Kaye,Furo,Furo,4,i,FWD,Unspecified injury - Unknown return date,0,0,44
+108,Callum,Wilson,Wilson,4,i,FWD,Ankle injury - Expected back 5 Dec,0,0,53
+565,Mamadou,Sangaré,M.Sangaré,4,a,MID,,,,53
+620,El Hadji Malick,Diouf,Diouf,4,a,DEF,,,,44
+657,Gustavo,Nunes Fernandes Gomes,Nunes,4,a,MID,,,,45
+660,Benjamin,Fredrick,Fredrick,4,a,DEF,,,,40
+661,Ellery,Balcombe,Balcombe,4,a,GKP,,,,40
+109,Bart,Verbruggen,Verbruggen,5,a,GKP,,,,48
+111,Jason,Steele,Steele,5,a,GKP,,,,39
+113,Ferdi,Kadıoğlu,F.Kadıoğlu,5,a,DEF,,100,100,43
+114,Olivier,Boscagli,Boscagli,5,a,DEF,,100,100,45
+115,Maxim,De Cuyper,De Cuyper,5,a,DEF,,,,57
+116,Lewis,Dunk,Dunk,5,i,DEF,Unspecified injury - Unknown return date,0,0,45
+117,Diego,Coppola,Coppola,5,a,DEF,,,,45
+118,Igor Julio,dos Santos de Paulo,Igor,5,u,DEF,Has joined Burnley permanently,0,0,45
+119,João Pedro,Loureiro da Costa,Costinha,5,a,DEF,,100,100,45
+120,Michael,Svoboda,Svoboda,5,a,DEF,,,,50
+121,Mitoma,Kaoru,Mitoma,5,i,MID,Hamstring injury - Unknown return date,0,0,59
+122,Yankuba,Minteh,Minteh,5,a,MID,,100,100,58
+123,Jack,Hinshelwood,Hinshelwood,5,a,MID,,100,100,59
+124,Pascal,Groß,Groß,5,a,MID,,,,64
+125,Georginio,Rutter,Georginio,5,a,FWD,,100,100,52
+126,Matt,O'Riley,O'Riley,5,i,MID,Ankle injury - Unknown return date,0,0,54
+127,Diego,Gómez Amarilla,Gomez,5,a,MID,,,,51
+128,Facundo,Buonanotte,Buonanotte,5,u,MID,Has joined Elche on loan for the rest of the season,0,0,50
+129,Yasin,Ayari,Ayari,5,a,MID,,100,100,54
+130,Mats,Wieffer,Wieffer,5,a,DEF,,100,100,48
+132,Harry,Howell,Howell,5,u,MID,Has joined Leicester City on loan for the rest of the season,0,0,45
+133,Tom,Watson,Watson,5,u,MID,Has joined Leicester City on loan for the rest of the season,0,0,50
+134,Nehemiah,Oriola,Oriola,5,a,MID,,,,43
+135,Zadok,Yohanna,Yohanna,5,i,MID,Unspecified injury - Unknown return date,0,0,47
+137,Stefanos,Tzimas,Tzimas,5,d,FWD,Lack of match fitness - 25% chance of playing,25,25,54
+138,Charalampos,Kostoulas,Kostoulas,5,a,FWD,,,,55
+139,Evan,Ferguson,Ferguson,5,i,FWD,Ankle injury - Unknown return date,0,0,49
+328,Pascal,Struijk,Struijk,5,a,DEF,,100,100,49
+504,Luka,Vušković,Vuskovic,5,a,DEF,,100,100,54
+594,Promise,David,David,5,a,FWD,,,,59
+600,Ibrahim,Osman,Osman,5,a,MID,,,,49
+605,Malick,Yalcouyé,Yalcouyé,5,i,MID,Unspecified injury - Unknown return date,0,0,43
+614,Jaouen,Hadjam,Hadjam,5,a,DEF,,100,100,45
+624,Amario,Cozier-Duberry,Cozier-Duberry,5,u,MID,Has joined Middlesbrough on loan for the rest of the season,0,0,50
+639,José María,Andrés Baixauli,Andrés,5,s,MID,Suspended until 20 Dec,0,100,55
+652,Femi,Azeez,Azeez,5,a,MID,,100,100,55
+658,Younes,Ibrahim,Ibrahim,5,a,MID,,,,45
+28,Emiliano,Martínez Romero,Martinez,6,a,GKP,,100,100,49
+40,Morgan,Rogers,Rogers,6,a,MID,,,,80
+101,Jordan,Henderson,Henderson,6,a,MID,,100,100,49
+136,Danny,Welbeck,Welbeck,6,a,FWD,,100,100,57
+140,Robert,Lynch Sánchez,Sánchez,6,u,GKP,Has joined Como on loan for the rest of the season,0,0,49
+141,Filip,Jörgensen,Jörgensen,6,u,GKP,Has joined RC Strasbourg on loan for the rest of the season,0,0,50
+142,Reece,James,James,6,i,DEF,Knee injury - Unknown return date,0,0,52
+143,Trevoh,Chalobah,Chalobah,6,u,DEF,Has joined Como permanently,0,0,55
+144,Malo,Gusto,Gusto,6,a,DEF,,100,100,48
+145,Wesley,Fofana,Fofana,6,a,DEF,,100,100,50
+146,Benoît,Badiashile Mukinayi,B.Badiashile,6,u,DEF,Has joined Napoli on loan for the rest of the season,0,0,45
+148,Jorrel,Hato,Hato,6,i,DEF,Back injury - Unknown return date,0,0,44
+149,Levi,Samuels Colwill,Colwill,6,a,DEF,,,,48
+150,Mamadou,Sarr,M.Sarr,6,u,DEF,Has joined Real Sociedad on loan for the rest of the season,0,0,45
+151,Josh,Acheampong,Acheampong,6,a,DEF,,100,100,45
+152,Marco,Palestra,Palestra,6,a,DEF,,100,100,52
+154,Cole,Palmer,Palmer,6,a,MID,,100,100,95
+156,Pedro,Lomba Neto,Neto,6,a,MID,,,,65
+157,Estêvão,Almeida de Oliveira Gonçalves,Estêvão,6,a,MID,,,,63
+158,Jamie,Bynoe-Gittens,Gittens,6,a,MID,,100,100,58
+159,Moisés,Caicedo Corozo,Caicedo,6,a,MID,,100,100,53
+161,Roméo,Lavia,Lavia,6,a,MID,,,,50
+163,Dário,Luís Essugo,D.Essugo,6,u,MID,Has joined RC Strasbourg on loan for the rest of the season,0,0,45
+164,Geovany,Quenda,Quenda,6,a,MID,,100,100,52
+165,João Pedro,Junqueira de Jesus,João Pedro,6,i,FWD,Thigh injury - Unknown return date,0,0,75
+168,Marc,Guiu Paz,Marc Guiu,6,u,FWD,Has joined RB Leipzig permanently,0,0,50
+169,Shumaira,Mheuka,Mheuka,6,a,FWD,,,,45
+170,Emmanuel,Emegha,Emegha,6,a,FWD,,100,100,49
+200,Maxence,Lacroix,Lacroix,6,i,DEF,Hamstring injury - Unknown return date,0,0,58
+560,Mike,Penders,Penders,6,a,GKP,,,,44
+561,Aaron,Anselmino,Anselmino,6,i,DEF,Thigh injury - Unknown return date,0,0,45
+568,Valentín,Barco,Barco,6,a,MID,,,,53
+583,Pep,Chavarría,Chavarria,6,a,DEF,,100,100,49
+662,Mahdi,Nicoll-Jazuli,Nicoll-Jazuli,6,a,MID,,,,45
+669,Teddy,Sharman-Lowe,Sharman-Lowe,6,a,GKP,,,,39
+670,Olutayo,Subuloye,Subuloye,6,a,DEF,,,,40
+91,Ethan,Pinnock,Pinnock,7,a,DEF,,,,45
+104,Frank,Onyeka,Onyeka,7,a,MID,,100,100,48
+110,Carl,Rushworth,Rushworth,7,a,GKP,,,,45
+171,Oliver,Dovin,Dovin,7,u,GKP,not included in squad.,0,0,40
+172,Ben,Wilson,Wilson,7,a,GKP,,,,44
+173,Bobby,Thomas,Thomas,7,a,DEF,,100,100,40
+174,Liam,Kitching,Kitching,7,u,DEF,Has joined Sheffield United on loan for the rest of the season,0,0,40
+175,Milan,van Ewijk,van Ewijk,7,a,DEF,,100,100,39
+176,Jay,Dasilva,Dasilva,7,a,DEF,,,,40
+177,Kaine,Kesler-Hayden,Kesler-Hayden,7,a,DEF,,100,100,39
+178,Jake,Bidwell,Bidwell,7,a,DEF,,,,40
+179,Joel,Latibeaudiere,Latibeaudiere,7,a,DEF,,,,39
+180,Luke,Woolfenden,Woolfenden,7,i,DEF,Knee injury - Unknown return date,0,0,39
+181,Miguel,Brau,Brau,7,u,DEF,Has joined Academico de Viseu on loan for the rest of the season,0,0,40
+182,Aurèle,Amenda,Amenda,7,i,DEF,Calf injury - Unknown return date,0,0,39
+183,Jack,Rudoni,Rudoni,7,a,MID,,100,100,51
+184,Matt,Grimes,Grimes,7,a,MID,,,,47
+185,Tatsuhiro,Sakamoto,Sakamoto,7,a,MID,,,,48
+186,Ephron,Mason-Clark,Mason-Clark,7,a,MID,,100,100,52
+187,Josh,Eccles,Eccles,7,i,MID,Ankle injury - Unknown return date,0,0,47
+188,Victor,Torp,Torp,7,a,MID,,,,53
+189,George,Shepherd,Shepherd,7,a,MID,,,,43
+190,Loum,Tchaouna,Tchaouna,7,a,MID,,,,52
+191,Raphael,Borges Rodrigues,Borges Rodrigues,7,u,MID,Has joined Burton Albion on loan for the rest of the season,0,0,45
+192,Kai,Andrews,Andrews,7,u,MID,Has joined Oxford United on loan for the rest of the season,0,0,45
+193,Haji,Wright,Wright,7,i,FWD,Lack of match fitness - Unknown return date,0,0,53
+194,Brandon,Thomas-Asante,Thomas-Asante,7,a,FWD,,,,50
+195,Ellis,Simms,Simms,7,a,FWD,,,,47
+196,Jahnoah,Markelo,Markelo,7,u,FWD,Has joined Shabab Al-Ahli Dubai permanently,0,0,50
+197,Norman,Bassette,Bassette,7,u,FWD,Has joined KVC Westerlo on loan for the rest of the season,0,0,45
+492,Taiwo,Awoniyi,Awoniyi,7,i,FWD,Ankle injury - Unknown return date,0,0,54
+575,Caleb,Yirenkyi,Yirenkyi,7,d,MID,Unspecified injury - 75% chance of playing,75,75,47
+584,Gustavo,Hamer,Hamer,7,a,MID,,,,52
+599,Sidiki,Cherif,Cherif,7,a,FWD,,,,50
+623,Dan,Bentley,Bentley,7,a,GKP,,,,39
+655,Yann,Gboho,Gboho,7,a,MID,,,,55
+656,Stephen,Mfuni,Mfuni,7,a,DEF,,,,40
+42,Evann,Guessand,Guessand,8,a,MID,,100,0,53
+153,Axel,Disasi,Disasi,8,a,DEF,,100,100,44
+198,Dean,Henderson,Henderson,8,a,GKP,,100,100,49
+199,Walter,Benítez,Benitez,8,a,GKP,,,,45
+202,Chris,Richards,Richards,8,a,DEF,,,,49
+203,Jaydee,Canvot,Canvot,8,a,DEF,,,,47
+204,Tyrick,Mitchell,Mitchell,8,d,DEF,Unspecified injury - 75% chance of playing,75,75,43
+205,Borna,Sosa,Sosa,8,u,DEF,Has joined FC Cologne on loan for the rest of the season,0,0,45
+206,Chadi,Riad Dnanou,Chadi Riad,8,i,DEF,Knee injury - Unknown return date,0,0,43
+207,Oscar,Mingueza,Mingueza,8,a,DEF,,100,100,42
+208,Ismaïla,Sarr,Sarr,8,i,MID,Groin injury - Expected back 5 Dec,0,0,62
+210,Adam,Wharton,Wharton,8,a,MID,,100,100,53
+211,Yéremy,Pino Santos,Yeremy,8,a,MID,,100,100,55
+212,Will,Hughes,Hughes,8,a,MID,,,,42
+213,Jefferson,Lerma Solís,Lerma,8,a,MID,,,,48
+214,Daichi,Kamada,Kamada,8,a,MID,,,,50
+215,Justin,Devenny,Devenny,8,u,MID,Has joined Stoke City permanently,0,0,50
+216,Romain,Esse,Esse,8,u,MID,Has joined Millwall on loan for the rest of the season,0,0,50
+217,Matheus,França de Oliveira,M.França,8,u,MID,Has joined Alverca on loan for the rest of the season,0,0,49
+218,Cheick,Doucouré,Doucouré,8,a,MID,,,,47
+219,Jesurun,Rak-Sakyi,J.Rak-Sakyi,8,u,MID,has joined  Kasimpasa on loan for the rest of the seaon.,0,0,49
+220,Rio,Cardines,Cardines,8,u,DEF,Has joined Bristol City on loan for the rest of the season,0,0,45
+221,Joél,Drakes-Thomas,Drakes-Thomas,8,a,MID,,,,43
+222,Jørgen,Strand Larsen,Strand Larsen,8,a,FWD,,100,100,59
+223,Jean-Philippe,Mateta,Mateta,8,a,FWD,,100,100,63
+224,Eddie,Nketiah,Nketiah,8,a,FWD,,100,100,53
+225,Christantus,Uche,Uche,8,u,FWD,has returned to Getafe CF,0,0,50
+241,Dwight,McNeil,McNeil,8,a,MID,,,,52
+555,Remi,Matthews,Matthews,8,a,GKP,,,,40
+577,Takehiro,Tomiyasu,Tomiyasu,8,d,DEF,Calf injury - 50% chance of playing,50,50,43
+588,Anan,Khalaili,Khalaili,8,a,DEF,,100,100,50
+595,Zavier,Gozo,Gozo,8,a,MID,,,,48
+633,Honest,Ahanor,Ahanor,8,a,DEF,,,,45
+643,Ben,Chilwell,Chilwell,8,a,DEF,,100,100,43
+644,Quinten,Timber,Timber,8,a,MID,,100,100,49
+647,Darío,Osorio,Osorio,8,a,MID,,,,54
+21,Christian,Nørgaard,Nørgaard,9,i,MID,Achilles injury - Unknown return date,0,0,48
+209,Brennan,Johnson,Johnson,9,a,MID,,,,57
+226,Jordan,Pickford,Pickford,9,a,GKP,,,,55
+227,Mark,Travers,Travers,9,a,GKP,,,,50
+228,Tom,King,King,9,a,GKP,,,,44
+229,James,Tarkowski,Tarkowski,9,s,DEF,Suspended until 13 Dec,0,0,61
+230,Jarrad,Branthwaite,Branthwaite,9,a,DEF,,100,100,55
+231,Michael,Keane,Keane,9,a,DEF,,,,47
+232,Jake,O'Brien,O'Brien,9,a,DEF,,,,48
+233,Vitalii,Mykolenko,Mykolenko,9,a,DEF,,100,100,45
+234,Nathan,Patterson,Patterson,9,u,DEF,Has joined Torino permanently,0,0,45
+235,Adam,Aznou,Aznou,9,u,DEF,Has joined Malaga on loan for the rest of the season,0,0,40
+236,Kiernan,Dewsbury-Hall,Dewsbury-Hall,9,a,MID,,,,67
+238,Jack,Grealish,Grealish,9,a,MID,,100,100,65
+239,James,Garner,Garner,9,a,MID,,100,100,60
+242,Tyrique,George,George,9,a,MID,,,,55
+243,Carlos,Alcaraz Durán,Alcaraz,9,a,MID,,,,48
+244,Harrison,Armstrong,Armstrong,9,a,MID,,100,100,50
+245,Tyler,Dibling,Dibling,9,a,MID,,,,53
+246,Merlin,Röhl,Röhl,9,a,MID,,100,100,49
+247,Hayden,Hackney,Hackney,9,a,MID,,100,100,53
+248,Norberto Bercique,Gomes Betuncal,Beto,9,u,FWD,Has joined Fiorentina permanently,0,0,54
+249,Thierno,Barry,Barry,9,a,FWD,,,,57
+649,Ainsley,Maitland-Niles,Maitland-Niles,9,a,DEF,,,,44
+654,Braiden,Graham,Graham,9,a,MID,,,,44
+676,George,Pickford,G. Pickford,9,a,GKP,,,,40
+250,Bernd,Leno,Leno,10,a,GKP,,,,45
+251,Benjamin,Lecomte,Lecomte,10,i,GKP,Achilles injury - Unknown return date,0,0,40
+252,Alfie,McNally,McNally,10,u,GKP,Has joined York City on loan for the rest of the season,0,0,40
+253,Joachim,Andersen,Andersen,10,i,DEF,Unspecified injury - Unknown return date,0,0,50
+254,Antonee,Robinson,Robinson,10,a,DEF,,100,100,44
+255,Jorge,Cuenca Barreno,J.Cuenca,10,a,DEF,,,,44
+256,Kenny,Tete,Tete,10,a,DEF,,100,100,44
+257,Calvin,Bassey,Bassey,10,a,DEF,,,,45
+258,Timothy,Castagne,Castagne,10,a,DEF,,,,45
+261,Alex,Iwobi,Iwobi,10,a,MID,,,,54
+262,Emile,Smith Rowe,Smith Rowe,10,i,MID,Hip injury - Expected back 12 Dec,0,0,52
+263,Kevin,Santos Lopes de Macedo,Kevin,10,a,MID,,,,51
+264,Oscar,Bobb,Bobb,10,i,MID,Groin injury - Expected back 16 Jan,0,0,55
+265,Sander,Berge,Berge,10,a,MID,,,,48
+266,Tom,Cairney,Cairney,10,a,MID,,100,100,49
+268,Josh,King,King,10,a,MID,,100,100,52
+269,Ryan,Sessegnon,Sessegnon,10,a,DEF,,100,100,43
+270,Harrison,Reed,Reed,10,a,MID,,,,43
+271,Rodrigo,Muniz Carvalho,Muniz,10,a,FWD,,,,53
+272,Jonah,Kusi-Asare,Kusi-Asare,10,a,FWD,,,,42
+569,Gonzalo,García,Gonzalo,10,a,FWD,,,,57
+570,César,Palacios,Palacios,10,a,MID,,,,52
+580,Shea,Charles,Charles,10,a,MID,,,,49
+610,Luc,De Fougerolles,De Fougerolles,10,u,DEF,has joined  Real Salt Lake on loan for the rest of the seaon.,0,0,40
+626,Macaulay,Zepa,Zepa,10,a,MID,,,,44
+635,Hugo,Larsson,Larsson,10,a,MID,,100,100,50
+636,Manuel Ángel,Morán Ibáñez,Ángel,10,a,MID,,,,50
+650,David,Affengruber,Affengruber,10,a,DEF,,100,100,44
+674,Dino,Kaiser,Kaiser,10,a,GKP,,,,40
+240,Tim,Iroegbunam,Iroegbunam,11,i,MID,Hamstring injury - Unknown return date,0,0,50
+273,Dillon,Phillips,Phillips,11,a,GKP,,,,39
+274,Jack,Butland,Butland,11,a,GKP,,100,100,44
+275,Harvey,Cartwright,Cartwright,11,u,GKP,Has joined Grimsby Town on loan for the rest of the season,0,0,40
+276,Thimothée,Lo-Tutala,Lo-Tutala,11,u,GKP,Has joined Colchester United on loan for the rest of the season,0,0,40
+277,John,Egan,Egan,11,a,DEF,,,,39
+278,Charlie,Hughes,Hughes,11,a,DEF,,100,50,39
+279,Semi,Ajayi,Ajayi,11,a,DEF,,100,100,42
+280,Lewie,Coyle,Coyle,11,a,DEF,,100,100,40
+281,Cody,Drameh,Drameh,11,u,DEF,Has joined Genoa permanently,0,0,40
+282,Ryan,Giles,Giles,11,a,DEF,,100,75,40
+283,Matty,Jacob,Jacob,11,u,DEF,Has joined Newport County on loan until January,0,0,40
+284,Cathal,McCarthy,McCarthy,11,a,DEF,,,,40
+285,Paddy,McNair,McNair,11,a,DEF,,100,100,39
+286,Mohamed,Belloumi,Belloumi,11,a,MID,,100,100,51
+287,Liam,Millar,Millar,11,u,MID,Has joined Birmingham on loan for the rest of the season,0,0,50
+288,Kieran,Dowell,Dowell,11,a,MID,,,,43
+289,Matt,Crooks,Crooks,11,a,MID,,100,75,43
+290,Regan,Slater,Slater,11,a,MID,,,,45
+291,Eliot,Matazo,Matazo,11,i,MID,Knee injury - Unknown return date,0,0,45
+292,Abdülkadir,Ömür,Ömür,11,a,MID,,,,48
+293,Abu,Kamara,Kamara,11,u,MID,Has joined Portsmouth permanently,0,0,50
+294,Óscar,Zambrano,Zambrano,11,a,MID,,100,100,44
+295,Oli,McBurnie,McBurnie,11,a,FWD,,100,0,56
+296,David,Akintola,Akintola,11,u,MID,Has joined Omonoia FC permanently,0,0,50
+297,Darko,Gyabi,Gyabi,11,d,MID,Thigh injury - 75% chance of playing,75,75,44
+298,Enis,Destan,Destan,11,u,FWD,Has joined Konyaspor permanently,0,0,45
+299,Mason,Burstow,Burstow,11,u,FWD,Has joined Sheffield Wednesday on loan for the rest of the season,0,0,45
+340,Joe,Gelhardt,Gelhardt,11,i,MID,Thigh injury - Expected back 14 Dec,0,0,50
+556,Matt,Targett,Targett,11,i,DEF,Ankle injury - Unknown return date,0,0,39
+563,Hidemasa,Morita,Morita,11,i,MID,Groin injury - Unknown return date,0,0,49
+572,Konstantinos,Tzolakis,Tzolakis,11,a,GKP,,,,47
+574,Jens,Hjertø-Dahl,Hjertø-Dahl,11,a,MID,,,,47
+576,Elliot,Stroud,Stroud,11,d,MID,Calf injury - 25% chance of playing,25,25,49
+585,Lucas,Herrington,Herrington,11,a,DEF,,,,39
+586,Nobel,Mendy,Mendy,11,a,DEF,,100,75,41
+589,Lucas,Gourna-Douath,Gourna-Douath,11,a,MID,,100,100,49
+617,Mohamed-Ali,Cho,Cho,11,a,MID,,100,100,50
+632,Ilyas,Ansah,Ansah,11,a,FWD,,100,100,49
+637,Robinio,Vaz,Vaz,11,a,FWD,,100,100,50
+638,Brooke,Norton-Cuffy,Norton-Cuffy,11,a,DEF,,100,75,39
+642,Sorba,Thomas,Thomas,11,a,MID,,,,55
+645,Christos,Mouzakitis,Mouzakitis,11,a,MID,,,,50
+259,Issa,Diop,Diop,12,a,DEF,,,,38
+267,Saša,Lukić,Lukić,12,a,MID,,100,100,49
+300,Christian,Walton,Walton,12,a,GKP,,,,44
+301,Alex,Palmer,Palmer,12,a,GKP,,,,39
+302,David,Button,Button,12,a,GKP,,,,39
+303,Cédric,Kipré,Kipré,12,a,DEF,,,,38
+304,Dara,O'Shea,O'Shea,12,a,DEF,,,,39
+305,Leif,Davis,Davis,12,a,DEF,,100,100,40
+306,Jacob,Greaves,Greaves,12,a,DEF,,,,38
+307,Ben,Johnson,Johnson,12,u,DEF,Has joined Stoke City on loan for the rest of the season,0,0,40
+308,Darnell,Furlong,Furlong,12,d,DEF,Knee injury - 50% chance of playing,50,50,39
+309,Marcelino,Núñez,Núñez,12,a,MID,,,,47
+310,Azor,Matusiwa,Matusiwa,12,a,MID,,100,100,49
+311,Wes,Burns,Burns,12,u,MID,Has joined Leicester City permanently,0,0,50
+312,Jack,Taylor,Taylor,12,a,MID,,100,100,44
+313,Jack,Clarke,Clarke,12,a,MID,,,,52
+314,Chiedozie,Ogbene,Ogbene,12,u,MID,Has joined Lincoln City on loan until January,0,0,49
+315,Abdul,Fatawu,Fatawu,12,a,MID,,100,100,54
+316,Emersonn,Correia da Silva,Emersonn,12,a,FWD,,100,100,53
+317,George,Hirst,Hirst,12,u,FWD,Has joined Stoke City permanently,0,0,50
+318,Jaden,Philogene,Philogene,12,a,MID,,100,100,54
+319,Sam,Szmodics,Szmodics,12,u,MID,Has joined Derby County on loan for the rest of the season,0,0,50
+320,Chuba,Akpom,Akpom,12,a,FWD,,,,50
+321,Sindre,Walle Egeli,Walle Egeli,12,a,FWD,,,,43
+322,Ali,Al-Hamadi,Al-Hamadi,12,u,FWD,Has joined Sheffield Wednesday on loan for the rest of the season,0,0,50
+323,Kasey,McAteer,McAteer,12,a,MID,,,,43
+324,Anis,Mehmeti,Mehmeti,12,a,MID,,,,47
+554,Kayne,van Oevelen,Van Oevelen,12,u,GKP,Has joined Valencia on loan for the rest of the season,0,0,45
+562,Daizen,Maeda,Maeda,12,a,MID,,,,52
+564,Kjell,Scherpen,Scherpen,12,a,GKP,,,,44
+571,Florentino Ibrain,Morris Luís,Florentino,12,a,MID,,100,100,48
+591,Julio,Enciso,Enciso,12,a,MID,,100,100,55
+592,Abdoul,Ouattara,Ouattara,12,a,DEF,,,,40
+602,Cameron,Humphreys,Humphreys,12,u,MID,Has joined Huddersfield Town on loan for the rest of the season,0,0,45
+619,Exequiel,Palacios,Palacios,12,i,MID,Hamstring injury - Unknown return date,0,0,50
+640,Zian,Flemming,Flemming,12,a,FWD,,,,55
+260,Harry,Wilson,Wilson,13,a,MID,,100,100,61
+326,Lucas Estella,Perri,Perri,13,u,GKP,Has joined Torino on loan for the rest of the season,0,0,45
+327,Jaka,Bijol,Bijol,13,a,DEF,,,,49
+329,Joe,Rodon,Rodon,13,a,DEF,,100,100,42
+330,Jayden,Bogle,Bogle,13,a,DEF,,100,100,49
+331,Gabriel,Gudmundsson,Gudmundsson,13,a,DEF,,100,50,45
+332,James,Justin,Justin,13,a,DEF,,,,46
+333,Sebastiaan,Bornauw,Bornauw,13,u,DEF,Has joined Hamburg SV on loan for the rest of the season,0,0,45
+334,Tarik,Muharemović,Muharemović,13,a,DEF,,,,53
+335,Anton,Stach,Stach,13,a,MID,,100,100,59
+336,Noah,Okafor,Okafor,13,d,MID,Knock - 75% chance of playing,75,100,58
+337,Brenden,Aaronson,Aaronson,13,a,MID,,,,52
+338,Ethan,Ampadu,Ampadu,13,a,MID,,,,53
+339,Sean,Longstaff,Longstaff,13,a,MID,,,,48
+341,Wilfried,Gnonto,Gnonto,13,u,MID,Has joined ACF Fiorentina on loan for the rest of the season,0,0,50
+342,Jack,Harrison,Harrison,13,u,MID,Has joined New England Revolution permanently,0,0,50
+343,Daniel,James,James,13,i,MID,Hamstring injury - Unknown return date,0,0,49
+344,Ilia,Gruev,Gruev,13,a,MID,,100,100,50
+345,Tanaka,Ao,Tanaka,13,a,MID,,,,49
+346,Dominic,Calvert-Lewin,Calvert-Lewin,13,a,FWD,,100,100,62
+347,Lukas,Nmecha,Nmecha,13,a,FWD,,,,52
+348,Joël,Piroe,Piroe,13,u,FWD,Has joined West Ham United on loan for the rest of the season,0,0,50
+349,Mateo,Joseph Fernández-Regatillo,Mateo Joseph,13,i,FWD,Knee injury - Unknown return date,0,0,44
+385,James,Trafford,Trafford,13,a,GKP,,,,52
+598,Nico,Elvedi,Elvedi,13,a,DEF,,100,100,45
+603,Jayden,Lienou,Lienou,13,a,DEF,,,,40
+604,Alfie,Cresswell,Cresswell,13,a,MID,,,,44
+625,Alex,Cairns,Cairns,13,a,GKP,,,,40
+629,Michael,Zetterer,Zetterer,13,a,GKP,,,,40
+641,Melvin,Bard,Bard,13,a,DEF,,,,45
+648,Jean-Mattéo,Bahoya,Bahoya,13,a,MID,,100,100,48
+350,Alisson,Becker,A.Becker,14,a,GKP,,,,55
+351,Giorgi,Mamardashvili,Mamardashvili,14,a,GKP,,,,48
+352,Freddie,Woodman,Woodman,14,a,GKP,,,,39
+353,Armin,Pecsi,Pecsi,14,u,GKP,Has joined TSV Hartberg on loan for the rest of the season,0,0,40
+354,Vitezslav,Jaros,Jaros,14,i,GKP,Knee injury - Unknown return date,0,0,40
+355,Harvey,Davies,Davies,14,a,GKP,,,,40
+356,Virgil,van Dijk,Virgil,14,a,DEF,,100,100,65
+357,Jeremie,Frimpong,Frimpong,14,d,DEF,Illness - 75% chance of playing,75,100,51
+358,Milos,Kerkez,Kerkez,14,a,DEF,,,,52
+359,Joe,Gomez,Gomez,14,a,DEF,,100,100,49
+360,Conor,Bradley,Bradley,14,i,DEF,Knee injury - Expected back 12 Dec,0,0,49
+361,Wellity,Lucky,Lucky,14,a,DEF,,,,39
+362,Jeremy,Jacquet,Jacquet,14,a,DEF,,100,100,52
+363,Giovanni,Leoni,Leoni,14,i,DEF,Knee injury - Expected back 12 Dec,0,0,39
+364,Kostas,Tsimikas,Tsimikas,14,a,DEF,,,,48
+365,Calvin,Ramsay,Ramsay,14,u,DEF,Has joined St Mirren on loan for the rest of the season,0,0,40
+366,Florian,Wirtz,Wirtz,14,a,MID,,100,100,79
+367,Cody,Gakpo,Gakpo,14,i,MID,Calf injury - Expected back 5 Dec,0,0,70
+368,Dominik,Szoboszlai,Szoboszlai,14,a,MID,,100,100,69
+369,Rio,Ngumoha,Ngumoha,14,a,MID,,,,57
+370,Federico,Chiesa,Chiesa,14,a,MID,,100,100,53
+371,Ryan,Gravenberch,Gravenberch,14,i,MID,Foot injury - Unknown return date,0,0,58
+372,Alexis,Mac Allister,Mac Allister,14,s,MID,Suspended until 19 Dec,0,,54
+373,Curtis,Jones,C.Jones,14,u,MID,Has joined Internazionale permanently,0,0,55
+374,Endo,Wataru,Endo,14,a,MID,,100,100,48
+375,Trey,Nyoni,Nyoni,14,a,MID,,,,48
+376,Stefan,Bajčetić Maquieira,Bajcetic,14,u,MID,Has joined Celta Vigo permanently,0,0,50
+377,Victor,Munoz,Munoz,14,a,MID,,100,100,64
+378,James,McConnell,McConnell,14,a,MID,,,,43
+379,Alexander,Isak,Isak,14,a,FWD,,100,100,95
+380,Hugo,Ekitiké,Ekitiké,14,i,FWD,Achilles injury - Unknown return date,0,0,74
+381,Lewis,Koumas,Koumas,14,a,MID,,,,49
+382,Jayden,Danns,Danns,14,a,FWD,,100,100,45
+383,Harvey,Elliott,Elliott,14,u,MID,Has joined Valencia on loan for the rest of the season,0,0,54
+579,Ronald,Araujo,Araujo,14,a,DEF,,,,55
+627,Bradley,Barcola,Barcola,14,s,MID,Suspended until 19 Dec,0,,81
+678,Luke,Chambers,Chambers,14,a,DEF,,,,40
+155,Enzo,Fernández,Enzo,15,a,MID,,,,68
+237,Iliman,Ndiaye,Ndiaye,15,a,MID,,,,57
+384,Gianluigi,Donnarumma,Donnarumma,15,a,GKP,,,,54
+386,Marcus,Bettinelli,Bettinelli,15,a,GKP,,,,44
+387,Nico,O'Reilly,O'Reilly,15,a,DEF,,100,100,62
+388,Marc,Guéhi,Guéhi,15,a,DEF,,100,100,59
+389,Matheus,Nunes,Matheus N.,15,a,DEF,,100,100,59
+390,Rúben,dos Santos Gato Alves Dias,Rúben,15,a,DEF,,,,55
+391,Joško,Gvardiol,Gvardiol,15,a,DEF,,100,100,55
+392,Rayan,Aït-Nouri,Aït-Nouri,15,a,DEF,,,,51
+393,Abdukodir,Khusanov,Khusanov,15,a,DEF,,100,100,53
+394,Max,Alleyne,Alleyne,15,u,DEF,Has joined Burnley on loan for the rest of the season,0,0,50
+395,Rico,Lewis,Lewis,15,a,DEF,,,,43
+396,Vitor,de Oliveira Nunes dos Reis,Vitor Reis,15,a,DEF,,,,44
+397,Antoine,Semenyo,Semenyo,15,a,MID,,100,100,81
+398,Phil,Foden,Foden,15,a,MID,,100,100,68
+399,Rayan,Cherki,Cherki,15,a,MID,,,,76
+400,Jérémy,Doku,Doku,15,a,MID,,100,100,75
+402,Rodrigo 'Rodri',Hernandez Cascante,Rodrigo,15,u,MID,Has joined Barcelona permanently,0,0,65
+404,Tijjani,Reijnders,Reijnders,15,u,MID,Has joined Al Qadsiah permanently,0,0,60
+406,Mateo,Kovačić,Kovačić,15,d,MID,Unspecified injury - 75% chance of playing,75,100,53
+407,Claudio,Echeverri,Echeverri,15,u,MID,Has joined Benfica on loan for the rest of the season,0,0,49
+408,Kalvin,Phillips,Phillips,15,u,MID,Has joined Sheffield United on loan for the rest of the season,0,0,50
+409,Divine,Mukasa,Mukasa,15,u,MID,has joined West Ham on loan for the rest of the seaon.,0,0,45
+410,Jeremy,Monga,Monga,15,u,MID,Has joined Swansea City on loan for the rest of the season,0,0,49
+411,Erling,Haaland,Haaland,15,a,FWD,,100,100,157
+481,Elliot,Anderson,Anderson,15,a,MID,,100,100,62
+587,Gerónimo,Rulli,Rulli,15,a,GKP,,,,49
+616,Ayyoub,Bouaddi,Bouaddi,15,a,MID,,,,55
+621,Ryan,McAidoo,McAidoo,15,a,MID,,,,43
+622,Kaden,Braithwaite,Braithwaite,15,a,DEF,,,,39
+628,Allan,Andrade Elias,Allan,15,a,MID,,,,60
+653,Floyd,Samba,Samba,15,a,MID,,,,44
+43,Youri,Tielemans,Tielemans,16,a,MID,,100,100,56
+131,Carlos,Baleba,Baleba,16,i,MID,Hamstring injury - Expected back 1 Feb,0,0,49
+162,Andrey,Nascimento dos Santos,Andrey Santos,16,a,MID,,,,46
+325,Karl,Darlow,Darlow,16,a,GKP,,100,100,44
+412,Senne,Lammens,Lammens,16,a,GKP,,,,47
+413,Altay,Bayındır,Bayindir,16,u,GKP,Has joined Celta Vigo on loan for the rest of the season,0,0,45
+414,Tom,Heaton,Heaton,16,a,GKP,,100,100,40
+415,Patrick,Dorgu,Dorgu,16,a,MID,,100,100,57
+416,Matthijs,de Ligt,De Ligt,16,a,DEF,,100,100,49
+417,Diogo,Dalot Teixeira,Dalot,16,a,DEF,,,,47
+418,Harry,Maguire,Maguire,16,d,DEF,Unspecified injury - 50% chance of playing,50,100,45
+419,Lisandro,Martínez,Martinez,16,a,DEF,,100,100,48
+420,Leny,Yoro,Yoro,16,d,DEF,Hamstring injury - 50% chance of playing,50,100,48
+421,Ayden,Heaven,Heaven,16,a,DEF,,100,100,42
+422,Noussair,Mazraoui,Mazraoui,16,a,DEF,,100,75,43
+423,Luke,Shaw,Shaw,16,d,DEF,Unspecified injury - 50% chance of playing,50,100,42
+424,Harry,Amass,Amass,16,a,DEF,,,,39
+425,Tyler,Fredricson,Fredricson,16,u,DEF,Has joined Lausanne-Sport permanently,0,0,40
+426,Bruno,Borges Fernandes,B.Fernandes,16,a,MID,,100,100,116
+427,Bryan,Mbeumo,Mbeumo,16,a,MID,,,,77
+428,Matheus,Santos Carneiro da Cunha,Cunha,16,a,MID,,,,77
+429,Marcus,Rashford,Rashford,16,i,MID,Hip injury - Unknown return date,0,0,68
+430,Mason,Mount,Mount,16,a,MID,,100,100,54
+431,Amad,Diallo,Amad,16,a,MID,,100,100,57
+432,Kobbie,Mainoo,Mainoo,16,a,MID,,100,100,55
+433,Manuel,Ugarte Ribeiro,Ugarte,16,i,MID,Knee injury - Unknown return date,0,0,50
+434,Jack,Fletcher,J.Fletcher,16,a,MID,,,,48
+435,Shea,Lacey,Lacey,16,a,MID,,,,49
+436,Toby,Collyer,Collyer,16,u,MID,Has joined West Brom permanently,0,0,50
+437,Bendito,Mantato,Bendito Mantato,16,a,MID,,,,43
+438,Tyler,Fletcher,Fletcher,16,a,MID,,,,43
+439,Benjamin,Sesko,Šeško,16,i,FWD,Shin injury - Unknown return date,0,0,68
+440,Joshua,Zirkzee,Zirkzee,16,a,FWD,,,,53
+441,Chido,Obi,Obi,16,u,FWD,Has joined Willem II on loan for the rest of the season,0,0,45
+405,Nico,González Iglesias,N.Gonzalez,17,a,MID,,100,100,55
+442,Nick,Pope,Pope,17,a,GKP,,,,48
+443,Mark,Gillespie,Gillespie,17,a,GKP,,,,44
+444,Ewen,Jaouen,Jaouen,17,i,GKP,Hamstring injury - Unknown return date,0,0,44
+445,Malick,Thiaw,Thiaw,17,a,DEF,,,,49
+446,Fabian,Schär,Schär,17,a,DEF,,100,100,48
+447,Sven,Botman,Botman,17,a,DEF,,,,50
+448,Dan,Burn,Burn,17,a,DEF,,100,100,48
+449,Lewis,Hall,Hall,17,a,DEF,,100,100,52
+450,Tino,Livramento,Livramento,17,a,DEF,,100,100,48
+451,Alex,Murphy,A.Murphy,17,u,DEF,Has joined FC Kaiserslautern on loan for the rest of the season,0,0,40
+453,Harvey,Barnes,Barnes,17,a,MID,,,,64
+454,Anthony,Elanga,Elanga,17,a,MID,,100,100,60
+456,Jacob,Ramsey,J.Ramsey,17,a,MID,,100,100,48
+457,Jacob,Murphy,J.Murphy,17,a,MID,,,,59
+458,Joelinton Cássio,Apolinário de Lira,Joelinton,17,d,MID,Unspecified injury - 50% chance of playing,50,50,54
+459,Lewis,Miley,L.Miley,17,a,MID,,100,100,55
+460,Joe,Willock,Willock,17,a,MID,,,,50
+461,Bazoumana,Touré,Touré,17,a,MID,,100,100,56
+462,Sean,Steur,Steur,17,d,MID,Illness - 75% chance of playing,75,75,47
+463,Nick,Woltemade,Woltemade,17,u,FWD,Has joined Juventus on loan for the rest of the season,0,0,59
+464,Yoane,Wissa,Wissa,17,a,FWD,,,,58
+465,William,Osula,Osula,17,a,FWD,,100,100,58
+466,Sean,Neave,Neave,17,u,FWD,Has joined Wolves on loan for the rest of the season,0,0,45
+559,Aladji,Bamba,Bamba,17,a,MID,,,,47
+567,Lukás,Hornícek,Horníček,17,a,GKP,,,,50
+593,Amar,Dedic,Dedić,17,a,DEF,,100,100,43
+609,Leo,Shahar,Shahar,17,u,DEF,has joined Arouca on loan for the rest of the seaon.,0,0,40
+634,Matias,Fernandez-Pardo,Fernandez-Pardo,17,d,FWD,Foot injury - 75% chance of playing,75,75,58
+659,Mason,Miley,Miley,17,a,MID,,,,45
+663,Miodrag,Pivas,Pivas,17,a,DEF,,,,40
+664,Vakhtang,Salia,Salia,17,a,FWD,,,,45
+665,Michael,Mills,Mills,17,a,MID,,,,45
+666,Kyran,Thompson,Thompson,17,a,MID,,,,45
+167,Liam,Delap,Delap,18,a,FWD,,100,0,53
+201,Daniel,Muñoz Mejía,Muñoz,18,a,DEF,,,,52
+467,Matz,Sels,Sels,18,a,GKP,,,,49
+468,John Victor,Maciel Furtado,John,18,a,GKP,,,,44
+469,Neco,Williams,N.Williams,18,a,DEF,,100,100,48
+470,Felipe,Rodrigues da Silva,Morato,18,u,DEF,Has joined West Ham on loan for the rest of the season,0,0,50
+471,Nikola,Milenković,Milenković,18,a,DEF,,100,100,54
+472,Murillo,Costa dos Santos,Murillo,18,a,DEF,,100,100,55
+473,Ola,Aina,Aina,18,a,DEF,,,,41
+474,Jair,Paula da Cunha Filho,Jair Cunha,18,a,DEF,,100,100,44
+475,Nicolò,Savona,Savona,18,i,DEF,Knee injury - Unknown return date,0,0,45
+476,Omar,Richards,O.Richards,18,a,DEF,,,,39
+477,Zach,Abbott,Abbott,18,u,DEF,Has joined Southampton on loan for the rest of the season,0,0,40
+478,Luca,Netz,Netz,18,a,DEF,,,,44
+479,Tyler,Bindon,Bindon,18,u,DEF,Has joined Charlton Athletic on loan for the rest of the season,0,0,40
+480,Morgan,Gibbs-White,Gibbs-White,18,a,MID,,100,100,79
+482,Callum,Hudson-Odoi,Hudson-Odoi,18,a,MID,,100,100,57
+483,Dan,Ndoye,Ndoye,18,a,MID,,100,100,54
+484,Omari,Hutchinson,Hutchinson,18,u,MID,Has joined AC Milan on loan for the rest of the season,0,0,54
+485,Dilane,Bakwa,Bakwa,18,u,MID,Has joined Lille on loan for the rest of the season,0,0,55
+486,James,McAtee,McAtee,18,i,MID,Hamstring injury - Expected back 2 Jan,0,0,55
+487,Nicolás,Domínguez,Dominguez,18,i,MID,Muscular injury - Expected back 30 Dec,0,0,48
+488,Ibrahim,Sangaré,I.Sangaré,18,a,MID,,100,100,46
+489,Ryan,Yates,Yates,18,a,MID,,100,100,43
+490,Chris,Wood,Wood,18,a,FWD,,,,56
+491,Igor Jesus,Maciel da Cruz,Igor Jesus,18,a,FWD,,100,100,56
+493,Arnaud,Kalimuendo,Kalimuendo,18,a,FWD,,,,53
+558,Xaver,Schlager,Schlager,18,a,MID,,100,100,49
+581,Ousmane,Diomande,Diomande,18,a,DEF,,,,53
+590,Steven,Benda,Benda,18,a,GKP,,,,45
+679,Grady,McDonnell,McDonnell,18,a,MID,,,,45
+112,Jan Paul,van Hecke,Van Hecke,19,a,DEF,,100,100,53
+147,Tosin,Adarabioyo,Tosin,19,a,DEF,,100,100,43
+401,Omar,Marmoush,Marmoush,19,a,FWD,,100,100,70
+403,Sávio,Moreira de Oliveira,Sávio,19,i,MID,Hamstring injury - Unknown return date,0,0,64
+455,Sandro,Tonali,Tonali,19,a,MID,,100,100,53
+494,Guglielmo,Vicario,Vicario,19,u,GKP,Has joined Juventus on loan for the rest of the season,0,0,45
+495,Brandon,Austin,Austin,19,a,GKP,,,,40
+496,Antonín,Kinský,Kinsky,19,a,GKP,,,,45
+497,Martin,Dubravka,Dubravka,19,a,GKP,,,,38
+498,Marcos,Senesi Barón,Senesi,19,a,DEF,,,,56
+499,Pedro,Porro Sauceda,Pedro Porro,19,a,DEF,,100,100,53
+500,Cristian,Romero,Romero,19,u,DEF,Has joined Atletico Madrid permanently,0,0,50
+502,Andrew,Robertson,Robertson,19,a,DEF,,100,100,43
+503,Micky,van de Ven,Van de Ven,19,a,DEF,,100,100,50
+505,Djed,Spence,Spence,19,u,DEF,Has joined Internazionale permanently,0,0,45
+506,Destiny,Udogie,Udogie,19,a,DEF,,100,100,44
+507,Ashley,Phillips,Phillips,19,u,DEF,Has joined Middlesbrough permanently,0,0,45
+508,Ben,Davies,Davies,19,a,DEF,,,,39
+509,Jun'ai,Byfield,Byfield,19,a,DEF,,,,40
+510,James,Rowswell,Rowswell,19,a,DEF,,,,39
+511,João Victor,de Souza Menezes,Souza,19,u,DEF,Has joined FC Porto on loan for the rest of the season,0,0,40
+512,Mohammed,Kudus,Kudus,19,a,MID,,100,100,65
+513,Xavi,Simons,Xavi,19,i,MID,Knee injury - Unknown return date,0,0,59
+514,Mathys,Tel,Tel,19,i,MID,Ankle injury - Expected back 6 Dec,0,0,56
+515,James,Maddison,Maddison,19,a,MID,,100,100,62
+516,Rodrigo,Bentancur,Bentancur,19,a,MID,,100,100,54
+517,Wilson,Odobert,Odobert,19,i,MID,Knee injury - Unknown return date,0,0,55
+518,Pape Matar,Sarr,P.M.Sarr,19,u,MID,Has joined Juventus on loan for the rest of the season,0,0,49
+519,Conor,Gallagher,Gallagher,19,a,MID,,,,52
+520,Lucas,Bergvall,Bergvall,19,a,MID,,100,100,53
+521,Dejan,Kulusevski,Kulusevski,19,a,MID,,100,100,65
+522,Archie,Gray,Gray,19,a,MID,,,,49
+523,Mikey,Moore,Moore,19,u,MID,Has joined FC Köln on loan for the rest of the season,0,0,50
+524,Callum,Olusesi,Olusesi,19,a,MID,,,,43
+525,Mateus,Fernandes,Fernandes,19,a,MID,,,,56
+526,Dominic,Solanke-Mitchell,Solanke,19,a,FWD,,,,58
+527,Richarlison,de Andrade,Richarlison,19,u,FWD,not included in squad.,0,0,59
+528,Dane,Scarlett,Scarlett,19,u,FWD,Has joined Leyton Orient permanently,0,0,45
+578,Mykhailo,Mudryk,Mudryk,19,i,MID,Ankle injury - Unknown return date,0,0,52
+601,Luca,Williams-Barnett,Williams-Barnett,19,a,MID,,,,44
+671,Luca,Gunter,Gunter,19,a,GKP,,,,40
+501,Kevin,Danso,Danso,20,a,DEF,,100,100,50
+529,Robin,Roefs,Roefs,20,a,GKP,,,,48
+530,Anthony,Patterson,Patterson,20,u,GKP,Has joined Wrexham permanently,0,0,40
+531,Melker,Ellborg,Ellborg,20,a,GKP,,,,44
+532,Daniel,Ballard,Ballard,20,i,DEF,Hamstring injury - Unknown return date,0,0,47
+533,Nordi,Mukiele,Mukiele,20,d,DEF,Leg injury - 75% chance of playing,75,75,53
+534,Trai,Hume,Hume,20,a,DEF,,,,41
+535,Omar,Alderete,Alderete,20,d,DEF,Illness - 75% chance of playing,75,75,48
+536,Reinildo,Mandava,Reinildo,20,a,DEF,,100,100,44
+537,Jenson,Seelt,Seelt,20,u,DEF,Has joined Swansea City on loan for the rest of the season,0,0,45
+538,Leo Fuhr,Hjelde,Hjelde,20,u,DEF,Has joined KV Mechelen on loan for the rest of the season,0,0,40
+539,Luke,O'Nien,O'Nien,20,a,DEF,,,,39
+540,Arthur,Masuaku,Masuaku,20,u,DEF,Has joined Konyaspor permanently,0,0,40
+541,Thomas,Meunier,Meunier,20,s,DEF,Suspended until 20 Dec,0,0,44
+542,Enzo,Le Fée,E.Le Fée,20,i,MID,Knee injury - Expected back 13 Dec,0,0,56
+543,Habib,Diarra,Diarra,20,d,MID,Muscular injury - 50% chance of playing,50,50,53
+544,Granit,Xhaka,Xhaka,20,i,MID,Calf injury - Unknown return date,0,0,52
+545,Noah,Sadiki,Sadiki,20,a,MID,,,,48
+546,Simon,Adingra,Adingra,20,u,MID,Has joined Ajax on loan for the rest of the season,0,0,49
+547,Romaine,Mundle,Mundle,20,i,MID,Knee injury - Unknown return date,0,0,48
+548,Chris,Rigg,Rigg,20,a,MID,,,,47
+549,Chemsdine,Talbi,Talbi,20,a,MID,,,,52
+550,Djiamgone Jocelin Ta,Bi,Jocelin.T,20,a,MID,,,,49
+551,Nilson,Angulo,N.Angulo,20,a,MID,,,,49
+552,Brian,Brobbey,Brobbey,20,d,FWD,Muscular injury - 50% chance of playing,50,50,56
+553,Wilson,Isidor,Isidor,20,a,FWD,,100,100,53
+612,Dayann,Méthalie,Methalie,20,a,DEF,,100,100,45
+613,Jules,Ahoka,Ahoka,20,a,MID,,,,44
+646,Malick,Fofana,Fofana,20,a,MID,,,,53
+651,Juan,Angulo,J.Angulo,20,a,FWD,,,,44
+668,Tymur,Tutierov,Tutierov,20,a,MID,,,,46
+673,Alan,Browne,Browne,20,a,MID,,,,45
+675,Tom,Proctor,Proctor,20,a,MID,,,,45
+677,Jenson,Jones,Jones,20,a,DEF,,,,40
