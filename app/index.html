@@ -983,8 +983,17 @@ function pickSlips(){ $("#slipfile").click(); }
 let SHARED = false;
 const nativePlugin = name => window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? Capacitor.registerPlugin(name) : null;
 function b64ToBlob(b64, type){ const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type}); }
+const BOOT_AT = Date.now();
+function shareBanner(text){
+  let el = document.getElementById("sharebanner");
+  if (!el) { el = document.createElement("div"); el.id = "sharebanner";
+    el.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.35;white-space:pre-wrap;word-break:break-word";
+    el.onclick = () => el.remove(); document.body.appendChild(el); }
+  el.textContent = (el.textContent ? el.textContent + "\n" : "Share check (tap to hide)\n") + text;
+}
 function shareLog(stage, info){
   const e = {t: new Date().toISOString(), stage, info: typeof info === "string" ? info : JSON.stringify(info || "").slice(0, 400)};
+  if (Date.now() - BOOT_AT < 30000 && SHARE_DEBUG) shareBanner(stage + ": " + e.info.slice(0, 160));
   try { const L = JSON.parse(localStorage.getItem("plstats_sharelog") || "[]"); L.unshift(e); localStorage.setItem("plstats_sharelog", JSON.stringify(L.slice(0, 15))); } catch(err) {}
 }
 async function readShared(it, type){
@@ -997,13 +1006,19 @@ async function readShared(it, type){
 }
 function shareError(msg){ SCAN = {state:"error", msg, bets:[], raw:[], book:""}; if (location.hash !== "#/scan") location.hash = "#/scan"; else route(); }
 let LAST_SHARE = "";
-async function checkShared(){
-  if (!window.Capacitor) return;
+let SHARE_DEBUG = false; try { SHARE_DEBUG = localStorage.getItem("plstats_sharedebug") === "1"; } catch(e) {}
+async function checkShared(why){
+  if (!window.Capacitor) { if (why === "start") shareLog("start", "no app bridge"); return; }
   if (!(Capacitor.isNativePlatform && Capacitor.isNativePlatform())) return;
   const SI = nativePlugin("SendIntent");
   let res;
   try { res = await SI.checkSendIntentReceived(); }
-  catch(e) { const m = e && (e.message || String(e)); if (!/no processing/i.test(m || "")) shareLog("check failed", m); return; }
+  catch(e) {
+    const m = (e && (e.message || String(e))) || "unknown";
+    if (/no processing/i.test(m)) { if (why === "start") shareLog("opened", "Android says nothing was shared to this window"); }
+    else shareLog("check failed", m);
+    return;
+  }
   if (!res || (!res.url && !res.title)) return;
   const sig = (res.url || "") + "|" + (res.title || "");
   if (sig === LAST_SHARE) return;
@@ -1049,7 +1064,8 @@ function viewDiag(){
     ${row("Saved bets", String(BETS.length))}${row("Live scores", DIAG.espn || "not tested")}</div>
     <button class="btn2" style="width:100%;margin-bottom:10px" onclick="diagTest()">Test live scores</button>
     <h2>Last shares</h2><div class="card">${log.length ? log.map(e => row(new Date(e.t).toLocaleTimeString("en-GB") + " " + e.stage, e.info)).join("") : `<div class="small muted">Nothing shared yet.</div>`}</div>
-    <button class="btn2" style="width:100%" onclick="localStorage.removeItem('plstats_sharelog');route(true)">Clear log</button>`;
+    <button class="btn2" style="width:100%;margin-bottom:10px" onclick="localStorage.removeItem('plstats_sharelog');route(true)">Clear log</button>
+    <button class="btn2" style="width:100%" onclick="SHARE_DEBUG=!SHARE_DEBUG;localStorage.setItem('plstats_sharedebug',SHARE_DEBUG?'1':'0');route(true)">${SHARE_DEBUG ? "Hide share steps on screen" : "Show share steps on screen"}</button>`;
 }
 
 // ---------- NBA ----------
@@ -1470,9 +1486,9 @@ window.addEventListener("hashchange", () => route());
 renderNav();
 let DATA_READY_DONE = false;
 const DATA_READY = load().then(() => { DATA_READY_DONE = true; });
-checkShared();
-window.addEventListener("sendIntentReceived", () => checkShared());
-document.addEventListener("visibilitychange", () => { if (!document.hidden) checkShared(); });
+checkShared("start");
+window.addEventListener("sendIntentReceived", () => checkShared("event"));
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkShared("resume"); });
 DATA_READY.then(() => { if (SCAN.state !== "reading" || !SHARED) route(); else route(true); scheduleLive(); });
 </script>
 </body>
