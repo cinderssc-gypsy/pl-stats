@@ -3,12 +3,17 @@
 const fs = require("fs");
 const path = "android/app/src/main/AndroidManifest.xml";
 let xml = fs.readFileSync(path, "utf8");
+// keep the shared-bet screen in PL Stats' own window, so opening the photo picker
+// from it doesn't drop you back into the bookmaker app
+xml = xml.replace(/\n\s*<activity\s+android:name="de\.mindlib\.sendIntent\.SendIntentActivity"[\s\S]*?<\/activity>\n/, "\n");
 if (!xml.includes("de.mindlib.sendIntent.SendIntentActivity")) {
   const activity = `
         <activity
             android:name="de.mindlib.sendIntent.SendIntentActivity"
             android:label="@string/app_name"
             android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="uk.plstats.app"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
