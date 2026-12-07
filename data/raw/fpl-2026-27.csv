@@ -8591,18 +8591,18 @@ David Raya Martín,GKP,Arsenal,1,14,90,0,0,0.0,0.0,0,0,1,0
 Kepa Arrizabalaga Revuelta,GKP,Arsenal,2,14,0,0,0,0.0,0.0,0,0,0,0
 Illan Meslier,GKP,Arsenal,3,14,0,0,0,0.0,0.0,0,0,0,0
 Gabriel dos Santos Magalhães,DEF,Arsenal,4,14,90,1,0,0.06,0.06,0,0,1,8
-Jurriën Timber,DEF,Arsenal,5,14,90,0,0,0.14,0.11,0,0,1,7
+Jurriën Timber,DEF,Arsenal,5,14,90,0,0,0.11,0.11,0,0,1,7
 William Saliba,DEF,Arsenal,6,14,0,0,0,0.0,0.0,0,0,0,0
 Myles Lewis-Skelly,MID,Arsenal,7,14,9,0,0,0.0,0.01,0,0,0,1
 Riccardo Calafiori,DEF,Arsenal,8,14,60,0,0,0.0,0.03,0,0,1,4
-Piero Hincapié,DEF,Arsenal,9,14,29,0,0,0.0,0.0,0,0,0,4
+Piero Hincapié,DEF,Arsenal,9,14,29,0,0,0.0,0.0,0,0,0,5
 Benjamin White,DEF,Arsenal,10,14,0,0,0,0.0,0.0,0,0,0,0
 Cristhian Mosquera,DEF,Arsenal,11,14,0,0,0,0.0,0.0,0,0,0,0
 Bukayo Saka,MID,Arsenal,12,14,0,0,0,0.0,0.0,0,0,0,0
-Declan Rice,MID,Arsenal,13,14,90,0,1,0.04,0.2,0,0,1,10
-Eberechi Eze,MID,Arsenal,14,14,90,0,0,0.04,0.17,0,0,1,9
+Declan Rice,MID,Arsenal,13,14,90,0,1,0.02,0.19,0,0,1,10
+Eberechi Eze,MID,Arsenal,14,14,90,0,0,0.05,0.2,0,0,1,9
 Martin Ødegaard,MID,Arsenal,15,14,61,0,0,0.09,0.01,0,0,1,0
-Noni Madueke,MID,Arsenal,16,14,69,0,0,0.06,0.08,0,0,1,4
+Noni Madueke,MID,Arsenal,16,14,69,0,0,0.06,0.05,0,0,1,4
 Mikel Merino Zazón,MID,Arsenal,17,14,28,0,0,0.0,0.01,0,0,0,5
 Gabriel Martinelli Silva,MID,Arsenal,18,14,0,0,0,0.0,0.0,0,0,0,0
 Martín Zubimendi Ibáñez,MID,Arsenal,19,14,0,0,0,0.0,0.0,0,0,0,0
@@ -8611,7 +8611,7 @@ Christian Nørgaard,MID,Everton,21,14,0,0,0,0.0,0.0,0,0,0,0
 Ethan Nwaneri,MID,Arsenal,22,14,0,0,0,0.0,0.0,0,0,0,0
 Fábio Ferreira Vieira,MID,Arsenal,23,14,0,0,0,0.0,0.0,0,0,0,0
 Reiss Nelson,MID,Arsenal,24,14,0,0,0,0.0,0.0,0,0,0,0
-Viktor Gyökeres,FWD,Arsenal,25,14,29,0,0,0.22,0.0,0,0,0,2
+Viktor Gyökeres,FWD,Arsenal,25,14,29,0,0,0.24,0.0,0,0,0,2
 Kai Havertz,FWD,Arsenal,26,14,60,0,0,0.0,0.01,0,0,1,1
 Gabriel Fernando de Jesus,FWD,Arsenal,27,14,0,0,0,0.0,0.0,0,0,0,0
 Emiliano Martínez Romero,GKP,Chelsea,28,14,90,0,0,0.0,0.0,1,0,1,0
@@ -9038,15 +9038,15 @@ Dan Burn,DEF,Newcastle,448,14,90,0,0,0.04,0.06,1,0,1,3
 Lewis Hall,DEF,Newcastle,449,14,90,0,0,0.15,0.08,0,0,1,6
 Tino Livramento,DEF,Newcastle,450,14,21,0,0,0.02,0.0,0,0,1,1
 Alex Murphy,DEF,Newcastle,451,14,0,0,0,0.0,0.0,0,0,0,0
-Bruno Guimarães Rodriguez Moura,MID,Arsenal,452,14,80,0,0,0.3,0.09,0,0,1,7
-Harvey Barnes,MID,Newcastle,453,14,90,0,0,0.19,0.27,0,0,1,3
-Anthony Elanga,MID,Newcastle,454,14,79,0,0,0.29,0.3,0,0,1,7
-Sandro Tonali,MID,Spurs,455,14,90,0,0,0.31,0.01,1,0,1,10
-Jacob Ramsey,MID,Newcastle,456,14,79,0,0,0.06,0.05,0,0,1,5
+Bruno Guimarães Rodriguez Moura,MID,Arsenal,452,14,80,0,0,0.29,0.09,0,0,1,7
+Harvey Barnes,MID,Newcastle,453,14,90,0,0,0.18,0.27,0,0,1,3
+Anthony Elanga,MID,Newcastle,454,14,79,0,0,0.25,0.3,0,0,1,7
+Sandro Tonali,MID,Spurs,455,14,90,0,0,0.22,0.02,1,0,1,10
+Jacob Ramsey,MID,Newcastle,456,14,79,0,0,0.08,0.05,0,0,1,5
 Jacob Murphy,MID,Newcastle,457,14,10,0,0,0.0,0.05,0,0,0,0
 Joelinton Cássio Apolinário de Lira,MID,Newcastle,458,14,27,0,0,0.0,0.02,0,0,0,2
 Lewis Miley,MID,Newcastle,459,14,90,0,0,0.22,0.01,0,0,1,10
-Joe Willock,MID,Newcastle,460,14,62,0,0,0.1,0.03,0,0,1,6
+Joe Willock,MID,Newcastle,460,14,62,0,0,0.11,0.03,0,0,1,6
 Bazoumana Touré,MID,Newcastle,461,14,0,0,0,0.0,0.0,0,0,0,0
 Sean Steur,MID,Newcastle,462,14,0,0,0,0.0,0.0,0,0,0,0
 Nick Woltemade,FWD,Newcastle,463,14,0,0,0,0.0,0.0,0,0,0,0
@@ -9087,9 +9087,9 @@ Martin Dubravka,GKP,Spurs,497,14,0,0,0,0.0,0.0,0,0,0,0
 Marcos Senesi Barón,DEF,Spurs,498,14,0,0,0,0.0,0.0,0,0,0,0
 Pedro Porro Sauceda,DEF,Spurs,499,14,90,0,0,0.28,0.01,0,0,1,4
 Cristian Romero,DEF,Spurs,500,14,0,0,0,0.0,0.0,0,0,0,0
-Kevin Danso,DEF,Sunderland,501,14,90,0,0,0.0,0.01,1,0,1,17
-Andrew Robertson,DEF,Spurs,502,14,90,0,1,0.0,0.26,0,0,1,7
-Micky van de Ven,DEF,Spurs,503,14,90,0,0,0.04,0.01,0,0,1,6
+Kevin Danso,DEF,Sunderland,501,14,90,0,0,0.0,0.01,1,0,1,16
+Andrew Robertson,DEF,Spurs,502,14,90,0,1,0.0,0.33,0,0,1,7
+Micky van de Ven,DEF,Spurs,503,14,90,0,0,0.05,0.01,0,0,1,7
 Luka Vušković,DEF,Brighton,504,14,90,0,0,0.0,0.07,0,0,1,8
 Djed Spence,DEF,Spurs,505,14,0,0,0,0.0,0.0,0,0,0,0
 Destiny Udogie,DEF,Spurs,506,14,0,0,0,0.0,0.0,0,0,0,0
@@ -9098,11 +9098,11 @@ Ben Davies,DEF,Spurs,508,14,0,0,0,0.0,0.0,0,0,0,0
 Jun'ai Byfield,DEF,Spurs,509,14,0,0,0,0.0,0.0,0,0,0,0
 James Rowswell,DEF,Spurs,510,14,0,0,0,0.0,0.0,0,0,0,0
 João Victor de Souza Menezes,DEF,Spurs,511,14,0,0,0,0.0,0.0,0,0,0,0
-Mohammed Kudus,MID,Spurs,512,14,88,1,0,0.16,0.01,0,0,1,8
+Mohammed Kudus,MID,Spurs,512,14,88,1,0,0.16,0.01,0,0,1,9
 Xavi Simons,MID,Spurs,513,14,0,0,0,0.0,0.0,0,0,0,0
 Mathys Tel,MID,Spurs,514,14,0,0,0,0.0,0.0,0,0,0,0
-James Maddison,MID,Spurs,515,14,70,0,0,0.59,0.11,1,0,1,3
-Rodrigo Bentancur,MID,Spurs,516,14,90,0,0,0.04,0.01,0,0,1,14
+James Maddison,MID,Spurs,515,14,70,0,0,0.45,0.13,1,0,1,3
+Rodrigo Bentancur,MID,Spurs,516,14,90,0,0,0.04,0.01,0,0,1,15
 Wilson Odobert,MID,Spurs,517,14,0,0,0,0.0,0.0,0,0,0,0
 Pape Matar Sarr,MID,Spurs,518,14,0,0,0,0.0,0.0,0,0,0,0
 Conor Gallagher,MID,Spurs,519,14,0,0,0,0.0,0.0,0,0,0,0
@@ -9112,7 +9112,7 @@ Archie Gray,MID,Spurs,522,14,1,0,0,0.0,0.0,0,0,0,0
 Mikey Moore,MID,Spurs,523,14,0,0,0,0.0,0.0,0,0,0,0
 Callum Olusesi,MID,Spurs,524,14,0,0,0,0.0,0.0,0,0,0,0
 Mateus Fernandes,MID,Spurs,525,14,0,0,0,0.0,0.0,0,0,0,0
-Dominic Solanke-Mitchell,FWD,Spurs,526,14,90,0,0,0.03,0.03,0,0,1,5
+Dominic Solanke-Mitchell,FWD,Spurs,526,14,90,0,0,0.03,0.05,0,0,1,5
 Richarlison de Andrade,FWD,Spurs,527,14,0,0,0,0.0,0.0,0,0,0,0
 Dane Scarlett,FWD,Spurs,528,14,0,0,0,0.0,0.0,0,0,0,0
 Robin Roefs,GKP,Sunderland,529,14,90,0,0,0.0,0.0,0,0,1,0
@@ -9122,7 +9122,7 @@ Daniel Ballard,DEF,Sunderland,532,14,0,0,0,0.0,0.0,0,0,0,0
 Nordi Mukiele,DEF,Sunderland,533,14,90,0,0,0.1,0.0,1,0,1,14
 Trai Hume,DEF,Sunderland,534,14,90,1,0,0.79,0.01,1,0,1,8
 Omar Alderete,DEF,Sunderland,535,14,0,0,0,0.0,0.0,0,0,0,0
-Reinildo Mandava,DEF,Sunderland,536,14,90,0,0,0.0,0.0,0,0,1,11
+Reinildo Mandava,DEF,Sunderland,536,14,90,0,0,0.0,0.0,0,0,1,12
 Jenson Seelt,DEF,Sunderland,537,14,0,0,0,0.0,0.0,0,0,0,0
 Leo Fuhr Hjelde,DEF,Sunderland,538,14,0,0,0,0.0,0.0,0,0,0,0
 Luke O'Nien,DEF,Sunderland,539,14,90,0,0,0.0,0.0,0,0,1,14
@@ -9131,7 +9131,7 @@ Thomas Meunier,DEF,Sunderland,541,14,0,0,0,0.0,0.0,0,0,0,0
 Enzo Le Fée,MID,Sunderland,542,14,0,0,0,0.0,0.0,0,0,0,0
 Habib Diarra,MID,Sunderland,543,14,0,0,0,0.0,0.0,0,0,0,0
 Granit Xhaka,MID,Sunderland,544,14,0,0,0,0.0,0.0,0,0,0,0
-Noah Sadiki,MID,Sunderland,545,14,90,0,0,0.0,0.05,0,0,1,14
+Noah Sadiki,MID,Sunderland,545,14,90,0,0,0.0,0.05,0,0,1,13
 Simon Adingra,MID,Sunderland,546,14,0,0,0,0.0,0.0,0,0,0,0
 Romaine Mundle,MID,Sunderland,547,14,0,0,0,0.0,0.0,0,0,0,0
 Chris Rigg,MID,Sunderland,548,14,90,0,0,0.0,0.01,0,0,1,9
@@ -9139,7 +9139,7 @@ Chemsdine Talbi,MID,Sunderland,549,14,62,0,0,0.11,0.02,0,0,1,3
 Djiamgone Jocelin Ta Bi,MID,Sunderland,550,14,0,0,0,0.0,0.0,0,0,0,0
 Nilson Angulo,MID,Sunderland,551,14,27,0,0,0.0,0.0,0,0,0,1
 Brian Brobbey,FWD,Sunderland,552,14,0,0,0,0.0,0.0,0,0,0,0
-Wilson Isidor,FWD,Sunderland,553,14,80,0,1,0.0,0.01,0,0,1,4
+Wilson Isidor,FWD,Sunderland,553,14,80,0,1,0.0,0.14,0,0,1,4
 Kayne van Oevelen,GKP,Ipswich Town,554,14,0,0,0,0.0,0.0,0,0,0,0
 Remi Matthews,GKP,Crystal Palace,555,14,0,0,0,0.0,0.0,0,0,0,0
 Matt Targett,DEF,Hull City,556,14,0,0,0,0.0,0.0,0,0,0,0
@@ -9187,7 +9187,7 @@ Zion Suzuki,GKP,Aston Villa,597,14,90,0,0,0.0,0.0,0,0,1,0
 Nico Elvedi,DEF,Leeds,598,14,90,0,1,0.0,0.18,0,0,1,12
 Sidiki Cherif,FWD,Coventry City,599,14,11,0,0,0.0,0.0,0,0,0,0
 Ibrahim Osman,MID,Brighton,600,14,0,0,0,0.0,0.0,0,0,0,0
-Luca Williams-Barnett,MID,Spurs,601,14,88,0,0,0.37,0.06,0,0,1,7
+Luca Williams-Barnett,MID,Spurs,601,14,88,0,0,0.29,0.06,0,0,1,7
 Cameron Humphreys,MID,Ipswich Town,602,14,0,0,0,0.0,0.0,0,0,0,0
 Jayden Lienou,DEF,Leeds,603,14,0,0,0,0.0,0.0,0,0,0,0
 Alfie Cresswell,MID,Leeds,604,14,0,0,0,0.0,0.0,0,0,0,0
