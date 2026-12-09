@@ -31,7 +31,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 29,Marco,Bizot,M.Bizot,2,a,GKP,,100,100,45
 30,Lucas,Digne,Digne,2,u,DEF,Has joined Paris Saint-Germain permanently,0,0,45
 32,Matty,Cash,Cash,2,a,DEF,,100,100,43
-33,Tyrone,Mings,Mings,2,d,DEF,Hamstring injury - 75% chance of playing,75,,45
+33,Tyrone,Mings,Mings,2,a,DEF,,100,,44
 34,Pau,Torres,Pau,2,a,DEF,,100,100,44
 35,Lamare,Bogarde,Bogarde,2,a,MID,,,,48
 36,Ian,Maatsen,Maatsen,2,a,DEF,,100,100,44
@@ -98,7 +98,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 83,Hákon Rafn,Valdimarsson,Valdimarsson,4,a,GKP,,,,44
 84,Nathan,Collins,Collins,4,i,DEF,Knee injury - Expected back 12 Dec,0,0,54
 85,Sepp,van den Berg,Van den Berg,4,a,DEF,,100,100,49
-86,Keane,Lewis-Potter,Lewis-Potter,4,a,MID,,,,55
+86,Keane,Lewis-Potter,Lewis-Potter,4,a,MID,,,,56
 87,Kristoffer,Ajer,Ajer,4,a,DEF,,,,46
 88,Michael,Kayode,Kayode,4,a,DEF,,,,45
 89,Rico,Henry,Henry,4,i,DEF,Hip injury - Unknown return date,0,0,43
@@ -441,7 +441,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 354,Vitezslav,Jaros,Jaros,14,i,GKP,Knee injury - Unknown return date,0,0,40
 355,Harvey,Davies,Davies,14,a,GKP,,,,40
 356,Virgil,van Dijk,Virgil,14,a,DEF,,100,100,65
-357,Jeremie,Frimpong,Frimpong,14,d,DEF,Illness - 75% chance of playing,75,100,51
+357,Jeremie,Frimpong,Frimpong,14,a,DEF,,100,100,51
 358,Milos,Kerkez,Kerkez,14,a,DEF,,,,52
 359,Joe,Gomez,Gomez,14,a,DEF,,100,100,49
 360,Conor,Bradley,Bradley,14,i,DEF,Knee injury - Expected back 12 Dec,0,0,49
@@ -451,7 +451,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 364,Kostas,Tsimikas,Tsimikas,14,a,DEF,,,,48
 365,Calvin,Ramsay,Ramsay,14,u,DEF,Has joined St Mirren on loan for the rest of the season,0,0,40
 366,Florian,Wirtz,Wirtz,14,a,MID,,100,100,80
-367,Cody,Gakpo,Gakpo,14,d,MID,Calf injury - 50% chance of playing,50,0,70
+367,Cody,Gakpo,Gakpo,14,a,MID,,100,0,70
 368,Dominik,Szoboszlai,Szoboszlai,14,a,MID,,100,100,69
 369,Rio,Ngumoha,Ngumoha,14,a,MID,,,,57
 370,Federico,Chiesa,Chiesa,14,a,MID,,100,100,53
@@ -514,12 +514,12 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 415,Patrick,Dorgu,Dorgu,16,a,MID,,100,100,57
 416,Matthijs,de Ligt,De Ligt,16,a,DEF,,100,100,49
 417,Diogo,Dalot Teixeira,Dalot,16,a,DEF,,,,47
-418,Harry,Maguire,Maguire,16,d,DEF,Unspecified injury - 50% chance of playing,50,100,45
+418,Harry,Maguire,Maguire,16,a,DEF,,100,100,45
 419,Lisandro,Martínez,Martinez,16,d,DEF,Unspecified injury - 75% chance of playing,75,100,48
 420,Leny,Yoro,Yoro,16,i,DEF,Hamstring injury - Unknown return date,0,100,48
 421,Ayden,Heaven,Heaven,16,a,DEF,,100,100,42
 422,Noussair,Mazraoui,Mazraoui,16,a,DEF,,100,75,43
-423,Luke,Shaw,Shaw,16,d,DEF,Unspecified injury - 75% chance of playing,75,100,42
+423,Luke,Shaw,Shaw,16,a,DEF,,100,100,42
 424,Harry,Amass,Amass,16,a,DEF,,,,39
 425,Tyler,Fredricson,Fredricson,16,u,DEF,Has joined Lausanne-Sport permanently,0,0,40
 426,Bruno,Borges Fernandes,B.Fernandes,16,a,MID,,100,100,116
