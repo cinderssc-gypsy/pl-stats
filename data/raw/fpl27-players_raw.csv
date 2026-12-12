@@ -9,7 +9,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 8,Riccardo,Calafiori,Calafiori,1,a,DEF,,100,100,56
 9,Piero,Hincapié,Hincapie,1,a,DEF,,100,100,52
 10,Benjamin,White,White,1,a,DEF,,100,100,52
-11,Cristhian,Mosquera,Mosquera,1,a,DEF,,100,100,51
+11,Cristhian,Mosquera,Mosquera,1,a,DEF,,100,100,50
 12,Bukayo,Saka,Saka,1,i,MID,Thigh injury - Expected back 27 Dec,0,0,94
 13,Declan,Rice,Rice,1,a,MID,,100,100,74
 14,Eberechi,Eze,Eze,1,a,MID,,,,62
@@ -17,7 +17,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 16,Noni,Madueke,Madueke,1,a,MID,,100,100,62
 17,Mikel,Merino Zazón,Merino,1,a,MID,,,,56
 18,Gabriel,Martinelli Silva,Martinelli,1,u,MID,Has joined Al Hilal permanently,0,0,63
-19,Martín,Zubimendi Ibáñez,Zubimendi,1,d,MID,Hamstring injury - 75% chance of playing,75,0,52
+19,Martín,Zubimendi Ibáñez,Zubimendi,1,d,MID,Hamstring injury - 75% chance of playing,75,75,52
 20,Max,Dowman,Dowman,1,a,MID,,100,100,52
 22,Ethan,Nwaneri,Nwaneri,1,u,MID,Has joined Borussia Dortmund on loan for the rest of the season,0,0,54
 23,Fábio,Ferreira Vieira,Fábio Vieira,1,u,MID,Has joined Hamburger SV permanently,0,0,55
@@ -25,13 +25,13 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 25,Viktor,Gyökeres,Gyökeres,1,a,FWD,,,,69
 26,Kai,Havertz,Havertz,1,a,FWD,,100,100,74
 27,Gabriel,Fernando de Jesus,G.Jesus,1,u,FWD,Has joined FC Barcelona permanently,0,0,59
-31,Ezri,Konsa Ngoyo,Konsa,1,a,DEF,,100,100,48
+31,Ezri,Konsa Ngoyo,Konsa,1,a,DEF,,100,100,47
 452,Bruno,Guimarães Rodriguez Moura,Bruno G.,1,a,MID,,100,100,67
 557,Christos,Tzolis,Tzolis,1,a,MID,,100,100,60
 29,Marco,Bizot,M.Bizot,2,a,GKP,,100,100,45
 30,Lucas,Digne,Digne,2,u,DEF,Has joined Paris Saint-Germain permanently,0,0,45
 32,Matty,Cash,Cash,2,a,DEF,,100,100,43
-33,Tyrone,Mings,Mings,2,a,DEF,,100,,44
+33,Tyrone,Mings,Mings,2,a,DEF,,100,100,44
 34,Pau,Torres,Pau,2,a,DEF,,100,100,44
 35,Lamare,Bogarde,Bogarde,2,a,MID,,,,48
 36,Ian,Maatsen,Maatsen,2,a,DEF,,100,100,44
@@ -46,7 +46,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 48,Amadou,Onana,Onana,2,i,MID,Knee injury - Unknown return date,0,0,49
 49,Samuel,Iling-Junior,Iling Jr,2,u,MID,Has joined Bolton Wanderers on loan for the rest of the season,0,0,50
 50,Bradley,Burrowes,Burrowes,2,a,MID,,,,43
-51,George,Hemmings,George Hemmings,2,a,MID,,100,100,43
+51,George,Hemmings,George Hemmings,2,a,MID,,100,100,42
 52,Alysson Edward Franco,da Rocha dos Santos,Alysson,2,a,MID,,100,100,50
 53,Johan,Manzambi,Manzambi,2,a,MID,,100,100,63
 54,Joao,Gomes,Gomes,2,a,MID,,100,100,55
@@ -55,7 +55,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 160,Alejandro,Garnacho Ferreyra,Garnacho,2,a,MID,,,,56
 166,Nicolas,Jackson,N.Jackson,2,a,FWD,,,,71
 582,Brian,Madjo,Madjo,2,a,FWD,,100,100,53
-596,Matteo,Ruggeri,Ruggeri,2,a,DEF,,100,0,43
+596,Matteo,Ruggeri,Ruggeri,2,a,DEF,,100,100,43
 597,Zion,Suzuki,Suzuki,2,a,GKP,,,,51
 606,Triston,Rowe,Rowe,2,a,DEF,,,,40
 607,Luka,Lynch,Lynch,2,u,MID,Has joined Oxford United on loan until January,0,0,45
@@ -99,32 +99,32 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 84,Nathan,Collins,Collins,4,i,DEF,Knee injury - Expected back 19 Dec,0,0,54
 85,Sepp,van den Berg,Van den Berg,4,a,DEF,,100,100,49
 86,Keane,Lewis-Potter,Lewis-Potter,4,a,MID,,,,56
-87,Kristoffer,Ajer,Ajer,4,a,DEF,,,,46
+87,Kristoffer,Ajer,Ajer,4,d,DEF,Illness - 75% chance of playing,75,,46
 88,Michael,Kayode,Kayode,4,a,DEF,,,,45
 89,Rico,Henry,Henry,4,i,DEF,Hip injury - Unknown return date,0,0,43
 90,Aaron,Hickey,Hickey,4,i,DEF,Hamstring injury - Expected back 19 Dec,0,0,44
 92,Kim,Ji-soo,Ji-soo,4,a,DEF,,,,44
-93,Jannik,Schuster,Schuster,4,i,DEF,Knock - Unknown return date,0,100,43
+93,Jannik,Schuster,Schuster,4,i,DEF,Knock - Unknown return date,0,0,43
 94,Kevin,Schade,Schade,4,a,MID,,100,100,59
 95,Dango,Ouattara,O.Dango,4,a,MID,,,,62
 96,Mikkel,Damsgaard,Damsgaard,4,a,MID,,100,100,52
 97,Mathias,Jensen,Jensen,4,a,MID,,100,100,54
 98,Vitaly,Janelt,Janelt,4,a,MID,,100,100,50
-99,Antoni,Milambo,Milambo,4,i,MID,Lack of match fitness - Expected back 19 Dec,0,0,50
+99,Antoni,Milambo,Milambo,4,a,MID,,100,0,50
 100,Fábio,Freitas Gouveia Carvalho,Carvalho,4,a,MID,,100,100,50
-102,Yehor,Yarmoliuk,Yarmoliuk,4,a,MID,,100,100,46
+102,Yehor,Yarmoliuk,Yarmoliuk,4,d,MID,Concussion - 75% chance of playing,75,100,46
 103,Josh,Dasilva,Dasilva,4,a,MID,,100,100,48
 105,Jaidon,Anthony,Anthony,4,a,MID,,,,59
 106,Igor Thiago,Nascimento Rodrigues,Thiago,4,a,FWD,,100,100,77
-107,Kaye,Furo,Furo,4,d,FWD,Foot injury - 25% chance of playing,25,0,44
+107,Kaye,Furo,Furo,4,d,FWD,Foot injury - 25% chance of playing,25,25,44
 108,Callum,Wilson,Wilson,4,i,FWD,Ankle injury - Expected back 19 Dec,0,0,53
 565,Mamadou,Sangaré,M.Sangaré,4,a,MID,,,,52
 620,El Hadji Malick,Diouf,Diouf,4,a,DEF,,,,44
 657,Gustavo,Nunes Fernandes Gomes,Nunes,4,a,MID,,,,45
 660,Benjamin,Fredrick,Fredrick,4,a,DEF,,,,40
 661,Ellery,Balcombe,Balcombe,4,a,GKP,,,,40
-109,Bart,Verbruggen,Verbruggen,5,a,GKP,,,,48
-111,Jason,Steele,Steele,5,a,GKP,,,,39
+109,Bart,Verbruggen,Verbruggen,5,a,GKP,,,,49
+111,Jason,Steele,Steele,5,a,GKP,,,,38
 113,Ferdi,Kadıoğlu,F.Kadıoğlu,5,a,DEF,,100,100,43
 114,Olivier,Boscagli,Boscagli,5,a,DEF,,100,100,45
 115,Maxim,De Cuyper,De Cuyper,5,a,DEF,,,,57
@@ -136,9 +136,9 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 121,Mitoma,Kaoru,Mitoma,5,i,MID,Hamstring injury - Unknown return date,0,0,59
 122,Yankuba,Minteh,Minteh,5,a,MID,,100,100,58
 123,Jack,Hinshelwood,Hinshelwood,5,a,MID,,100,100,58
-124,Pascal,Groß,Groß,5,a,MID,,,,64
+124,Pascal,Groß,Groß,5,a,MID,,,,63
 125,Georginio,Rutter,Georginio,5,a,FWD,,100,100,52
-126,Matt,O'Riley,O'Riley,5,d,MID,Ankle injury - 75% chance of playing,75,0,54
+126,Matt,O'Riley,O'Riley,5,d,MID,Ankle injury - 75% chance of playing,75,75,54
 127,Diego,Gómez Amarilla,Gomez,5,a,MID,,,,51
 128,Facundo,Buonanotte,Buonanotte,5,u,MID,Has joined Elche on loan for the rest of the season,0,0,50
 129,Yasin,Ayari,Ayari,5,a,MID,,100,100,54
@@ -147,17 +147,17 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 133,Tom,Watson,Watson,5,u,MID,Has joined Leicester City on loan for the rest of the season,0,0,50
 134,Nehemiah,Oriola,Oriola,5,a,MID,,,,43
 135,Zadok,Yohanna,Yohanna,5,i,MID,Unspecified injury - Unknown return date,0,0,47
-137,Stefanos,Tzimas,Tzimas,5,d,FWD,Lack of match fitness - 50% chance of playing,50,25,54
-138,Charalampos,Kostoulas,Kostoulas,5,a,FWD,,,,55
+137,Stefanos,Tzimas,Tzimas,5,d,FWD,Lack of match fitness - 50% chance of playing,50,50,54
+138,Charalampos,Kostoulas,Kostoulas,5,a,FWD,,,,54
 139,Evan,Ferguson,Ferguson,5,i,FWD,Ankle injury - Unknown return date,0,0,49
 328,Pascal,Struijk,Struijk,5,a,DEF,,100,100,49
-504,Luka,Vušković,Vuskovic,5,a,DEF,,100,100,54
+504,Luka,Vušković,Vuskovic,5,a,DEF,,100,100,55
 594,Promise,David,David,5,a,FWD,,,,59
 600,Ibrahim,Osman,Osman,5,a,MID,,,,49
 605,Malick,Yalcouyé,Yalcouyé,5,i,MID,Knee injury - Unknown return date,0,0,43
 614,Jaouen,Hadjam,Hadjam,5,a,DEF,,100,100,45
 624,Amario,Cozier-Duberry,Cozier-Duberry,5,u,MID,Has joined Middlesbrough on loan for the rest of the season,0,0,50
-639,José María,Andrés Baixauli,Andrés,5,s,MID,Suspended until 20 Dec,0,100,55
+639,José María,Andrés Baixauli,Andrés,5,s,MID,Suspended until 20 Dec,0,0,55
 652,Femi,Azeez,Azeez,5,a,MID,,100,100,55
 658,Younes,Ibrahim,Ibrahim,5,a,MID,,,,45
 28,Emiliano,Martínez Romero,Martinez,6,a,GKP,,100,100,49
@@ -187,8 +187,8 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 165,João Pedro,Junqueira de Jesus,João Pedro,6,i,FWD,Thigh injury - Unknown return date,0,0,75
 168,Marc,Guiu Paz,Marc Guiu,6,u,FWD,Has joined RB Leipzig permanently,0,0,50
 169,Shumaira,Mheuka,Mheuka,6,a,FWD,,,,45
-170,Emmanuel,Emegha,Emegha,6,a,FWD,,100,100,49
-200,Maxence,Lacroix,Lacroix,6,a,DEF,,100,0,58
+170,Emmanuel,Emegha,Emegha,6,d,FWD,Hamstring injury - 50% chance of playing,50,100,49
+200,Maxence,Lacroix,Lacroix,6,a,DEF,,100,100,58
 560,Mike,Penders,Penders,6,a,GKP,,,,44
 561,Aaron,Anselmino,Anselmino,6,i,DEF,Thigh injury - Unknown return date,0,0,45
 568,Valentín,Barco,Barco,6,a,MID,,,,53
@@ -210,7 +210,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 179,Joel,Latibeaudiere,Latibeaudiere,7,a,DEF,,,,39
 180,Luke,Woolfenden,Woolfenden,7,i,DEF,Knee injury - Unknown return date,0,0,39
 181,Miguel,Brau,Brau,7,u,DEF,Has joined Academico de Viseu on loan for the rest of the season,0,0,40
-182,Aurèle,Amenda,Amenda,7,d,DEF,Calf injury - 75% chance of playing,75,0,38
+182,Aurèle,Amenda,Amenda,7,d,DEF,Calf injury - 75% chance of playing,75,75,38
 183,Jack,Rudoni,Rudoni,7,a,MID,,100,100,51
 184,Matt,Grimes,Grimes,7,a,MID,,,,47
 185,Tatsuhiro,Sakamoto,Sakamoto,7,a,MID,,,,48
@@ -233,7 +233,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 623,Dan,Bentley,Bentley,7,a,GKP,,,,39
 655,Yann,Gboho,Gboho,7,a,MID,,,,55
 656,Stephen,Mfuni,Mfuni,7,a,DEF,,,,40
-42,Evann,Guessand,Guessand,8,a,MID,,100,0,53
+42,Evann,Guessand,Guessand,8,a,MID,,100,100,53
 153,Axel,Disasi,Disasi,8,a,DEF,,100,100,44
 198,Dean,Henderson,Henderson,8,a,GKP,,100,100,49
 199,Walter,Benítez,Benitez,8,a,GKP,,,,44
@@ -262,11 +262,11 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 225,Christantus,Uche,Uche,8,u,FWD,has returned to Getafe CF,0,0,50
 241,Dwight,McNeil,McNeil,8,a,MID,,,,52
 555,Remi,Matthews,Matthews,8,a,GKP,,,,40
-577,Takehiro,Tomiyasu,Tomiyasu,8,a,DEF,,100,50,43
+577,Takehiro,Tomiyasu,Tomiyasu,8,a,DEF,,100,100,43
 588,Anan,Khalaili,Khalaili,8,a,DEF,,100,100,50
 595,Zavier,Gozo,Gozo,8,a,MID,,,,48
 633,Honest,Ahanor,Ahanor,8,a,DEF,,,,45
-643,Ben,Chilwell,Chilwell,8,d,DEF,Illness - 75% chance of playing,75,100,43
+643,Ben,Chilwell,Chilwell,8,d,DEF,Illness - 75% chance of playing,75,75,43
 644,Quinten,Timber,Timber,8,a,MID,,100,100,49
 647,Darío,Osorio,Osorio,8,a,MID,,,,54
 21,Christian,Nørgaard,Nørgaard,9,i,MID,Achilles injury - Unknown return date,0,0,48
@@ -274,7 +274,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 226,Jordan,Pickford,Pickford,9,a,GKP,,,,55
 227,Mark,Travers,Travers,9,a,GKP,,,,50
 228,Tom,King,King,9,a,GKP,,,,44
-229,James,Tarkowski,Tarkowski,9,a,DEF,,100,0,61
+229,James,Tarkowski,Tarkowski,9,a,DEF,,100,100,61
 230,Jarrad,Branthwaite,Branthwaite,9,a,DEF,,100,100,55
 231,Michael,Keane,Keane,9,a,DEF,,,,46
 232,Jake,O'Brien,O'Brien,9,a,DEF,,,,48
@@ -289,7 +289,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 244,Harrison,Armstrong,Armstrong,9,a,MID,,100,100,50
 245,Tyler,Dibling,Dibling,9,a,MID,,,,53
 246,Merlin,Röhl,Röhl,9,a,MID,,100,100,49
-247,Hayden,Hackney,Hackney,9,a,MID,,100,100,53
+247,Hayden,Hackney,Hackney,9,a,MID,,100,100,52
 248,Norberto Bercique,Gomes Betuncal,Beto,9,u,FWD,Has joined Fiorentina permanently,0,0,54
 249,Thierno,Barry,Barry,9,a,FWD,,,,57
 649,Ainsley,Maitland-Niles,Maitland-Niles,9,a,DEF,,,,44
@@ -298,11 +298,11 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 250,Bernd,Leno,Leno,10,a,GKP,,,,45
 251,Benjamin,Lecomte,Lecomte,10,i,GKP,Achilles injury - Unknown return date,0,0,40
 252,Alfie,McNally,McNally,10,u,GKP,Has joined York City on loan for the rest of the season,0,0,40
-253,Joachim,Andersen,Andersen,10,a,DEF,,100,0,50
+253,Joachim,Andersen,Andersen,10,a,DEF,,100,100,50
 254,Antonee,Robinson,Robinson,10,a,DEF,,100,100,43
 255,Jorge,Cuenca Barreno,J.Cuenca,10,a,DEF,,,,44
 256,Kenny,Tete,Tete,10,a,DEF,,100,100,44
-257,Calvin,Bassey,Bassey,10,s,DEF,Suspended until 19 Dec,0,,45
+257,Calvin,Bassey,Bassey,10,a,DEF,,100,0,45
 258,Timothy,Castagne,Castagne,10,a,DEF,,,,45
 261,Alex,Iwobi,Iwobi,10,a,MID,,,,54
 262,Emile,Smith Rowe,Smith Rowe,10,i,MID,Hip injury - Unknown return date,0,0,52
@@ -310,8 +310,8 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 264,Oscar,Bobb,Bobb,10,i,MID,Groin injury - Expected back 16 Jan,0,0,55
 265,Sander,Berge,Berge,10,a,MID,,,,48
 266,Tom,Cairney,Cairney,10,a,MID,,100,100,49
-268,Josh,King,King,10,i,MID,Ankle injury - Expected back 16 Jan,0,100,52
-269,Ryan,Sessegnon,Sessegnon,10,i,DEF,Thigh injury - Unknown return date,0,100,43
+268,Josh,King,King,10,i,MID,Ankle injury - Expected back 16 Jan,0,0,52
+269,Ryan,Sessegnon,Sessegnon,10,i,DEF,Thigh injury - Unknown return date,0,0,43
 270,Harrison,Reed,Reed,10,a,MID,,,,43
 271,Rodrigo,Muniz Carvalho,Muniz,10,a,FWD,,,,53
 272,Jonah,Kusi-Asare,Kusi-Asare,10,a,FWD,,,,42
@@ -320,51 +320,52 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 580,Shea,Charles,Charles,10,a,MID,,,,49
 610,Luc,De Fougerolles,De Fougerolles,10,u,DEF,has joined  Real Salt Lake on loan for the rest of the seaon.,0,0,40
 626,Macaulay,Zepa,Zepa,10,a,MID,,,,44
-635,Hugo,Larsson,Larsson,10,i,MID,Muscular injury - Expected back 26 Dec,0,100,50
+635,Hugo,Larsson,Larsson,10,i,MID,Muscular injury - Expected back 26 Dec,0,0,50
 636,Manuel Ángel,Morán Ibáñez,Ángel,10,a,MID,,,,50
 650,David,Affengruber,Affengruber,10,a,DEF,,100,100,44
 674,Dino,Kaiser,Kaiser,10,a,GKP,,,,40
+680,Dan,Casey,Casey,10,a,MID,,,,45
 240,Tim,Iroegbunam,Iroegbunam,11,i,MID,Hamstring injury - Unknown return date,0,0,50
 273,Dillon,Phillips,Phillips,11,a,GKP,,,,39
 274,Jack,Butland,Butland,11,a,GKP,,100,100,44
 275,Harvey,Cartwright,Cartwright,11,u,GKP,Has joined Grimsby Town on loan for the rest of the season,0,0,40
 276,Thimothée,Lo-Tutala,Lo-Tutala,11,u,GKP,Has joined Colchester United on loan for the rest of the season,0,0,40
 277,John,Egan,Egan,11,a,DEF,,,,39
-278,Charlie,Hughes,Hughes,11,a,DEF,,100,50,39
+278,Charlie,Hughes,Hughes,11,a,DEF,,100,100,39
 279,Semi,Ajayi,Ajayi,11,a,DEF,,100,100,42
 280,Lewie,Coyle,Coyle,11,a,DEF,,100,100,40
 281,Cody,Drameh,Drameh,11,u,DEF,Has joined Genoa permanently,0,0,40
-282,Ryan,Giles,Giles,11,a,DEF,,100,75,40
+282,Ryan,Giles,Giles,11,a,DEF,,100,100,40
 283,Matty,Jacob,Jacob,11,u,DEF,Has joined Newport County on loan until January,0,0,40
 284,Cathal,McCarthy,McCarthy,11,a,DEF,,,,40
 285,Paddy,McNair,McNair,11,a,DEF,,100,100,39
 286,Mohamed,Belloumi,Belloumi,11,a,MID,,100,100,51
 287,Liam,Millar,Millar,11,u,MID,Has joined Birmingham on loan for the rest of the season,0,0,50
 288,Kieran,Dowell,Dowell,11,a,MID,,,,43
-289,Matt,Crooks,Crooks,11,a,MID,,100,75,43
+289,Matt,Crooks,Crooks,11,a,MID,,100,100,43
 290,Regan,Slater,Slater,11,a,MID,,,,45
 291,Eliot,Matazo,Matazo,11,i,MID,Knee injury - Unknown return date,0,0,45
 292,Abdülkadir,Ömür,Ömür,11,a,MID,,,,48
 293,Abu,Kamara,Kamara,11,u,MID,Has joined Portsmouth permanently,0,0,50
 294,Óscar,Zambrano,Zambrano,11,a,MID,,100,100,44
-295,Oli,McBurnie,McBurnie,11,a,FWD,,100,0,56
+295,Oli,McBurnie,McBurnie,11,a,FWD,,100,100,56
 296,David,Akintola,Akintola,11,u,MID,Has joined Omonoia FC permanently,0,0,50
 297,Darko,Gyabi,Gyabi,11,d,MID,Thigh injury - 75% chance of playing,75,75,44
 298,Enis,Destan,Destan,11,u,FWD,Has joined Konyaspor permanently,0,0,45
 299,Mason,Burstow,Burstow,11,u,FWD,Has joined Sheffield Wednesday on loan for the rest of the season,0,0,45
-340,Joe,Gelhardt,Gelhardt,11,d,MID,Thigh injury - 50% chance of playing,50,0,50
-556,Matt,Targett,Targett,11,i,DEF,Ankle injury - Unknown return date,0,0,39
+340,Joe,Gelhardt,Gelhardt,11,d,MID,Thigh injury - 50% chance of playing,50,50,50
+556,Matt,Targett,Targett,11,i,DEF,Ankle injury - Unknown return date,0,0,38
 563,Hidemasa,Morita,Morita,11,i,MID,Groin injury - Unknown return date,0,0,49
 572,Konstantinos,Tzolakis,Tzolakis,11,a,GKP,,,,47
 574,Jens,Hjertø-Dahl,Hjertø-Dahl,11,a,MID,,,,47
-576,Elliot,Stroud,Stroud,11,i,MID,Calf injury - Unknown return date,0,25,49
+576,Elliot,Stroud,Stroud,11,i,MID,Calf injury - Unknown return date,0,0,49
 585,Lucas,Herrington,Herrington,11,a,DEF,,,,39
-586,Nobel,Mendy,Mendy,11,a,DEF,,100,75,41
+586,Nobel,Mendy,Mendy,11,a,DEF,,100,100,41
 589,Lucas,Gourna-Douath,Gourna-Douath,11,a,MID,,100,100,49
 617,Mohamed-Ali,Cho,Cho,11,a,MID,,100,100,50
 632,Ilyas,Ansah,Ansah,11,a,FWD,,100,100,49
 637,Robinio,Vaz,Vaz,11,a,FWD,,100,100,50
-638,Brooke,Norton-Cuffy,Norton-Cuffy,11,a,DEF,,100,75,39
+638,Brooke,Norton-Cuffy,Norton-Cuffy,11,a,DEF,,100,100,39
 642,Sorba,Thomas,Thomas,11,a,MID,,,,55
 645,Christos,Mouzakitis,Mouzakitis,11,a,MID,,,,50
 259,Issa,Diop,Diop,12,a,DEF,,,,38
@@ -377,7 +378,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 305,Leif,Davis,Davis,12,a,DEF,,100,100,40
 306,Jacob,Greaves,Greaves,12,a,DEF,,,,38
 307,Ben,Johnson,Johnson,12,u,DEF,Has joined Stoke City on loan for the rest of the season,0,0,40
-308,Darnell,Furlong,Furlong,12,i,DEF,Knee injury - Unknown return date,0,50,39
+308,Darnell,Furlong,Furlong,12,i,DEF,Knee injury - Unknown return date,0,0,39
 309,Marcelino,Núñez,Núñez,12,a,MID,,,,47
 310,Azor,Matusiwa,Matusiwa,12,a,MID,,100,100,49
 311,Wes,Burns,Burns,12,u,MID,Has joined Leicester City permanently,0,0,50
@@ -389,13 +390,13 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 317,George,Hirst,Hirst,12,u,FWD,Has joined Stoke City permanently,0,0,50
 318,Jaden,Philogene,Philogene,12,a,MID,,100,100,54
 319,Sam,Szmodics,Szmodics,12,u,MID,Has joined Derby County on loan for the rest of the season,0,0,50
-320,Chuba,Akpom,Akpom,12,a,FWD,,,,50
+320,Chuba,Akpom,Akpom,12,a,FWD,,,,49
 321,Sindre,Walle Egeli,Walle Egeli,12,a,FWD,,,,43
 322,Ali,Al-Hamadi,Al-Hamadi,12,u,FWD,Has joined Sheffield Wednesday on loan for the rest of the season,0,0,50
 323,Kasey,McAteer,McAteer,12,a,MID,,,,43
 324,Anis,Mehmeti,Mehmeti,12,a,MID,,,,47
 554,Kayne,van Oevelen,Van Oevelen,12,u,GKP,Has joined Valencia on loan for the rest of the season,0,0,45
-562,Daizen,Maeda,Maeda,12,a,MID,,,,52
+562,Daizen,Maeda,Maeda,12,a,MID,,,,51
 564,Kjell,Scherpen,Scherpen,12,a,GKP,,,,44
 571,Florentino Ibrain,Morris Luís,Florentino,12,a,MID,,100,100,48
 591,Julio,Enciso,Enciso,12,a,MID,,100,100,55
@@ -408,22 +409,22 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 327,Jaka,Bijol,Bijol,13,a,DEF,,,,49
 329,Joe,Rodon,Rodon,13,a,DEF,,100,100,42
 330,Jayden,Bogle,Bogle,13,a,DEF,,100,100,49
-331,Gabriel,Gudmundsson,Gudmundsson,13,a,DEF,,100,50,45
+331,Gabriel,Gudmundsson,Gudmundsson,13,a,DEF,,100,100,45
 332,James,Justin,Justin,13,a,DEF,,,,46
 333,Sebastiaan,Bornauw,Bornauw,13,u,DEF,Has joined Hamburg SV on loan for the rest of the season,0,0,45
 334,Tarik,Muharemović,Muharemović,13,a,DEF,,,,53
-335,Anton,Stach,Stach,13,d,MID,Hip injury - 75% chance of playing,75,100,59
-336,Noah,Okafor,Okafor,13,i,MID,Thigh injury - Expected back 1 Jan,0,100,58
-337,Brenden,Aaronson,Aaronson,13,i,MID,Foot injury - Unknown return date,0,,51
+335,Anton,Stach,Stach,13,a,MID,,100,75,59
+336,Noah,Okafor,Okafor,13,i,MID,Thigh injury - Expected back 1 Jan,0,0,58
+337,Brenden,Aaronson,Aaronson,13,i,MID,Foot injury - Unknown return date,0,0,51
 338,Ethan,Ampadu,Ampadu,13,a,MID,,,,53
 339,Sean,Longstaff,Longstaff,13,a,MID,,,,48
 341,Wilfried,Gnonto,Gnonto,13,u,MID,Has joined ACF Fiorentina on loan for the rest of the season,0,0,50
 342,Jack,Harrison,Harrison,13,u,MID,Has joined New England Revolution permanently,0,0,50
-343,Daniel,James,James,13,d,MID,Hamstring injury - 50% chance of playing,50,0,49
+343,Daniel,James,James,13,a,MID,,100,50,49
 344,Ilia,Gruev,Gruev,13,a,MID,,100,100,50
 345,Tanaka,Ao,Tanaka,13,a,MID,,,,49
 346,Dominic,Calvert-Lewin,Calvert-Lewin,13,a,FWD,,100,100,63
-347,Lukas,Nmecha,Nmecha,13,d,FWD,Illness - 75% chance of playing,75,,52
+347,Lukas,Nmecha,Nmecha,13,a,FWD,,100,75,52
 348,Joël,Piroe,Piroe,13,u,FWD,Has joined West Ham United on loan for the rest of the season,0,0,50
 349,Mateo,Joseph Fernández-Regatillo,Mateo Joseph,13,i,FWD,Knee injury - Unknown return date,0,0,44
 385,James,Trafford,Trafford,13,a,GKP,,,,52
@@ -440,7 +441,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 353,Armin,Pecsi,Pecsi,14,u,GKP,Has joined TSV Hartberg on loan for the rest of the season,0,0,40
 354,Vitezslav,Jaros,Jaros,14,i,GKP,Knee injury - Unknown return date,0,0,40
 355,Harvey,Davies,Davies,14,a,GKP,,,,40
-356,Virgil,van Dijk,Virgil,14,d,DEF,Knee injury - 50% chance of playing,50,100,65
+356,Virgil,van Dijk,Virgil,14,d,DEF,Knee injury - 50% chance of playing,50,50,65
 357,Jeremie,Frimpong,Frimpong,14,a,DEF,,100,100,51
 358,Milos,Kerkez,Kerkez,14,a,DEF,,,,52
 359,Joe,Gomez,Gomez,14,a,DEF,,100,100,49
@@ -451,12 +452,12 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 364,Kostas,Tsimikas,Tsimikas,14,a,DEF,,,,48
 365,Calvin,Ramsay,Ramsay,14,u,DEF,Has joined St Mirren on loan for the rest of the season,0,0,40
 366,Florian,Wirtz,Wirtz,14,a,MID,,100,100,80
-367,Cody,Gakpo,Gakpo,14,a,MID,,100,0,70
+367,Cody,Gakpo,Gakpo,14,a,MID,,100,100,70
 368,Dominik,Szoboszlai,Szoboszlai,14,a,MID,,100,100,69
 369,Rio,Ngumoha,Ngumoha,14,a,MID,,,,57
 370,Federico,Chiesa,Chiesa,14,a,MID,,100,100,53
 371,Ryan,Gravenberch,Gravenberch,14,i,MID,Foot injury - Unknown return date,0,0,58
-372,Alexis,Mac Allister,Mac Allister,14,s,MID,Suspended until 19 Dec,0,,54
+372,Alexis,Mac Allister,Mac Allister,14,a,MID,,100,0,54
 373,Curtis,Jones,C.Jones,14,u,MID,Has joined Internazionale permanently,0,0,55
 374,Endo,Wataru,Endo,14,a,MID,,100,100,48
 375,Trey,Nyoni,Nyoni,14,a,MID,,,,48
@@ -469,10 +470,11 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 382,Jayden,Danns,Danns,14,a,FWD,,100,100,45
 383,Harvey,Elliott,Elliott,14,u,MID,Has joined Valencia on loan for the rest of the season,0,0,54
 579,Ronald,Araujo,Araujo,14,a,DEF,,,,55
-627,Bradley,Barcola,Barcola,14,s,MID,Suspended until 19 Dec,0,,81
+627,Bradley,Barcola,Barcola,14,a,MID,,100,0,80
 678,Luke,Chambers,Chambers,14,a,DEF,,,,40
+682,Talla,Ndiaye,Ndiaye,14,a,DEF,,,,40
 155,Enzo,Fernández,Enzo,15,a,MID,,,,68
-237,Iliman,Ndiaye,Ndiaye,15,a,MID,,,,57
+237,Iliman,Ndiaye,Ndiaye,15,a,MID,,,,56
 384,Gianluigi,Donnarumma,Donnarumma,15,a,GKP,,,,54
 386,Marcus,Bettinelli,Bettinelli,15,a,GKP,,,,44
 387,Nico,O'Reilly,O'Reilly,15,a,DEF,,100,100,62
@@ -488,10 +490,10 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 397,Antoine,Semenyo,Semenyo,15,a,MID,,100,100,81
 398,Phil,Foden,Foden,15,a,MID,,100,100,68
 399,Rayan,Cherki,Cherki,15,a,MID,,,,75
-400,Jérémy,Doku,Doku,15,a,MID,,100,100,75
+400,Jérémy,Doku,Doku,15,a,MID,,100,100,74
 402,Rodrigo 'Rodri',Hernandez Cascante,Rodrigo,15,u,MID,Has joined Barcelona permanently,0,0,65
 404,Tijjani,Reijnders,Reijnders,15,u,MID,Has joined Al Qadsiah permanently,0,0,60
-406,Mateo,Kovačić,Kovačić,15,d,MID,Unspecified injury - 75% chance of playing,75,100,53
+406,Mateo,Kovačić,Kovačić,15,d,MID,Unspecified injury - 75% chance of playing,75,75,53
 407,Claudio,Echeverri,Echeverri,15,u,MID,Has joined Benfica on loan for the rest of the season,0,0,49
 408,Kalvin,Phillips,Phillips,15,u,MID,Has joined Sheffield United on loan for the rest of the season,0,0,50
 409,Divine,Mukasa,Mukasa,15,u,MID,has joined West Ham on loan for the rest of the seaon.,0,0,45
@@ -515,20 +517,20 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 416,Matthijs,de Ligt,De Ligt,16,a,DEF,,100,100,49
 417,Diogo,Dalot Teixeira,Dalot,16,a,DEF,,,,47
 418,Harry,Maguire,Maguire,16,a,DEF,,100,100,45
-419,Lisandro,Martínez,Martinez,16,d,DEF,Unspecified injury - 25% chance of playing,25,100,48
-420,Leny,Yoro,Yoro,16,i,DEF,Hamstring injury - Unknown return date,0,100,48
+419,Lisandro,Martínez,Martinez,16,d,DEF,Unspecified injury - 25% chance of playing,25,25,48
+420,Leny,Yoro,Yoro,16,i,DEF,Hamstring injury - Unknown return date,0,0,48
 421,Ayden,Heaven,Heaven,16,a,DEF,,100,100,42
-422,Noussair,Mazraoui,Mazraoui,16,a,DEF,,100,75,43
+422,Noussair,Mazraoui,Mazraoui,16,a,DEF,,100,100,43
 423,Luke,Shaw,Shaw,16,a,DEF,,100,100,42
 424,Harry,Amass,Amass,16,a,DEF,,,,39
 425,Tyler,Fredricson,Fredricson,16,u,DEF,Has joined Lausanne-Sport permanently,0,0,40
 426,Bruno,Borges Fernandes,B.Fernandes,16,a,MID,,100,100,116
-427,Bryan,Mbeumo,Mbeumo,16,a,MID,,,,77
-428,Matheus,Santos Carneiro da Cunha,Cunha,16,a,MID,,,,77
-429,Marcus,Rashford,Rashford,16,d,MID,Hip injury - 75% chance of playing,75,0,68
+427,Bryan,Mbeumo,Mbeumo,16,a,MID,,,,76
+428,Matheus,Santos Carneiro da Cunha,Cunha,16,a,MID,,,,78
+429,Marcus,Rashford,Rashford,16,d,MID,Hip injury - 75% chance of playing,75,75,68
 430,Mason,Mount,Mount,16,a,MID,,100,100,54
 431,Amad,Diallo,Amad,16,a,MID,,100,100,57
-432,Kobbie,Mainoo,Mainoo,16,d,MID,Illness - 75% chance of playing,75,100,55
+432,Kobbie,Mainoo,Mainoo,16,d,MID,Illness - 75% chance of playing,75,75,55
 433,Manuel,Ugarte Ribeiro,Ugarte,16,i,MID,Knee injury - Unknown return date,0,0,50
 434,Jack,Fletcher,J.Fletcher,16,a,MID,,,,48
 435,Shea,Lacey,Lacey,16,a,MID,,,,49
@@ -547,32 +549,33 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 447,Sven,Botman,Botman,17,a,DEF,,,,50
 448,Dan,Burn,Burn,17,a,DEF,,100,100,48
 449,Lewis,Hall,Hall,17,a,DEF,,100,100,52
-450,Tino,Livramento,Livramento,17,i,DEF,Hamstring injury - Unknown return date,0,100,48
+450,Tino,Livramento,Livramento,17,i,DEF,Hamstring injury - Unknown return date,0,0,48
 451,Alex,Murphy,A.Murphy,17,u,DEF,Has joined FC Kaiserslautern on loan for the rest of the season,0,0,40
 453,Harvey,Barnes,Barnes,17,a,MID,,,,64
-454,Anthony,Elanga,Elanga,17,a,MID,,100,100,60
+454,Anthony,Elanga,Elanga,17,d,MID,Illness - 75% chance of playing,75,100,60
 456,Jacob,Ramsey,J.Ramsey,17,a,MID,,100,100,48
 457,Jacob,Murphy,J.Murphy,17,a,MID,,,,59
-458,Joelinton Cássio,Apolinário de Lira,Joelinton,17,a,MID,,100,50,54
+458,Joelinton Cássio,Apolinário de Lira,Joelinton,17,a,MID,,100,100,54
 459,Lewis,Miley,L.Miley,17,a,MID,,100,100,55
-460,Joe,Willock,Willock,17,a,MID,,,,50
+460,Joe,Willock,Willock,17,d,MID,Illness - 75% chance of playing,75,,50
 461,Bazoumana,Touré,Touré,17,a,MID,,100,100,56
-462,Sean,Steur,Steur,17,d,MID,Illness - 75% chance of playing,75,75,47
+462,Sean,Steur,Steur,17,a,MID,,100,75,47
 463,Nick,Woltemade,Woltemade,17,u,FWD,Has joined Juventus on loan for the rest of the season,0,0,59
 464,Yoane,Wissa,Wissa,17,a,FWD,,,,58
 465,William,Osula,Osula,17,a,FWD,,100,100,58
 466,Sean,Neave,Neave,17,u,FWD,Has joined Wolves on loan for the rest of the season,0,0,45
 559,Aladji,Bamba,Bamba,17,a,MID,,,,47
 567,Lukás,Hornícek,Horníček,17,a,GKP,,,,50
-593,Amar,Dedic,Dedić,17,s,DEF,Suspended until 19 Dec,0,100,43
+593,Amar,Dedic,Dedić,17,a,DEF,,100,0,43
 609,Leo,Shahar,Shahar,17,u,DEF,has joined Arouca on loan for the rest of the seaon.,0,0,40
-634,Matias,Fernandez-Pardo,Fernandez-Pardo,17,a,FWD,,100,75,58
+634,Matias,Fernandez-Pardo,Fernandez-Pardo,17,a,FWD,,100,100,58
 659,Mason,Miley,Miley,17,a,MID,,,,45
 663,Miodrag,Pivas,Pivas,17,a,DEF,,,,40
 664,Vakhtang,Salia,Salia,17,a,FWD,,,,45
 665,Michael,Mills,Mills,17,a,MID,,,,45
 666,Kyran,Thompson,Thompson,17,a,MID,,,,45
-167,Liam,Delap,Delap,18,a,FWD,,100,0,53
+681,Afner,Bernardinho Cá,Bernardinho Cá,17,a,FWD,,,,45
+167,Liam,Delap,Delap,18,a,FWD,,100,100,53
 201,Daniel,Muñoz Mejía,Muñoz,18,a,DEF,,,,52
 467,Matz,Sels,Sels,18,a,GKP,,,,49
 468,John Victor,Maciel Furtado,John,18,a,GKP,,,,44
@@ -597,7 +600,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 488,Ibrahim,Sangaré,I.Sangaré,18,a,MID,,100,100,46
 489,Ryan,Yates,Yates,18,a,MID,,100,100,43
 490,Chris,Wood,Wood,18,a,FWD,,,,56
-491,Igor Jesus,Maciel da Cruz,Igor Jesus,18,d,FWD,Illness - 75% chance of playing,75,100,56
+491,Igor Jesus,Maciel da Cruz,Igor Jesus,18,d,FWD,Illness - 75% chance of playing,75,75,56
 493,Arnaud,Kalimuendo,Kalimuendo,18,a,FWD,,,,53
 558,Xaver,Schlager,Schlager,18,a,MID,,100,100,49
 581,Ousmane,Diomande,Diomande,18,a,DEF,,,,53
@@ -626,7 +629,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 511,João Victor,de Souza Menezes,Souza,19,u,DEF,Has joined FC Porto on loan for the rest of the season,0,0,40
 512,Mohammed,Kudus,Kudus,19,a,MID,,100,100,65
 513,Xavi,Simons,Xavi,19,i,MID,Knee injury - Unknown return date,0,0,59
-514,Mathys,Tel,Tel,19,a,MID,,100,0,56
+514,Mathys,Tel,Tel,19,a,MID,,100,100,56
 515,James,Maddison,Maddison,19,a,MID,,100,100,62
 516,Rodrigo,Bentancur,Bentancur,19,a,MID,,100,100,54
 517,Wilson,Odobert,Odobert,19,i,MID,Knee injury - Unknown return date,0,0,55
@@ -649,26 +652,26 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 530,Anthony,Patterson,Patterson,20,u,GKP,Has joined Wrexham permanently,0,0,40
 531,Melker,Ellborg,Ellborg,20,a,GKP,,,,44
 532,Daniel,Ballard,Ballard,20,i,DEF,Hamstring injury - Unknown return date,0,0,47
-533,Nordi,Mukiele,Mukiele,20,a,DEF,,100,75,53
+533,Nordi,Mukiele,Mukiele,20,a,DEF,,100,100,53
 534,Trai,Hume,Hume,20,a,DEF,,,,41
 535,Omar,Alderete,Alderete,20,d,DEF,Illness - 75% chance of playing,75,75,48
-536,Reinildo,Mandava,Reinildo,20,d,DEF,Unspecified injury - 75% chance of playing,75,100,44
+536,Reinildo,Mandava,Reinildo,20,d,DEF,Unspecified injury - 75% chance of playing,75,75,44
 537,Jenson,Seelt,Seelt,20,u,DEF,Has joined Swansea City on loan for the rest of the season,0,0,45
 538,Leo Fuhr,Hjelde,Hjelde,20,u,DEF,Has joined KV Mechelen on loan for the rest of the season,0,0,40
 539,Luke,O'Nien,O'Nien,20,a,DEF,,,,39
 540,Arthur,Masuaku,Masuaku,20,u,DEF,Has joined Konyaspor permanently,0,0,40
 541,Thomas,Meunier,Meunier,20,s,DEF,Suspended until 20 Dec,0,0,44
 542,Enzo,Le Fée,E.Le Fée,20,i,MID,Knee injury - Unknown return date,0,0,56
-543,Habib,Diarra,Diarra,20,d,MID,Muscular injury - 75% chance of playing,75,50,53
+543,Habib,Diarra,Diarra,20,d,MID,Muscular injury - 75% chance of playing,75,75,53
 544,Granit,Xhaka,Xhaka,20,i,MID,Calf injury - Unknown return date,0,0,52
-545,Noah,Sadiki,Sadiki,20,d,MID,Calf injury - 75% chance of playing,75,,48
+545,Noah,Sadiki,Sadiki,20,d,MID,Calf injury - 75% chance of playing,75,75,48
 546,Simon,Adingra,Adingra,20,u,MID,Has joined Ajax on loan for the rest of the season,0,0,49
 547,Romaine,Mundle,Mundle,20,i,MID,Knee injury - Unknown return date,0,0,48
 548,Chris,Rigg,Rigg,20,a,MID,,,,47
 549,Chemsdine,Talbi,Talbi,20,a,MID,,,,52
 550,Djiamgone Jocelin Ta,Bi,Jocelin.T,20,a,MID,,,,49
 551,Nilson,Angulo,N.Angulo,20,a,MID,,,,49
-552,Brian,Brobbey,Brobbey,20,d,FWD,Muscular injury - 75% chance of playing,75,50,56
+552,Brian,Brobbey,Brobbey,20,d,FWD,Muscular injury - 75% chance of playing,75,75,56
 553,Wilson,Isidor,Isidor,20,a,FWD,,100,100,53
 612,Dayann,Méthalie,Methalie,20,a,DEF,,100,100,45
 613,Jules,Ahoka,Ahoka,20,a,MID,,,,44
