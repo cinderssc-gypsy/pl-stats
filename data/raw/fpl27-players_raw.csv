@@ -431,7 +431,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 598,Nico,Elvedi,Elvedi,13,a,DEF,,100,100,45
 603,Jayden,Lienou,Lienou,13,a,DEF,,,,40
 604,Alfie,Cresswell,Cresswell,13,a,MID,,,,44
-625,Alex,Cairns,Cairns,13,a,GKP,,,,40
+625,Alex,Cairns,Cairns,13,a,GKP,,,,39
 629,Michael,Zetterer,Zetterer,13,a,GKP,,,,40
 641,Melvin,Bard,Bard,13,a,DEF,,,,45
 648,Jean-Mattéo,Bahoya,Bahoya,13,a,MID,,100,100,48
@@ -440,7 +440,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 352,Freddie,Woodman,Woodman,14,a,GKP,,,,39
 353,Armin,Pecsi,Pecsi,14,u,GKP,Has joined TSV Hartberg on loan for the rest of the season,0,0,40
 354,Vitezslav,Jaros,Jaros,14,i,GKP,Knee injury - Unknown return date,0,0,40
-355,Harvey,Davies,Davies,14,a,GKP,,,,40
+355,Harvey,Davies,Davies,14,a,GKP,,,,39
 356,Virgil,van Dijk,Virgil,14,d,DEF,Knee injury - 50% chance of playing,50,50,65
 357,Jeremie,Frimpong,Frimpong,14,a,DEF,,100,100,51
 358,Milos,Kerkez,Kerkez,14,a,DEF,,,,52
@@ -448,7 +448,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 360,Conor,Bradley,Bradley,14,i,DEF,Knee injury - Unknown return date,0,0,49
 361,Wellity,Lucky,Lucky,14,a,DEF,,,,39
 362,Jeremy,Jacquet,Jacquet,14,a,DEF,,100,100,52
-363,Giovanni,Leoni,Leoni,14,i,DEF,Knee injury - Unknown return date,0,0,39
+363,Giovanni,Leoni,Leoni,14,i,DEF,Knee injury - Expected back 30 Dec,0,0,39
 364,Kostas,Tsimikas,Tsimikas,14,a,DEF,,,,48
 365,Calvin,Ramsay,Ramsay,14,u,DEF,Has joined St Mirren on loan for the rest of the season,0,0,40
 366,Florian,Wirtz,Wirtz,14,a,MID,,100,100,81
@@ -459,7 +459,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 371,Ryan,Gravenberch,Gravenberch,14,i,MID,Foot injury - Unknown return date,0,0,58
 372,Alexis,Mac Allister,Mac Allister,14,a,MID,,100,0,54
 373,Curtis,Jones,C.Jones,14,u,MID,Has joined Internazionale permanently,0,0,55
-374,Endo,Wataru,Endo,14,a,MID,,100,100,48
+374,Endo,Wataru,Endo,14,i,MID,Muscular injury - Expected back 30 Jan,0,100,48
 375,Trey,Nyoni,Nyoni,14,a,MID,,,,48
 376,Stefan,Bajčetić Maquieira,Bajcetic,14,u,MID,Has joined Celta Vigo permanently,0,0,50
 377,Victor,Munoz,Munoz,14,a,MID,,100,100,64
@@ -608,7 +608,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 590,Steven,Benda,Benda,18,a,GKP,,,,45
 679,Grady,McDonnell,McDonnell,18,a,MID,,,,45
 112,Jan Paul,van Hecke,Van Hecke,19,d,DEF,Illness - 75% chance of playing,75,100,53
-147,Tosin,Adarabioyo,Tosin,19,d,DEF,Unspecified injury - 75% chance of playing,75,100,43
+147,Tosin,Adarabioyo,Tosin,19,d,DEF,Calf injury - 75% chance of playing,75,100,43
 401,Omar,Marmoush,Marmoush,19,a,FWD,,100,100,70
 403,Sávio,Moreira de Oliveira,Sávio,19,i,MID,Hamstring injury - Unknown return date,0,0,64
 455,Sandro,Tonali,Tonali,19,d,MID,Unspecified injury - 75% chance of playing,75,100,52
@@ -652,7 +652,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 529,Robin,Roefs,Roefs,20,a,GKP,,,,48
 530,Anthony,Patterson,Patterson,20,u,GKP,Has joined Wrexham permanently,0,0,40
 531,Melker,Ellborg,Ellborg,20,a,GKP,,,,44
-532,Daniel,Ballard,Ballard,20,i,DEF,Hamstring injury - Unknown return date,0,0,47
+532,Daniel,Ballard,Ballard,20,i,DEF,Hamstring injury - Expected back 2 Jan,0,0,47
 533,Nordi,Mukiele,Mukiele,20,a,DEF,,100,100,53
 534,Trai,Hume,Hume,20,a,DEF,,,,41
 535,Omar,Alderete,Alderete,20,d,DEF,Illness - 75% chance of playing,75,75,48
@@ -667,7 +667,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 544,Granit,Xhaka,Xhaka,20,i,MID,Calf injury - Unknown return date,0,0,52
 545,Noah,Sadiki,Sadiki,20,d,MID,Calf injury - 75% chance of playing,75,75,48
 546,Simon,Adingra,Adingra,20,u,MID,Has joined Ajax on loan for the rest of the season,0,0,49
-547,Romaine,Mundle,Mundle,20,i,MID,Knee injury - Unknown return date,0,0,48
+547,Romaine,Mundle,Mundle,20,i,MID,Knee injury - Expected back 2 Jan,0,0,48
 548,Chris,Rigg,Rigg,20,a,MID,,,,47
 549,Chemsdine,Talbi,Talbi,20,d,MID,Hamstring injury - 75% chance of playing,75,,52
 550,Djiamgone Jocelin Ta,Bi,Jocelin.T,20,a,MID,,,,49
@@ -679,6 +679,6 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 646,Malick,Fofana,Fofana,20,a,MID,,,,53
 651,Juan,Angulo,J.Angulo,20,a,FWD,,,,44
 668,Tymur,Tutierov,Tutierov,20,a,MID,,,,46
-673,Alan,Browne,Browne,20,a,MID,,,,45
+673,Alan,Browne,Browne,20,i,MID,Ankle injury - Unknown return date,0,,45
 675,Tom,Proctor,Proctor,20,a,MID,,,,45
 677,Jenson,Jones,Jones,20,a,DEF,,,,40
