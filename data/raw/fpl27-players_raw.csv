@@ -13,7 +13,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 12,Bukayo,Saka,Saka,1,i,MID,Thigh injury - Expected back 27 Dec,0,0,94
 13,Declan,Rice,Rice,1,a,MID,,100,100,74
 14,Eberechi,Eze,Eze,1,a,MID,,,,62
-15,Martin,Ødegaard,Ødegaard,1,a,MID,,,,66
+15,Martin,Ødegaard,Ødegaard,1,a,MID,,,,67
 16,Noni,Madueke,Madueke,1,a,MID,,100,100,62
 17,Mikel,Merino Zazón,Merino,1,a,MID,,,,56
 18,Gabriel,Martinelli Silva,Martinelli,1,u,MID,Has joined Al Hilal permanently,0,0,63
@@ -242,7 +242,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 204,Tyrick,Mitchell,Mitchell,8,d,DEF,Knee injury - 75% chance of playing,75,75,42
 205,Borna,Sosa,Sosa,8,u,DEF,Has joined FC Cologne on loan for the rest of the season,0,0,45
 206,Chadi,Riad Dnanou,Chadi Riad,8,i,DEF,Knee injury - Unknown return date,0,0,43
-207,Oscar,Mingueza,Mingueza,8,d,DEF,Unspecified injury - 75% chance of playing,75,100,42
+207,Oscar,Mingueza,Mingueza,8,a,DEF,,100,100,42
 208,Ismaïla,Sarr,Sarr,8,i,MID,Groin injury - Expected back 13 Dec,0,0,62
 210,Adam,Wharton,Wharton,8,a,MID,,100,100,53
 211,Yéremy,Pino Santos,Yeremy,8,a,MID,,100,100,55
@@ -292,7 +292,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 247,Hayden,Hackney,Hackney,9,a,MID,,100,100,52
 248,Norberto Bercique,Gomes Betuncal,Beto,9,u,FWD,Has joined Fiorentina permanently,0,0,54
 249,Thierno,Barry,Barry,9,a,FWD,,,,57
-649,Ainsley,Maitland-Niles,Maitland-Niles,9,a,DEF,,,,44
+649,Ainsley,Maitland-Niles,Maitland-Niles,9,a,DEF,,,,43
 654,Braiden,Graham,Graham,9,a,MID,,,,44
 676,George,Pickford,G. Pickford,9,a,GKP,,,,40
 250,Bernd,Leno,Leno,10,a,GKP,,,,45
@@ -305,7 +305,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 257,Calvin,Bassey,Bassey,10,a,DEF,,100,0,45
 258,Timothy,Castagne,Castagne,10,a,DEF,,,,45
 261,Alex,Iwobi,Iwobi,10,a,MID,,,,54
-262,Emile,Smith Rowe,Smith Rowe,10,i,MID,Hip injury - Unknown return date,0,0,52
+262,Emile,Smith Rowe,Smith Rowe,10,i,MID,Hip injury - Expected back 26 Dec,0,0,52
 263,Kevin,Santos Lopes de Macedo,Kevin,10,a,MID,,,,51
 264,Oscar,Bobb,Bobb,10,i,MID,Groin injury - Expected back 16 Jan,0,0,54
 265,Sander,Berge,Berge,10,a,MID,,,,48
@@ -385,10 +385,10 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 312,Jack,Taylor,Taylor,12,a,MID,,100,100,44
 313,Jack,Clarke,Clarke,12,a,MID,,,,52
 314,Chiedozie,Ogbene,Ogbene,12,u,MID,Has joined Lincoln City on loan until January,0,0,49
-315,Abdul,Fatawu,Fatawu,12,a,MID,,100,100,54
+315,Abdul,Fatawu,Fatawu,12,a,MID,,100,100,53
 316,Emersonn,Correia da Silva,Emersonn,12,a,FWD,,100,100,53
 317,George,Hirst,Hirst,12,u,FWD,Has joined Stoke City permanently,0,0,50
-318,Jaden,Philogene,Philogene,12,a,MID,,100,100,54
+318,Jaden,Philogene,Philogene,12,a,MID,,100,100,53
 319,Sam,Szmodics,Szmodics,12,u,MID,Has joined Derby County on loan for the rest of the season,0,0,50
 320,Chuba,Akpom,Akpom,12,a,FWD,,,,49
 321,Sindre,Walle Egeli,Walle Egeli,12,a,FWD,,,,43
@@ -668,12 +668,12 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 545,Noah,Sadiki,Sadiki,20,d,MID,Calf injury - 75% chance of playing,75,75,48
 546,Simon,Adingra,Adingra,20,u,MID,Has joined Ajax on loan for the rest of the season,0,0,49
 547,Romaine,Mundle,Mundle,20,i,MID,Knee injury - Expected back 2 Jan,0,0,48
-548,Chris,Rigg,Rigg,20,a,MID,,,,47
-549,Chemsdine,Talbi,Talbi,20,d,MID,Hamstring injury - 75% chance of playing,75,,52
+548,Chris,Rigg,Rigg,20,d,MID,Unspecified injury - 75% chance of playing,75,,47
+549,Chemsdine,Talbi,Talbi,20,i,MID,Hamstring injury - Expected back 16 Jan,0,,52
 550,Djiamgone Jocelin Ta,Bi,Jocelin.T,20,a,MID,,,,49
 551,Nilson,Angulo,N.Angulo,20,a,MID,,,,49
 552,Brian,Brobbey,Brobbey,20,a,FWD,,100,75,56
-553,Wilson,Isidor,Isidor,20,d,FWD,Hamstring injury - 75% chance of playing,75,100,53
+553,Wilson,Isidor,Isidor,20,d,FWD,Hamstring injury - 50% chance of playing,50,100,53
 612,Dayann,Méthalie,Methalie,20,a,DEF,,100,100,45
 613,Jules,Ahoka,Ahoka,20,a,MID,,,,44
 646,Malick,Fofana,Fofana,20,a,MID,,,,53
