@@ -9976,33 +9976,33 @@ Reiss Nelson,MID,Arsenal,24,16,0,0,0,0.0,0.0,0,0,0,0
 Viktor Gyökeres,FWD,Arsenal,25,16,0,0,0,0.0,0.0,0,0,0,0
 Kai Havertz,FWD,Arsenal,26,16,90,1,0,0.49,0.04,0,0,1,4
 Gabriel Fernando de Jesus,FWD,Arsenal,27,16,0,0,0,0.0,0.0,0,0,0,0
-Emiliano Martínez Romero,GKP,Chelsea,28,16,0,0,0,0.0,0.0,0,0,0,0
+Emiliano Martínez Romero,GKP,Chelsea,28,16,90,0,0,0.0,0.0,0,0,1,0
 Marco Bizot,GKP,Aston Villa,29,16,0,0,0,0.0,0.0,0,0,0,0
 Lucas Digne,DEF,Aston Villa,30,16,0,0,0,0.0,0.0,0,0,0,0
 Ezri Konsa Ngoyo,DEF,Arsenal,31,16,90,0,0,0.01,0.0,0,0,1,4
-Matty Cash,DEF,Aston Villa,32,16,0,0,0,0.0,0.0,0,0,0,0
-Tyrone Mings,DEF,Aston Villa,33,16,0,0,0,0.0,0.0,0,0,0,0
-Pau Torres,DEF,Aston Villa,34,16,0,0,0,0.0,0.0,0,0,0,0
+Matty Cash,DEF,Aston Villa,32,16,77,0,0,0.0,0.0,0,0,1,6
+Tyrone Mings,DEF,Aston Villa,33,16,12,0,0,0.0,0.0,0,0,0,6
+Pau Torres,DEF,Aston Villa,34,16,90,0,0,0.0,0.0,0,0,1,12
 Lamare Bogarde,MID,Aston Villa,35,16,0,0,0,0.0,0.0,0,0,0,0
-Ian Maatsen,DEF,Aston Villa,36,16,0,0,0,0.0,0.0,0,0,0,0
+Ian Maatsen,DEF,Aston Villa,36,16,90,0,0,0.29,0.06,0,0,1,11
 Victor Lindelöf,DEF,Aston Villa,37,16,0,0,0,0.0,0.0,0,0,0,0
 Andrés García,DEF,Aston Villa,38,16,0,0,0,0.0,0.0,0,0,0,0
 Kosta Nedeljkovic,DEF,Aston Villa,39,16,0,0,0,0.0,0.0,0,0,0,0
-Morgan Rogers,MID,Chelsea,40,16,0,0,0,0.0,0.0,0,0,0,0
-Emiliano Buendía Stati,MID,Aston Villa,41,16,0,0,0,0.0,0.0,0,0,0,0
+Morgan Rogers,MID,Chelsea,40,16,90,0,0,0.1,0.07,0,0,1,3
+Emiliano Buendía Stati,MID,Aston Villa,41,16,12,0,0,0.0,0.01,0,0,0,2
 Evann Guessand,MID,Crystal Palace,42,16,10,0,0,0.0,0.0,0,0,0,1
 Youri Tielemans,MID,Man Utd,43,16,24,0,0,0.0,0.01,0,0,0,4
 Leon Bailey,MID,Aston Villa,44,16,0,0,0,0.0,0.0,0,0,0,0
-John McGinn,MID,Aston Villa,45,16,0,0,0,0.0,0.0,0,0,0,0
-Ross Barkley,MID,Aston Villa,46,16,0,0,0,0.0,0.0,0,0,0,0
-Boubacar Kamara,MID,Aston Villa,47,16,0,0,0,0.0,0.0,0,0,0,0
+John McGinn,MID,Aston Villa,45,16,87,0,0,0.08,0.02,1,0,1,6
+Ross Barkley,MID,Aston Villa,46,16,2,0,0,0.0,0.0,0,0,0,3
+Boubacar Kamara,MID,Aston Villa,47,16,90,0,0,0.0,0.0,0,0,1,9
 Amadou Onana,MID,Aston Villa,48,16,0,0,0,0.0,0.0,0,0,0,0
 Samuel Iling-Junior,MID,Aston Villa,49,16,0,0,0,0.0,0.0,0,0,0,0
 Bradley Burrowes,MID,Aston Villa,50,16,0,0,0,0.0,0.0,0,0,0,0
 George Hemmings,MID,Aston Villa,51,16,0,0,0,0.0,0.0,0,0,0,0
-Alysson Edward Franco da Rocha dos Santos,MID,Aston Villa,52,16,0,0,0,0.0,0.0,0,0,0,0
-Johan Manzambi,MID,Aston Villa,53,16,0,0,0,0.0,0.0,0,0,0,0
-Joao Gomes,MID,Aston Villa,54,16,0,0,0,0.0,0.0,0,0,0,0
+Alysson Edward Franco da Rocha dos Santos,MID,Aston Villa,52,16,72,2,0,0.88,0.0,1,0,1,2
+Johan Manzambi,MID,Aston Villa,53,16,77,0,2,0.02,0.18,0,0,1,8
+Joao Gomes,MID,Aston Villa,54,16,54,0,0,0.0,0.0,0,1,1,9
 Ollie Watkins,FWD,Aston Villa,55,16,0,0,0,0.0,0.0,0,0,0,0
 Tammy Abraham,FWD,Aston Villa,56,16,0,0,0,0.0,0.0,0,0,0,0
 Đorđe Petrović,GKP,Bournemouth,57,16,90,0,0,0.0,0.0,0,0,1,0
@@ -10084,7 +10084,7 @@ Harry Howell,MID,Brighton,132,16,0,0,0,0.0,0.0,0,0,0,0
 Tom Watson,MID,Brighton,133,16,0,0,0,0.0,0.0,0,0,0,0
 Nehemiah Oriola,MID,Brighton,134,16,0,0,0,0.0,0.0,0,0,0,0
 Zadok Yohanna,MID,Brighton,135,16,0,0,0,0.0,0.0,0,0,0,0
-Danny Welbeck,FWD,Chelsea,136,16,0,0,0,0.0,0.0,0,0,0,0
+Danny Welbeck,FWD,Chelsea,136,16,90,0,0,0.29,0.0,0,0,1,0
 Stefanos Tzimas,FWD,Brighton,137,16,0,0,0,0.0,0.0,0,0,0,0
 Charalampos Kostoulas,FWD,Brighton,138,16,79,0,0,0.23,0.13,0,0,1,6
 Evan Ferguson,FWD,Brighton,139,16,0,0,0,0.0,0.0,0,0,0,0
@@ -10092,29 +10092,29 @@ Robert Lynch Sánchez,GKP,Chelsea,140,16,0,0,0,0.0,0.0,0,0,0,0
 Filip Jörgensen,GKP,Chelsea,141,16,0,0,0,0.0,0.0,0,0,0,0
 Reece James,DEF,Chelsea,142,16,0,0,0,0.0,0.0,0,0,0,0
 Trevoh Chalobah,DEF,Chelsea,143,16,0,0,0,0.0,0.0,0,0,0,0
-Malo Gusto,DEF,Chelsea,144,16,0,0,0,0.0,0.0,0,0,0,0
+Malo Gusto,DEF,Chelsea,144,16,61,0,0,0.03,0.02,0,0,1,6
 Wesley Fofana,DEF,Chelsea,145,16,0,0,0,0.0,0.0,0,0,0,0
 Benoît Badiashile Mukinayi,DEF,Chelsea,146,16,0,0,0,0.0,0.0,0,0,0,0
 Tosin Adarabioyo,DEF,Spurs,147,16,0,0,0,0.0,0.0,0,0,0,0
 Jorrel Hato,DEF,Chelsea,148,16,0,0,0,0.0,0.0,0,0,0,0
-Levi Samuels Colwill,DEF,Chelsea,149,16,0,0,0,0.0,0.0,0,0,0,0
+Levi Samuels Colwill,DEF,Chelsea,149,16,90,0,0,0.05,0.01,1,0,1,2
 Mamadou Sarr,DEF,Chelsea,150,16,0,0,0,0.0,0.0,0,0,0,0
-Josh Acheampong,DEF,Chelsea,151,16,0,0,0,0.0,0.0,0,0,0,0
+Josh Acheampong,DEF,Chelsea,151,16,90,0,0,0.0,0.01,0,0,1,7
 Marco Palestra,DEF,Chelsea,152,16,0,0,0,0.0,0.0,0,0,0,0
 Axel Disasi,DEF,Crystal Palace,153,16,90,0,0,0.12,0.03,0,0,1,14
-Cole Palmer,MID,Chelsea,154,16,0,0,0,0.0,0.0,0,0,0,0
+Cole Palmer,MID,Chelsea,154,16,28,0,0,0.17,0.08,0,0,0,6
 Enzo Fernández,MID,Man City,155,16,77,0,1,0.12,0.54,0,0,1,5
-Pedro Lomba Neto,MID,Chelsea,156,16,0,0,0,0.0,0.0,0,0,0,0
-Estêvão Almeida de Oliveira Gonçalves,MID,Chelsea,157,16,0,0,0,0.0,0.0,0,0,0,0
+Pedro Lomba Neto,MID,Chelsea,156,16,90,0,0,0.25,0.27,0,0,1,4
+Estêvão Almeida de Oliveira Gonçalves,MID,Chelsea,157,16,90,0,0,0.19,0.07,0,0,1,6
 Jamie Bynoe-Gittens,MID,Chelsea,158,16,0,0,0,0.0,0.0,0,0,0,0
-Moisés Caicedo Corozo,MID,Chelsea,159,16,0,0,0,0.0,0.0,0,0,0,0
+Moisés Caicedo Corozo,MID,Chelsea,159,16,90,0,0,0.0,0.17,0,0,1,14
 Alejandro Garnacho Ferreyra,MID,Aston Villa,160,16,0,0,0,0.0,0.0,0,0,0,0
-Roméo Lavia,MID,Chelsea,161,16,0,0,0,0.0,0.0,0,0,0,0
+Roméo Lavia,MID,Chelsea,161,16,61,0,0,0.0,0.04,0,0,1,5
 Andrey Nascimento dos Santos,MID,Man Utd,162,16,65,0,0,0.0,0.02,1,0,1,1
 Dário Luís Essugo,MID,Chelsea,163,16,0,0,0,0.0,0.0,0,0,0,0
 Geovany Quenda,MID,Chelsea,164,16,0,0,0,0.0,0.0,0,0,0,0
-João Pedro Junqueira de Jesus,FWD,Chelsea,165,16,0,0,0,0.0,0.0,0,0,0,0
-Nicolas Jackson,FWD,Aston Villa,166,16,0,0,0,0.0,0.0,0,0,0,0
+João Pedro Junqueira de Jesus,FWD,Chelsea,165,16,28,0,0,0.03,0.0,0,0,0,0
+Nicolas Jackson,FWD,Aston Villa,166,16,87,0,0,0.14,0.17,0,0,1,5
 Liam Delap,FWD,Nott'm Forest,167,16,67,1,0,0.66,0.1,0,0,1,2
 Marc Guiu Paz,FWD,Chelsea,168,16,0,0,0,0.0,0.0,0,0,0,0
 Shumaira Mheuka,FWD,Chelsea,169,16,0,0,0,0.0,0.0,0,0,0,0
@@ -10516,7 +10516,7 @@ Kjell Scherpen,GKP,Ipswich Town,564,16,0,0,0,0.0,0.0,0,0,0,0
 Mamadou Sangaré,MID,Brentford,565,16,62,0,0,0.0,0.01,0,0,1,4
 António João Pereira de Albuquerque Tavares da Silva,DEF,Bournemouth,566,16,90,1,0,0.93,0.05,0,0,1,5
 Lukás Hornícek,GKP,Newcastle,567,16,90,0,0,0.0,0.0,0,0,1,0
-Valentín Barco,MID,Chelsea,568,16,0,0,0,0.0,0.0,0,0,0,0
+Valentín Barco,MID,Chelsea,568,16,10,0,0,0.29,0.07,1,0,0,1
 Gonzalo García,FWD,Fulham,569,16,45,0,0,0.0,0.0,0,0,0,3
 César Palacios,MID,Fulham,570,16,0,0,0,0.0,0.0,0,0,0,0
 Florentino Ibrain Morris Luís,MID,Ipswich Town,571,16,79,0,0,0.0,0.02,0,0,1,14
@@ -10531,7 +10531,7 @@ Ronald Araujo,DEF,Liverpool,579,16,90,0,0,0.0,0.01,1,0,1,7
 Shea Charles,MID,Fulham,580,16,90,0,0,0.0,0.02,1,0,1,8
 Ousmane Diomande,DEF,Nott'm Forest,581,16,90,0,0,0.4,0.03,1,0,1,12
 Brian Madjo,FWD,Aston Villa,582,16,0,0,0,0.0,0.0,0,0,0,0
-Pep Chavarría,DEF,Chelsea,583,16,0,0,0,0.0,0.0,0,0,0,0
+Pep Chavarría,DEF,Chelsea,583,16,79,0,0,0.04,0.17,0,0,1,2
 Gustavo Hamer,MID,Coventry City,584,16,90,0,1,0.02,0.23,0,0,1,12
 Lucas Herrington,DEF,Hull City,585,16,45,0,0,0.0,0.0,0,0,0,7
 Nobel Mendy,DEF,Hull City,586,16,90,0,0,0.01,0.0,0,0,1,10
@@ -10545,7 +10545,7 @@ Amar Dedic,DEF,Newcastle,593,16,0,0,0,0.0,0.0,0,0,0,0
 Promise David,FWD,Brighton,594,16,0,0,0,0.0,0.0,0,0,0,0
 Zavier Gozo,MID,Crystal Palace,595,16,0,0,0,0.0,0.0,0,0,0,0
 Matteo Ruggeri,DEF,Aston Villa,596,16,0,0,0,0.0,0.0,0,0,0,0
-Zion Suzuki,GKP,Aston Villa,597,16,0,0,0,0.0,0.0,0,0,0,0
+Zion Suzuki,GKP,Aston Villa,597,16,90,0,0,0.0,0.0,1,0,1,0
 Nico Elvedi,DEF,Leeds,598,16,90,0,0,0.09,0.01,1,0,1,7
 Sidiki Cherif,FWD,Coventry City,599,16,26,0,0,0.0,0.0,0,0,0,0
 Ibrahim Osman,MID,Brighton,600,16,3,0,0,0.0,0.01,0,0,0,0
@@ -10559,7 +10559,7 @@ Luka Lynch,MID,Aston Villa,607,16,0,0,0,0.0,0.0,0,0,0,0
 Daniel Jebbison,FWD,Bournemouth,608,16,0,0,0,0.0,0.0,0,0,0,0
 Leo Shahar,DEF,Newcastle,609,16,0,0,0,0.0,0.0,0,0,0,0
 Luc De Fougerolles,DEF,Fulham,610,16,0,0,0,0.0,0.0,0,0,0,0
-Aaron Wan-Bissaka,DEF,Aston Villa,611,16,0,0,0,0.0,0.0,0,0,0,0
+Aaron Wan-Bissaka,DEF,Aston Villa,611,16,2,0,0,0.0,0.0,0,0,0,5
 Dayann Méthalie,DEF,Sunderland,612,16,0,0,0,0.0,0.0,0,0,0,0
 Jules Ahoka,MID,Sunderland,613,16,90,0,0,0.01,0.12,1,0,1,14
 Jaouen Hadjam,DEF,Brighton,614,16,0,0,0,0.0,0.0,0,0,0,0
@@ -10578,8 +10578,8 @@ Macaulay Zepa,MID,Fulham,626,16,8,0,0,0.03,0.0,0,0,0,0
 Bradley Barcola,MID,Liverpool,627,16,88,0,1,0.07,0.23,0,0,1,7
 Allan Andrade Elias,MID,Man City,628,16,0,0,0,0.0,0.0,0,0,0,0
 Michael Zetterer,GKP,Leeds,629,16,0,0,0,0.0,0.0,0,0,0,0
-Taylor Harwood-Bellis,DEF,Aston Villa,630,16,0,0,0,0.0,0.0,0,0,0,0
-Ibrahim Mbaye,MID,Aston Villa,631,16,0,0,0,0.0,0.0,0,0,0,0
+Taylor Harwood-Bellis,DEF,Aston Villa,630,16,90,0,0,0.0,0.0,0,0,1,6
+Ibrahim Mbaye,MID,Aston Villa,631,16,17,0,0,0.0,0.0,0,0,0,3
 Ilyas Ansah,FWD,Hull City,632,16,45,1,0,0.21,0.0,0,0,0,2
 Honest Ahanor,DEF,Crystal Palace,633,16,0,0,0,0.0,0.0,0,0,0,0
 Matias Fernandez-Pardo,FWD,Newcastle,634,16,76,1,0,0.19,0.03,0,0,1,5
