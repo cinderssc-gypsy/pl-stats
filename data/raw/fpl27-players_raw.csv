@@ -25,7 +25,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 25,Viktor,Gyökeres,Gyökeres,1,a,FWD,,,,69
 26,Kai,Havertz,Havertz,1,a,FWD,,100,100,75
 27,Gabriel,Fernando de Jesus,G.Jesus,1,u,FWD,Has joined FC Barcelona permanently,0,0,59
-31,Ezri,Konsa Ngoyo,Konsa,1,a,DEF,,100,100,46
+31,Ezri,Konsa Ngoyo,Konsa,1,a,DEF,,100,100,45
 452,Bruno,Guimarães Rodriguez Moura,Bruno G.,1,a,MID,,100,100,67
 557,Christos,Tzolis,Tzolis,1,a,MID,,100,100,60
 29,Marco,Bizot,M.Bizot,2,a,GKP,,100,100,45
@@ -342,7 +342,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 285,Paddy,McNair,McNair,11,a,DEF,,100,100,39
 286,Mohamed,Belloumi,Belloumi,11,a,MID,,100,100,50
 287,Liam,Millar,Millar,11,u,MID,Has joined Birmingham on loan for the rest of the season,0,0,50
-288,Kieran,Dowell,Dowell,11,a,MID,,,,43
+288,Kieran,Dowell,Dowell,11,a,MID,,,,42
 289,Matt,Crooks,Crooks,11,a,MID,,100,100,43
 290,Regan,Slater,Slater,11,a,MID,,,,45
 291,Eliot,Matazo,Matazo,11,i,MID,Knee injury - Unknown return date,0,0,45
@@ -613,7 +613,7 @@ id,first_name,second_name,web_name,team,status,element_type,news,chance_next,cha
 147,Tosin,Adarabioyo,Tosin,19,i,DEF,Calf injury - Expected back 6 Jan,0,0,43
 401,Omar,Marmoush,Marmoush,19,a,FWD,,100,100,70
 403,Sávio,Moreira de Oliveira,Sávio,19,i,MID,Hamstring injury - Unknown return date,0,0,64
-455,Sandro,Tonali,Tonali,19,a,MID,,100,100,52
+455,Sandro,Tonali,Tonali,19,a,MID,,100,100,51
 494,Guglielmo,Vicario,Vicario,19,u,GKP,Has joined Juventus on loan for the rest of the season,0,0,45
 495,Brandon,Austin,Austin,19,a,GKP,,,,40
 496,Antonín,Kinský,Kinsky,19,a,GKP,,,,45
