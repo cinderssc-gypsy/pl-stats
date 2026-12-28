@@ -10635,34 +10635,34 @@ Daniel Armer,DEF,Man Utd,683,16,0,0,0,0.0,0.0,0,0,0,0
 Reece Munro,DEF,Man Utd,684,16,0,0,0,0.0,0.0,0,0,0,0
 Jack Whittaker,MID,Sunderland,685,16,0,0,0,0.0,0.0,0,0,0,0
 Lucca Benetton,GKP,Crystal Palace,686,16,0,0,0,0.0,0.0,0,0,0,0
-David Raya Martín,GKP,Arsenal,1,17,0,0,0,0.0,0.0,0,0,0,0
+David Raya Martín,GKP,Arsenal,1,17,90,0,0,0.0,0.0,0,0,1,0
 Kepa Arrizabalaga Revuelta,GKP,Arsenal,2,17,0,0,0,0.0,0.0,0,0,0,0
 Illan Meslier,GKP,Arsenal,3,17,0,0,0,0.0,0.0,0,0,0,0
-Gabriel dos Santos Magalhães,DEF,Arsenal,4,17,0,0,0,0.0,0.0,0,0,0,0
-Jurriën Timber,DEF,Arsenal,5,17,0,0,0,0.0,0.0,0,0,0,0
-William Saliba,DEF,Arsenal,6,17,0,0,0,0.0,0.0,0,0,0,0
+Gabriel dos Santos Magalhães,DEF,Arsenal,4,17,90,0,0,0.0,0.02,0,0,1,8
+Jurriën Timber,DEF,Arsenal,5,17,34,0,0,0.0,0.01,0,0,0,1
+William Saliba,DEF,Arsenal,6,17,90,0,0,0.0,0.01,0,0,1,10
 Myles Lewis-Skelly,MID,Arsenal,7,17,0,0,0,0.0,0.0,0,0,0,0
-Riccardo Calafiori,DEF,Arsenal,8,17,0,0,0,0.0,0.0,0,0,0,0
-Piero Hincapié,DEF,Arsenal,9,17,0,0,0,0.0,0.0,0,0,0,0
-Benjamin White,DEF,Arsenal,10,17,0,0,0,0.0,0.0,0,0,0,0
+Riccardo Calafiori,DEF,Arsenal,8,17,56,0,0,0.0,0.13,1,0,1,1
+Piero Hincapié,DEF,Arsenal,9,17,34,0,0,0.0,0.12,0,0,0,2
+Benjamin White,DEF,Arsenal,10,17,55,0,0,0.02,0.02,1,0,1,5
 Cristhian Mosquera,DEF,Arsenal,11,17,0,0,0,0.0,0.0,0,0,0,0
 Bukayo Saka,MID,Arsenal,12,17,0,0,0,0.0,0.0,0,0,0,0
-Declan Rice,MID,Arsenal,13,17,0,0,0,0.0,0.0,0,0,0,0
-Eberechi Eze,MID,Arsenal,14,17,0,0,0,0.0,0.0,0,0,0,0
-Martin Ødegaard,MID,Arsenal,15,17,0,0,0,0.0,0.0,0,0,0,0
-Noni Madueke,MID,Arsenal,16,17,0,0,0,0.0,0.0,0,0,0,0
-Mikel Merino Zazón,MID,Arsenal,17,17,0,0,0,0.0,0.0,0,0,0,0
+Declan Rice,MID,Arsenal,13,17,90,0,0,0.02,0.03,0,0,1,3
+Eberechi Eze,MID,Arsenal,14,17,20,0,0,0.0,0.03,0,0,0,0
+Martin Ødegaard,MID,Arsenal,15,17,90,0,1,0.0,0.39,0,0,1,4
+Noni Madueke,MID,Arsenal,16,17,33,0,0,0.15,0.01,0,0,0,4
+Mikel Merino Zazón,MID,Arsenal,17,17,90,0,0,0.0,0.21,0,0,1,9
 Gabriel Martinelli Silva,MID,Arsenal,18,17,0,0,0,0.0,0.0,0,0,0,0
 Martín Zubimendi Ibáñez,MID,Arsenal,19,17,0,0,0,0.0,0.0,0,0,0,0
-Max Dowman,MID,Arsenal,20,17,0,0,0,0.0,0.0,0,0,0,0
+Max Dowman,MID,Arsenal,20,17,56,0,0,0.54,0.01,1,0,1,4
 Christian Nørgaard,MID,Everton,21,17,0,0,0,0.0,0.0,0,0,0,0
 Ethan Nwaneri,MID,Arsenal,22,17,0,0,0,0.0,0.0,0,0,0,0
 Fábio Ferreira Vieira,MID,Arsenal,23,17,0,0,0,0.0,0.0,0,0,0,0
 Reiss Nelson,MID,Arsenal,24,17,0,0,0,0.0,0.0,0,0,0,0
-Viktor Gyökeres,FWD,Arsenal,25,17,0,0,0,0.0,0.0,0,0,0,0
-Kai Havertz,FWD,Arsenal,26,17,0,0,0,0.0,0.0,0,0,0,0
+Viktor Gyökeres,FWD,Arsenal,25,17,4,0,0,0.0,0.0,0,0,0,0
+Kai Havertz,FWD,Arsenal,26,17,85,1,0,0.55,0.03,0,0,1,1
 Gabriel Fernando de Jesus,FWD,Arsenal,27,17,0,0,0,0.0,0.0,0,0,0,0
-Emiliano Martínez Romero,GKP,Chelsea,28,17,0,0,0,0.0,0.0,0,0,0,0
+Emiliano Martínez Romero,GKP,Chelsea,28,17,90,0,0,0.0,0.0,0,0,1,0
 Marco Bizot,GKP,Aston Villa,29,17,0,0,0,0.0,0.0,0,0,0,0
 Lucas Digne,DEF,Aston Villa,30,17,0,0,0,0.0,0.0,0,0,0,0
 Ezri Konsa Ngoyo,DEF,Arsenal,31,17,0,0,0,0.0,0.0,0,0,0,0
@@ -10674,10 +10674,10 @@ Ian Maatsen,DEF,Aston Villa,36,17,90,0,0,0.14,0.05,0,0,1,5
 Victor Lindelöf,DEF,Aston Villa,37,17,0,0,0,0.0,0.0,0,0,0,0
 Andrés García,DEF,Aston Villa,38,17,0,0,0,0.0,0.0,0,0,0,0
 Kosta Nedeljkovic,DEF,Aston Villa,39,17,0,0,0,0.0,0.0,0,0,0,0
-Morgan Rogers,MID,Chelsea,40,17,0,0,0,0.0,0.0,0,0,0,0
+Morgan Rogers,MID,Chelsea,40,17,90,0,1,0.06,0.2,0,0,1,8
 Emiliano Buendía Stati,MID,Aston Villa,41,17,65,0,0,0.03,0.36,0,0,1,2
-Evann Guessand,MID,Crystal Palace,42,17,0,0,0,0.0,0.0,0,0,0,0
-Youri Tielemans,MID,Man Utd,43,17,0,0,0,0.0,0.0,0,0,0,0
+Evann Guessand,MID,Crystal Palace,42,17,1,0,0,0.0,0.0,0,0,0,0
+Youri Tielemans,MID,Man Utd,43,17,87,1,0,0.07,0.03,0,0,1,4
 Leon Bailey,MID,Aston Villa,44,17,0,0,0,0.0,0.0,0,0,0,0
 John McGinn,MID,Aston Villa,45,17,90,0,0,0.17,0.07,0,0,1,5
 Ross Barkley,MID,Aston Villa,46,17,90,0,0,0.03,0.06,1,0,1,6
@@ -10725,7 +10725,7 @@ Kristoffer Ajer,DEF,Brentford,87,17,90,0,0,0.02,0.03,0,0,1,6
 Michael Kayode,DEF,Brentford,88,17,90,0,0,0.0,0.07,0,0,1,4
 Rico Henry,DEF,Brentford,89,17,0,0,0,0.0,0.0,0,0,0,0
 Aaron Hickey,DEF,Brentford,90,17,0,0,0,0.0,0.0,0,0,0,0
-Ethan Pinnock,DEF,Coventry City,91,17,0,0,0,0.0,0.0,0,0,0,0
+Ethan Pinnock,DEF,Coventry City,91,17,90,0,0,0.3,0.0,0,0,1,8
 Kim Ji-soo,DEF,Brentford,92,17,0,0,0,0.0,0.0,0,0,0,0
 Jannik Schuster,DEF,Brentford,93,17,0,0,0,0.0,0.0,0,0,0,0
 Kevin Schade,MID,Brentford,94,17,31,0,0,0.1,0.0,0,0,0,1
@@ -10735,7 +10735,7 @@ Mathias Jensen,MID,Brentford,97,17,18,0,0,0.0,0.01,0,0,0,2
 Vitaly Janelt,MID,Brentford,98,17,90,0,0,0.16,0.06,0,0,1,9
 Antoni Milambo,MID,Brentford,99,17,0,0,0,0.0,0.0,0,0,0,0
 Fábio Freitas Gouveia Carvalho,MID,Brentford,100,17,0,0,0,0.0,0.0,0,0,0,0
-Jordan Henderson,MID,Chelsea,101,17,0,0,0,0.0,0.0,0,0,0,0
+Jordan Henderson,MID,Chelsea,101,17,90,0,0,0.0,0.15,0,0,1,8
 Yehor Yarmoliuk,MID,Brentford,102,17,58,0,0,0.0,0.01,0,0,1,8
 Josh Dasilva,MID,Brentford,103,17,0,0,0,0.0,0.0,0,0,0,0
 Frank Onyeka,MID,Coventry City,104,17,0,0,0,0.0,0.0,0,0,0,0
@@ -10744,7 +10744,7 @@ Igor Thiago Nascimento Rodrigues,FWD,Brentford,106,17,90,0,0,0.33,0.03,0,0,1,9
 Kaye Furo,FWD,Brentford,107,17,0,0,0,0.0,0.0,0,0,0,0
 Callum Wilson,FWD,Brentford,108,17,0,0,0,0.0,0.0,0,0,0,0
 Bart Verbruggen,GKP,Brighton,109,17,90,0,0,0.0,0.0,0,0,1,0
-Carl Rushworth,GKP,Coventry City,110,17,0,0,0,0.0,0.0,0,0,0,0
+Carl Rushworth,GKP,Coventry City,110,17,90,0,0,0.0,0.0,0,0,1,0
 Jason Steele,GKP,Brighton,111,17,0,0,0,0.0,0.0,0,0,0,0
 Jan Paul van Hecke,DEF,Spurs,112,17,90,0,0,0.0,0.01,0,0,1,14
 Ferdi Kadıoğlu,DEF,Brighton,113,17,90,0,0,0.03,0.13,0,0,1,5
@@ -10770,7 +10770,7 @@ Harry Howell,MID,Brighton,132,17,0,0,0,0.0,0.0,0,0,0,0
 Tom Watson,MID,Brighton,133,17,0,0,0,0.0,0.0,0,0,0,0
 Nehemiah Oriola,MID,Brighton,134,17,0,0,0,0.0,0.0,0,0,0,0
 Zadok Yohanna,MID,Brighton,135,17,0,0,0,0.0,0.0,0,0,0,0
-Danny Welbeck,FWD,Chelsea,136,17,0,0,0,0.0,0.0,0,0,0,0
+Danny Welbeck,FWD,Chelsea,136,17,24,0,0,0.05,0.01,0,0,0,2
 Stefanos Tzimas,FWD,Brighton,137,17,0,0,0,0.0,0.0,0,0,0,0
 Charalampos Kostoulas,FWD,Brighton,138,17,70,1,1,0.53,0.25,0,0,1,11
 Evan Ferguson,FWD,Brighton,139,17,0,0,0,0.0,0.0,0,0,0,0
@@ -10778,77 +10778,77 @@ Robert Lynch Sánchez,GKP,Chelsea,140,17,0,0,0,0.0,0.0,0,0,0,0
 Filip Jörgensen,GKP,Chelsea,141,17,0,0,0,0.0,0.0,0,0,0,0
 Reece James,DEF,Chelsea,142,17,0,0,0,0.0,0.0,0,0,0,0
 Trevoh Chalobah,DEF,Chelsea,143,17,0,0,0,0.0,0.0,0,0,0,0
-Malo Gusto,DEF,Chelsea,144,17,0,0,0,0.0,0.0,0,0,0,0
-Wesley Fofana,DEF,Chelsea,145,17,0,0,0,0.0,0.0,0,0,0,0
+Malo Gusto,DEF,Chelsea,144,17,74,0,1,0.0,0.23,1,0,1,1
+Wesley Fofana,DEF,Chelsea,145,17,15,0,0,0.0,0.0,0,0,0,2
 Benoît Badiashile Mukinayi,DEF,Chelsea,146,17,0,0,0,0.0,0.0,0,0,0,0
 Tosin Adarabioyo,DEF,Spurs,147,17,0,0,0,0.0,0.0,0,0,0,0
 Jorrel Hato,DEF,Chelsea,148,17,0,0,0,0.0,0.0,0,0,0,0
 Levi Samuels Colwill,DEF,Chelsea,149,17,0,0,0,0.0,0.0,0,0,0,0
 Mamadou Sarr,DEF,Chelsea,150,17,0,0,0,0.0,0.0,0,0,0,0
-Josh Acheampong,DEF,Chelsea,151,17,0,0,0,0.0,0.0,0,0,0,0
+Josh Acheampong,DEF,Chelsea,151,17,90,0,0,0.0,0.01,0,0,1,5
 Marco Palestra,DEF,Chelsea,152,17,0,0,0,0.0,0.0,0,0,0,0
-Axel Disasi,DEF,Crystal Palace,153,17,0,0,0,0.0,0.0,0,0,0,0
-Cole Palmer,MID,Chelsea,154,17,0,0,0,0.0,0.0,0,0,0,0
+Axel Disasi,DEF,Crystal Palace,153,17,90,1,0,0.12,0.0,0,0,1,8
+Cole Palmer,MID,Chelsea,154,17,90,0,1,0.09,0.27,0,0,1,2
 Enzo Fernández,MID,Man City,155,17,63,0,0,0.0,0.01,0,0,1,3
-Pedro Lomba Neto,MID,Chelsea,156,17,0,0,0,0.0,0.0,0,0,0,0
+Pedro Lomba Neto,MID,Chelsea,156,17,90,0,0,0.31,0.06,0,0,1,7
 Estêvão Almeida de Oliveira Gonçalves,MID,Chelsea,157,17,0,0,0,0.0,0.0,0,0,0,0
 Jamie Bynoe-Gittens,MID,Chelsea,158,17,0,0,0,0.0,0.0,0,0,0,0
-Moisés Caicedo Corozo,MID,Chelsea,159,17,0,0,0,0.0,0.0,0,0,0,0
+Moisés Caicedo Corozo,MID,Chelsea,159,17,74,0,0,0.0,0.01,0,0,1,8
 Alejandro Garnacho Ferreyra,MID,Aston Villa,160,17,0,0,0,0.0,0.0,0,0,0,0
-Roméo Lavia,MID,Chelsea,161,17,0,0,0,0.0,0.0,0,0,0,0
-Andrey Nascimento dos Santos,MID,Man Utd,162,17,0,0,0,0.0,0.0,0,0,0,0
+Roméo Lavia,MID,Chelsea,161,17,15,0,0,0.0,0.0,1,0,0,0
+Andrey Nascimento dos Santos,MID,Man Utd,162,17,11,0,0,0.0,0.0,0,0,0,3
 Dário Luís Essugo,MID,Chelsea,163,17,0,0,0,0.0,0.0,0,0,0,0
-Geovany Quenda,MID,Chelsea,164,17,0,0,0,0.0,0.0,0,0,0,0
-João Pedro Junqueira de Jesus,FWD,Chelsea,165,17,0,0,0,0.0,0.0,0,0,0,0
+Geovany Quenda,MID,Chelsea,164,17,1,0,0,0.0,0.0,0,0,0,0
+João Pedro Junqueira de Jesus,FWD,Chelsea,165,17,65,3,0,1.48,0.03,0,0,1,3
 Nicolas Jackson,FWD,Aston Villa,166,17,76,1,0,0.63,0.02,0,0,1,6
-Liam Delap,FWD,Nott'm Forest,167,17,0,0,0,0.0,0.0,0,0,0,0
+Liam Delap,FWD,Nott'm Forest,167,17,90,0,0,0.2,0.0,1,0,1,4
 Marc Guiu Paz,FWD,Chelsea,168,17,0,0,0,0.0,0.0,0,0,0,0
 Shumaira Mheuka,FWD,Chelsea,169,17,0,0,0,0.0,0.0,0,0,0,0
 Emmanuel Emegha,FWD,Chelsea,170,17,0,0,0,0.0,0.0,0,0,0,0
 Oliver Dovin,GKP,Coventry City,171,17,0,0,0,0.0,0.0,0,0,0,0
 Ben Wilson,GKP,Coventry City,172,17,0,0,0,0.0,0.0,0,0,0,0
-Bobby Thomas,DEF,Coventry City,173,17,0,0,0,0.0,0.0,0,0,0,0
+Bobby Thomas,DEF,Coventry City,173,17,90,0,0,0.03,0.0,0,0,1,9
 Liam Kitching,DEF,Coventry City,174,17,0,0,0,0.0,0.0,0,0,0,0
-Milan van Ewijk,DEF,Coventry City,175,17,0,0,0,0.0,0.0,0,0,0,0
-Jay Dasilva,DEF,Coventry City,176,17,0,0,0,0.0,0.0,0,0,0,0
+Milan van Ewijk,DEF,Coventry City,175,17,90,0,0,0.0,0.02,0,0,1,14
+Jay Dasilva,DEF,Coventry City,176,17,16,0,0,0.0,0.03,0,0,0,0
 Kaine Kesler-Hayden,DEF,Coventry City,177,17,0,0,0,0.0,0.0,0,0,0,0
 Jake Bidwell,DEF,Coventry City,178,17,0,0,0,0.0,0.0,0,0,0,0
 Joel Latibeaudiere,DEF,Coventry City,179,17,0,0,0,0.0,0.0,0,0,0,0
 Luke Woolfenden,DEF,Coventry City,180,17,0,0,0,0.0,0.0,0,0,0,0
 Miguel Brau,DEF,Coventry City,181,17,0,0,0,0.0,0.0,0,0,0,0
-Aurèle Amenda,DEF,Coventry City,182,17,0,0,0,0.0,0.0,0,0,0,0
+Aurèle Amenda,DEF,Coventry City,182,17,73,0,0,0.2,0.01,0,0,1,4
 Jack Rudoni,MID,Coventry City,183,17,0,0,0,0.0,0.0,0,0,0,0
 Matt Grimes,MID,Coventry City,184,17,0,0,0,0.0,0.0,0,0,0,0
-Tatsuhiro Sakamoto,MID,Coventry City,185,17,0,0,0,0.0,0.0,0,0,0,0
-Ephron Mason-Clark,MID,Coventry City,186,17,0,0,0,0.0,0.0,0,0,0,0
+Tatsuhiro Sakamoto,MID,Coventry City,185,17,90,0,0,0.0,0.0,0,0,1,5
+Ephron Mason-Clark,MID,Coventry City,186,17,15,1,0,0.57,0.0,0,0,0,0
 Josh Eccles,MID,Coventry City,187,17,0,0,0,0.0,0.0,0,0,0,0
-Victor Torp,MID,Coventry City,188,17,0,0,0,0.0,0.0,0,0,0,0
+Victor Torp,MID,Coventry City,188,17,73,0,0,0.09,0.04,0,0,1,4
 George Shepherd,MID,Coventry City,189,17,0,0,0,0.0,0.0,0,0,0,0
 Loum Tchaouna,MID,Coventry City,190,17,0,0,0,0.0,0.0,0,0,0,0
 Raphael Borges Rodrigues,MID,Coventry City,191,17,0,0,0,0.0,0.0,0,0,0,0
 Kai Andrews,MID,Coventry City,192,17,0,0,0,0.0,0.0,0,0,0,0
 Haji Wright,FWD,Coventry City,193,17,0,0,0,0.0,0.0,0,0,0,0
-Brandon Thomas-Asante,FWD,Coventry City,194,17,0,0,0,0.0,0.0,0,0,0,0
+Brandon Thomas-Asante,FWD,Coventry City,194,17,33,0,1,0.0,0.12,0,0,0,0
 Ellis Simms,FWD,Coventry City,195,17,0,0,0,0.0,0.0,0,0,0,0
 Jahnoah Markelo,FWD,Coventry City,196,17,0,0,0,0.0,0.0,0,0,0,0
 Norman Bassette,FWD,Coventry City,197,17,0,0,0,0.0,0.0,0,0,0,0
-Dean Henderson,GKP,Crystal Palace,198,17,0,0,0,0.0,0.0,0,0,0,0
+Dean Henderson,GKP,Crystal Palace,198,17,90,0,0,0.0,0.0,0,0,1,0
 Walter Benítez,GKP,Crystal Palace,199,17,0,0,0,0.0,0.0,0,0,0,0
-Maxence Lacroix,DEF,Chelsea,200,17,0,0,0,0.0,0.0,0,0,0,0
-Daniel Muñoz Mejía,DEF,Nott'm Forest,201,17,0,0,0,0.0,0.0,0,0,0,0
-Chris Richards,DEF,Crystal Palace,202,17,0,0,0,0.0,0.0,0,0,0,0
-Jaydee Canvot,DEF,Crystal Palace,203,17,0,0,0,0.0,0.0,0,0,0,0
-Tyrick Mitchell,DEF,Crystal Palace,204,17,0,0,0,0.0,0.0,0,0,0,0
+Maxence Lacroix,DEF,Chelsea,200,17,90,0,0,0.0,0.01,1,0,1,10
+Daniel Muñoz Mejía,DEF,Nott'm Forest,201,17,45,0,0,0.0,0.06,0,0,1,9
+Chris Richards,DEF,Crystal Palace,202,17,90,0,0,0.0,0.01,1,0,1,11
+Jaydee Canvot,DEF,Crystal Palace,203,17,86,0,0,0.0,0.0,0,0,1,7
+Tyrick Mitchell,DEF,Crystal Palace,204,17,90,0,0,0.0,0.0,0,0,1,6
 Borna Sosa,DEF,Crystal Palace,205,17,0,0,0,0.0,0.0,0,0,0,0
 Chadi Riad Dnanou,DEF,Crystal Palace,206,17,0,0,0,0.0,0.0,0,0,0,0
 Oscar Mingueza,DEF,Crystal Palace,207,17,0,0,0,0.0,0.0,0,0,0,0
 Ismaïla Sarr,MID,Crystal Palace,208,17,0,0,0,0.0,0.0,0,0,0,0
 Brennan Johnson,MID,Everton,209,17,0,0,0,0.0,0.0,0,0,0,0
-Adam Wharton,MID,Crystal Palace,210,17,0,0,0,0.0,0.0,0,0,0,0
-Yéremy Pino Santos,MID,Crystal Palace,211,17,0,0,0,0.0,0.0,0,0,0,0
+Adam Wharton,MID,Crystal Palace,210,17,90,0,0,0.0,0.0,0,0,1,7
+Yéremy Pino Santos,MID,Crystal Palace,211,17,90,0,0,0.11,0.01,0,0,1,15
 Will Hughes,MID,Crystal Palace,212,17,0,0,0,0.0,0.0,0,0,0,0
-Jefferson Lerma Solís,MID,Crystal Palace,213,17,0,0,0,0.0,0.0,0,0,0,0
-Daichi Kamada,MID,Crystal Palace,214,17,0,0,0,0.0,0.0,0,0,0,0
+Jefferson Lerma Solís,MID,Crystal Palace,213,17,3,0,0,0.0,0.0,0,0,0,1
+Daichi Kamada,MID,Crystal Palace,214,17,90,0,1,0.08,0.13,0,0,1,10
 Justin Devenny,MID,Crystal Palace,215,17,0,0,0,0.0,0.0,0,0,0,0
 Romain Esse,MID,Crystal Palace,216,17,0,0,0,0.0,0.0,0,0,0,0
 Matheus França de Oliveira,MID,Crystal Palace,217,17,0,0,0,0.0,0.0,0,0,0,0
@@ -10856,9 +10856,9 @@ Cheick Doucouré,MID,Crystal Palace,218,17,0,0,0,0.0,0.0,0,0,0,0
 Jesurun Rak-Sakyi,MID,Crystal Palace,219,17,0,0,0,0.0,0.0,0,0,0,0
 Rio Cardines,DEF,Crystal Palace,220,17,0,0,0,0.0,0.0,0,0,0,0
 Joél Drakes-Thomas,MID,Crystal Palace,221,17,0,0,0,0.0,0.0,0,0,0,0
-Jørgen Strand Larsen,FWD,Crystal Palace,222,17,0,0,0,0.0,0.0,0,0,0,0
+Jørgen Strand Larsen,FWD,Crystal Palace,222,17,23,0,0,0.0,0.0,0,0,0,1
 Jean-Philippe Mateta,FWD,Crystal Palace,223,17,0,0,0,0.0,0.0,0,0,0,0
-Eddie Nketiah,FWD,Crystal Palace,224,17,0,0,0,0.0,0.0,0,0,0,0
+Eddie Nketiah,FWD,Crystal Palace,224,17,66,0,0,0.18,0.01,0,0,1,1
 Christantus Uche,FWD,Crystal Palace,225,17,0,0,0,0.0,0.0,0,0,0,0
 Jordan Pickford,GKP,Everton,226,17,90,0,0,0.0,0.0,0,0,1,0
 Mark Travers,GKP,Everton,227,17,0,0,0,0.0,0.0,0,0,0,0
@@ -11046,35 +11046,35 @@ Kalvin Phillips,MID,Man City,408,17,0,0,0,0.0,0.0,0,0,0,0
 Divine Mukasa,MID,Man City,409,17,0,0,0,0.0,0.0,0,0,0,0
 Jeremy Monga,MID,Man City,410,17,0,0,0,0.0,0.0,0,0,0,0
 Erling Haaland,FWD,Man City,411,17,90,1,1,0.75,0.19,0,0,1,2
-Senne Lammens,GKP,Man Utd,412,17,0,0,0,0.0,0.0,0,0,0,0
+Senne Lammens,GKP,Man Utd,412,17,90,0,0,0.0,0.0,0,0,1,0
 Altay Bayındır,GKP,Man Utd,413,17,0,0,0,0.0,0.0,0,0,0,0
 Tom Heaton,GKP,Man Utd,414,17,0,0,0,0.0,0.0,0,0,0,0
-Patrick Dorgu,MID,Man Utd,415,17,0,0,0,0.0,0.0,0,0,0,0
+Patrick Dorgu,MID,Man Utd,415,17,68,0,0,0.0,0.06,0,0,1,14
 Matthijs de Ligt,DEF,Man Utd,416,17,0,0,0,0.0,0.0,0,0,0,0
-Diogo Dalot Teixeira,DEF,Man Utd,417,17,0,0,0,0.0,0.0,0,0,0,0
-Harry Maguire,DEF,Man Utd,418,17,0,0,0,0.0,0.0,0,0,0,0
+Diogo Dalot Teixeira,DEF,Man Utd,417,17,21,0,0,0.05,0.02,0,0,0,3
+Harry Maguire,DEF,Man Utd,418,17,90,0,0,0.11,0.02,1,0,1,7
 Lisandro Martínez,DEF,Man Utd,419,17,0,0,0,0.0,0.0,0,0,0,0
 Leny Yoro,DEF,Man Utd,420,17,0,0,0,0.0,0.0,0,0,0,0
-Ayden Heaven,DEF,Man Utd,421,17,0,0,0,0.0,0.0,0,0,0,0
-Noussair Mazraoui,DEF,Man Utd,422,17,0,0,0,0.0,0.0,0,0,0,0
-Luke Shaw,DEF,Man Utd,423,17,0,0,0,0.0,0.0,0,0,0,0
+Ayden Heaven,DEF,Man Utd,421,17,12,0,0,0.0,0.0,0,0,0,2
+Noussair Mazraoui,DEF,Man Utd,422,17,77,0,0,0.03,0.02,0,0,1,6
+Luke Shaw,DEF,Man Utd,423,17,90,0,0,0.0,0.01,0,0,1,5
 Harry Amass,DEF,Man Utd,424,17,0,0,0,0.0,0.0,0,0,0,0
 Tyler Fredricson,DEF,Man Utd,425,17,0,0,0,0.0,0.0,0,0,0,0
-Bruno Borges Fernandes,MID,Man Utd,426,17,0,0,0,0.0,0.0,0,0,0,0
-Bryan Mbeumo,MID,Man Utd,427,17,0,0,0,0.0,0.0,0,0,0,0
+Bruno Borges Fernandes,MID,Man Utd,426,17,90,0,1,0.17,0.27,1,0,1,10
+Bryan Mbeumo,MID,Man Utd,427,17,78,0,0,0.0,0.09,0,0,1,6
 Matheus Santos Carneiro da Cunha,MID,Man Utd,428,17,0,0,0,0.0,0.0,0,0,0,0
-Marcus Rashford,MID,Man Utd,429,17,0,0,0,0.0,0.0,0,0,0,0
-Mason Mount,MID,Man Utd,430,17,0,0,0,0.0,0.0,0,0,0,0
+Marcus Rashford,MID,Man Utd,429,17,87,1,0,0.05,0.03,0,0,1,1
+Mason Mount,MID,Man Utd,430,17,90,0,1,0.14,0.02,0,0,1,5
 Amad Diallo,MID,Man Utd,431,17,0,0,0,0.0,0.0,0,0,0,0
-Kobbie Mainoo,MID,Man Utd,432,17,0,0,0,0.0,0.0,0,0,0,0
+Kobbie Mainoo,MID,Man Utd,432,17,90,0,0,0.0,0.03,0,0,1,13
 Manuel Ugarte Ribeiro,MID,Man Utd,433,17,0,0,0,0.0,0.0,0,0,0,0
 Jack Fletcher,MID,Man Utd,434,17,0,0,0,0.0,0.0,0,0,0,0
-Shea Lacey,MID,Man Utd,435,17,0,0,0,0.0,0.0,0,0,0,0
+Shea Lacey,MID,Man Utd,435,17,2,0,0,0.0,0.02,0,0,0,1
 Toby Collyer,MID,Man Utd,436,17,0,0,0,0.0,0.0,0,0,0,0
 Bendito Mantato,MID,Man Utd,437,17,0,0,0,0.0,0.0,0,0,0,0
 Tyler Fletcher,MID,Man Utd,438,17,0,0,0,0.0,0.0,0,0,0,0
 Benjamin Sesko,FWD,Man Utd,439,17,0,0,0,0.0,0.0,0,0,0,0
-Joshua Zirkzee,FWD,Man Utd,440,17,0,0,0,0.0,0.0,0,0,0,0
+Joshua Zirkzee,FWD,Man Utd,440,17,2,0,0,0.0,0.0,0,0,0,0
 Chido Obi,FWD,Man Utd,441,17,0,0,0,0.0,0.0,0,0,0,0
 Nick Pope,GKP,Newcastle,442,17,0,0,0,0.0,0.0,0,0,0,0
 Mark Gillespie,GKP,Newcastle,443,17,0,0,0,0.0,0.0,0,0,0,0
@@ -11101,31 +11101,31 @@ Nick Woltemade,FWD,Newcastle,463,17,0,0,0,0.0,0.0,0,0,0,0
 Yoane Wissa,FWD,Newcastle,464,17,0,0,0,0.0,0.0,0,0,0,0
 William Osula,FWD,Newcastle,465,17,5,0,0,0.0,0.0,0,0,0,1
 Sean Neave,FWD,Newcastle,466,17,0,0,0,0.0,0.0,0,0,0,0
-Matz Sels,GKP,Nott'm Forest,467,17,0,0,0,0.0,0.0,0,0,0,0
+Matz Sels,GKP,Nott'm Forest,467,17,90,0,0,0.0,0.0,0,0,1,0
 John Victor Maciel Furtado,GKP,Nott'm Forest,468,17,0,0,0,0.0,0.0,0,0,0,0
-Neco Williams,DEF,Nott'm Forest,469,17,0,0,0,0.0,0.0,0,0,0,0
+Neco Williams,DEF,Nott'm Forest,469,17,45,0,0,0.0,0.04,0,0,0,3
 Felipe Rodrigues da Silva,DEF,Nott'm Forest,470,17,0,0,0,0.0,0.0,0,0,0,0
-Nikola Milenković,DEF,Nott'm Forest,471,17,0,0,0,0.0,0.0,0,0,0,0
-Murillo Costa dos Santos,DEF,Nott'm Forest,472,17,0,0,0,0.0,0.0,0,0,0,0
+Nikola Milenković,DEF,Nott'm Forest,471,17,24,0,0,0.0,0.0,0,0,0,1
+Murillo Costa dos Santos,DEF,Nott'm Forest,472,17,90,0,0,0.03,0.02,0,0,1,7
 Ola Aina,DEF,Nott'm Forest,473,17,0,0,0,0.0,0.0,0,0,0,0
-Jair Paula da Cunha Filho,DEF,Nott'm Forest,474,17,0,0,0,0.0,0.0,0,0,0,0
+Jair Paula da Cunha Filho,DEF,Nott'm Forest,474,17,65,0,0,0.0,0.01,0,0,1,9
 Nicolò Savona,DEF,Nott'm Forest,475,17,0,0,0,0.0,0.0,0,0,0,0
 Omar Richards,DEF,Nott'm Forest,476,17,0,0,0,0.0,0.0,0,0,0,0
 Zach Abbott,DEF,Nott'm Forest,477,17,0,0,0,0.0,0.0,0,0,0,0
-Luca Netz,DEF,Nott'm Forest,478,17,0,0,0,0.0,0.0,0,0,0,0
+Luca Netz,DEF,Nott'm Forest,478,17,90,0,0,0.04,0.01,0,0,1,9
 Tyler Bindon,DEF,Nott'm Forest,479,17,0,0,0,0.0,0.0,0,0,0,0
-Morgan Gibbs-White,MID,Nott'm Forest,480,17,0,0,0,0.0,0.0,0,0,0,0
+Morgan Gibbs-White,MID,Nott'm Forest,480,17,90,0,0,0.75,0.21,0,0,1,5
 Elliot Anderson,MID,Man City,481,17,90,0,0,0.0,0.19,0,0,1,12
 Callum Hudson-Odoi,MID,Nott'm Forest,482,17,0,0,0,0.0,0.0,0,0,0,0
-Dan Ndoye,MID,Nott'm Forest,483,17,0,0,0,0.0,0.0,0,0,0,0
+Dan Ndoye,MID,Nott'm Forest,483,17,65,0,0,0.03,0.2,0,0,1,5
 Omari Hutchinson,MID,Nott'm Forest,484,17,0,0,0,0.0,0.0,0,0,0,0
 Dilane Bakwa,MID,Nott'm Forest,485,17,0,0,0,0.0,0.0,0,0,0,0
-James McAtee,MID,Nott'm Forest,486,17,0,0,0,0.0,0.0,0,0,0,0
+James McAtee,MID,Nott'm Forest,486,17,24,0,0,0.0,0.09,0,0,0,4
 Nicolás Domínguez,MID,Nott'm Forest,487,17,0,0,0,0.0,0.0,0,0,0,0
-Ibrahim Sangaré,MID,Nott'm Forest,488,17,0,0,0,0.0,0.0,0,0,0,0
+Ibrahim Sangaré,MID,Nott'm Forest,488,17,90,0,0,0.04,0.02,0,0,1,11
 Ryan Yates,MID,Nott'm Forest,489,17,0,0,0,0.0,0.0,0,0,0,0
 Chris Wood,FWD,Nott'm Forest,490,17,0,0,0,0.0,0.0,0,0,0,0
-Igor Jesus Maciel da Cruz,FWD,Nott'm Forest,491,17,0,0,0,0.0,0.0,0,0,0,0
+Igor Jesus Maciel da Cruz,FWD,Nott'm Forest,491,17,25,0,0,0.0,0.0,0,0,0,0
 Taiwo Awoniyi,FWD,Coventry City,492,17,0,0,0,0.0,0.0,0,0,0,0
 Arnaud Kalimuendo,FWD,Nott'm Forest,493,17,0,0,0,0.0,0.0,0,0,0,0
 Guglielmo Vicario,GKP,Spurs,494,17,0,0,0,0.0,0.0,0,0,0,0
@@ -11191,8 +11191,8 @@ Wilson Isidor,FWD,Sunderland,553,17,19,0,0,0.0,0.0,0,0,0,0
 Kayne van Oevelen,GKP,Ipswich Town,554,17,0,0,0,0.0,0.0,0,0,0,0
 Remi Matthews,GKP,Crystal Palace,555,17,0,0,0,0.0,0.0,0,0,0,0
 Matt Targett,DEF,Hull City,556,17,0,0,0,0.0,0.0,0,0,0,0
-Christos Tzolis,MID,Arsenal,557,17,0,0,0,0.0,0.0,0,0,0,0
-Xaver Schlager,MID,Nott'm Forest,558,17,0,0,0,0.0,0.0,0,0,0,0
+Christos Tzolis,MID,Arsenal,557,17,69,0,0,0.06,0.05,0,0,1,7
+Xaver Schlager,MID,Nott'm Forest,558,17,65,0,0,0.0,0.41,0,0,1,11
 Aladji Bamba,MID,Newcastle,559,17,0,0,0,0.0,0.0,0,0,0,0
 Mike Penders,GKP,Chelsea,560,17,0,0,0,0.0,0.0,0,0,0,0
 Aaron Anselmino,DEF,Chelsea,561,17,0,0,0,0.0,0.0,0,0,0,0
@@ -11202,38 +11202,38 @@ Kjell Scherpen,GKP,Ipswich Town,564,17,0,0,0,0.0,0.0,0,0,0,0
 Mamadou Sangaré,MID,Brentford,565,17,31,0,0,0.11,0.13,0,0,0,9
 António João Pereira de Albuquerque Tavares da Silva,DEF,Bournemouth,566,17,90,0,0,0.0,0.02,0,0,1,5
 Lukás Hornícek,GKP,Newcastle,567,17,90,0,0,0.0,0.01,0,0,1,0
-Valentín Barco,MID,Chelsea,568,17,0,0,0,0.0,0.0,0,0,0,0
+Valentín Barco,MID,Chelsea,568,17,1,0,0,0.0,0.0,0,0,0,0
 Gonzalo García,FWD,Fulham,569,17,28,0,0,0.0,0.01,1,0,0,0
 César Palacios,MID,Fulham,570,17,45,0,0,0.0,0.18,0,0,0,3
 Florentino Ibrain Morris Luís,MID,Ipswich Town,571,17,66,0,0,0.23,0.0,0,0,1,5
 Konstantinos Tzolakis,GKP,Hull City,572,17,90,0,0,0.0,0.0,0,0,1,0
 Juanlu Sánchez,DEF,Bournemouth,573,17,0,0,0,0.0,0.0,0,0,0,0
 Jens Hjertø-Dahl,MID,Hull City,574,17,18,0,0,0.0,0.0,0,0,0,2
-Caleb Yirenkyi,MID,Coventry City,575,17,0,0,0,0.0,0.0,0,0,0,0
+Caleb Yirenkyi,MID,Coventry City,575,17,16,0,0,0.0,0.0,1,0,0,2
 Elliot Stroud,MID,Hull City,576,17,0,0,0,0.0,0.0,0,0,0,0
 Takehiro Tomiyasu,DEF,Crystal Palace,577,17,0,0,0,0.0,0.0,0,0,0,0
 Mykhailo Mudryk,MID,Spurs,578,17,0,0,0,0.0,0.0,0,0,0,0
 Ronald Araujo,DEF,Liverpool,579,17,0,0,0,0.0,0.0,0,0,0,0
 Shea Charles,MID,Fulham,580,17,0,0,0,0.0,0.0,0,0,0,0
-Ousmane Diomande,DEF,Nott'm Forest,581,17,0,0,0,0.0,0.0,0,0,0,0
+Ousmane Diomande,DEF,Nott'm Forest,581,17,90,0,0,0.0,0.01,1,0,1,10
 Brian Madjo,FWD,Aston Villa,582,17,13,0,0,0.08,0.21,0,0,0,0
-Pep Chavarría,DEF,Chelsea,583,17,0,0,0,0.0,0.0,0,0,0,0
-Gustavo Hamer,MID,Coventry City,584,17,0,0,0,0.0,0.0,0,0,0,0
+Pep Chavarría,DEF,Chelsea,583,17,90,0,0,0.0,0.01,0,0,1,7
+Gustavo Hamer,MID,Coventry City,584,17,90,0,0,0.01,0.25,1,0,1,13
 Lucas Herrington,DEF,Hull City,585,17,0,0,0,0.0,0.0,0,0,0,0
 Nobel Mendy,DEF,Hull City,586,17,53,0,0,0.0,0.0,0,0,1,4
 Gerónimo Rulli,GKP,Man City,587,17,0,0,0,0.0,0.0,0,0,0,0
-Anan Khalaili,DEF,Crystal Palace,588,17,0,0,0,0.0,0.0,0,0,0,0
+Anan Khalaili,DEF,Crystal Palace,588,17,90,0,0,0.0,0.0,0,0,1,13
 Lucas Gourna-Douath,MID,Hull City,589,17,90,0,0,0.17,0.03,1,0,1,13
 Steven Benda,GKP,Nott'm Forest,590,17,0,0,0,0.0,0.0,0,0,0,0
 Julio Enciso,MID,Ipswich Town,591,17,23,0,0,0.14,0.02,0,0,0,3
 Abdoul Ouattara,DEF,Ipswich Town,592,17,90,0,0,0.0,0.02,0,0,1,14
 Amar Dedic,DEF,Newcastle,593,17,17,0,0,0.0,0.04,0,0,0,3
 Promise David,FWD,Brighton,594,17,0,0,0,0.0,0.0,0,0,0,0
-Zavier Gozo,MID,Crystal Palace,595,17,0,0,0,0.0,0.0,0,0,0,0
+Zavier Gozo,MID,Crystal Palace,595,17,3,0,0,0.0,0.0,0,0,0,2
 Matteo Ruggeri,DEF,Aston Villa,596,17,1,0,0,0.0,0.0,0,0,0,0
 Zion Suzuki,GKP,Aston Villa,597,17,90,0,0,0.0,0.0,0,0,1,0
 Nico Elvedi,DEF,Leeds,598,17,90,0,0,0.0,0.0,0,0,1,13
-Sidiki Cherif,FWD,Coventry City,599,17,0,0,0,0.0,0.0,0,0,0,0
+Sidiki Cherif,FWD,Coventry City,599,17,56,0,0,0.0,0.0,0,0,1,2
 Ibrahim Osman,MID,Brighton,600,17,0,0,0,0.0,0.0,0,0,0,0
 Luca Williams-Barnett,MID,Spurs,601,17,73,0,0,0.03,0.01,0,0,1,5
 Cameron Humphreys,MID,Ipswich Town,602,17,0,0,0,0.0,0.0,0,0,0,0
@@ -11281,7 +11281,7 @@ Ben Chilwell,DEF,Crystal Palace,643,17,0,0,0,0.0,0.0,0,0,0,0
 Quinten Timber,MID,Crystal Palace,644,17,0,0,0,0.0,0.0,0,0,0,0
 Christos Mouzakitis,MID,Hull City,645,17,3,0,0,0.0,0.0,0,0,0,2
 Malick Fofana,MID,Sunderland,646,17,0,0,0,0.0,0.0,0,0,0,0
-Darío Osorio,MID,Crystal Palace,647,17,0,0,0,0.0,0.0,0,0,0,0
+Darío Osorio,MID,Crystal Palace,647,17,86,0,0,0.05,0.27,1,0,1,8
 Jean-Mattéo Bahoya,MID,Leeds,648,17,0,0,0,0.0,0.0,0,0,0,0
 Ainsley Maitland-Niles,DEF,Everton,649,17,0,0,0,0.0,0.0,0,0,0,0
 David Affengruber,DEF,Fulham,650,17,90,0,0,0.0,0.14,0,0,1,11
@@ -11289,8 +11289,8 @@ Juan Angulo,FWD,Sunderland,651,17,0,0,0,0.0,0.0,0,0,0,0
 Femi Azeez,MID,Brighton,652,17,0,0,0,0.0,0.0,0,0,0,0
 Floyd Samba,MID,Man City,653,17,0,0,0,0.0,0.0,0,0,0,0
 Braiden Graham,MID,Everton,654,17,0,0,0,0.0,0.0,0,0,0,0
-Yann Gboho,MID,Coventry City,655,17,0,0,0,0.0,0.0,0,0,0,0
-Stephen Mfuni,DEF,Coventry City,656,17,0,0,0,0.0,0.0,0,0,0,0
+Yann Gboho,MID,Coventry City,655,17,74,0,0,0.13,0.26,0,0,1,5
+Stephen Mfuni,DEF,Coventry City,656,17,90,0,0,0.0,0.57,0,0,1,4
 Gustavo Nunes Fernandes Gomes,MID,Brentford,657,17,1,0,0,0.0,0.02,0,0,0,0
 Younes Ibrahim,MID,Brighton,658,17,0,0,0,0.0,0.0,0,0,0,0
 Mason Miley,MID,Newcastle,659,17,0,0,0,0.0,0.0,0,0,0,0
@@ -11324,3 +11324,5 @@ Lucca Benetton,GKP,Crystal Palace,686,17,0,0,0,0.0,0.0,0,0,0,0
 Callum Mills,MID,Leeds,687,17,0,0,0,0.0,0.0,0,0,0,0
 Will Wright,FWD,Liverpool,688,17,0,0,0,0.0,0.0,0,0,0,0
 Jacob Knightbridge,GKP,Spurs,689,17,0,0,0,0.0,0.0,0,0,0,0
+Reggie Watson,MID,Chelsea,690,17,0,0,0,0.0,0.0,0,0,0,0
+Dean Benamar,DEF,Crystal Palace,691,17,0,0,0,0.0,0.0,0,0,0,0
